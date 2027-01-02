@@ -33,6 +33,10 @@ relations:
     target: resnet
     confidence: medium
     caution: "ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1)."
+  - type: feeds_into
+    target: dncnn
+    confidence: medium
+    caution: "DnCNN keeps VGG's stacks of 3x3 convolutions and removes the pooling layers."
 sources:
   primary: simonyan2014-vgg
   references:

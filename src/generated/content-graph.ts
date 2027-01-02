@@ -59,12 +59,26 @@ export const contentGraph: ContentGraph = {
       "summary": "Replace a global homography with a spatially varying field of homographies, each fit by a per-cell weighted DLT (Moving DLT) on the same point correspondences, so the warp stays globally projective but adapts locally where the projective model is inadequate.",
       "path": "/atlas/apap-image-stitching"
     },
+    "bilateral-filter": {
+      "slug": "bilateral-filter",
+      "type": "algorithm",
+      "title": "Bilateral Filter",
+      "summary": "Edge-preserving smoothing: each output value is a normalised mean of nearby input values, weighted by spatial closeness and by value similarity.",
+      "path": "/atlas/bilateral-filter"
+    },
     "black-anandan-robust-flow": {
       "slug": "black-anandan-robust-flow",
       "type": "algorithm",
       "title": "Black-Anandan Robust Optical Flow",
       "summary": "Optical flow that replaces the quadratic data and smoothness penalties of variational flow with redescending M-estimators, solved by SOR within a graduated non-convexity continuation; recovers piecewise-smooth flow without explicit line processes and a robust affine variant for multiple parametric motions.",
       "path": "/atlas/black-anandan-robust-flow"
+    },
+    "bm3d": {
+      "slug": "bm3d",
+      "type": "algorithm",
+      "title": "BM3D",
+      "summary": "Two-step denoiser that stacks similar image blocks into 3-D groups, shrinks the spectrum of each group and averages the overlapping block estimates.",
+      "path": "/atlas/bm3d"
     },
     "brief": {
       "slug": "brief",
@@ -206,6 +220,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Founding random-sample-consensus paradigm: fit a parametric model to data containing an unknown fraction of gross outliers by drawing minimal random subsets, instantiating candidate models, counting consensus inliers, and retaining the largest consensus set.",
       "path": "/atlas/fischler-bolles-ransac"
     },
+    "forstner-interest-operator": {
+      "slug": "forstner-interest-operator",
+      "type": "algorithm",
+      "title": "Förstner Interest Operator",
+      "summary": "Selects image windows whose predicted point error is small and round, then locates a corner or the centre of a circular feature in each with one 2×2 least-squares solve and a covariance.",
+      "path": "/atlas/forstner-interest-operator"
+    },
     "fpfh-sac-ia": {
       "slug": "fpfh-sac-ia",
       "type": "algorithm",
@@ -268,6 +289,13 @@ export const contentGraph: ContentGraph = {
       "title": "Graph-Cut Interactive Segmentation",
       "summary": "Compute the global minimum of a binary region-and-boundary MRF energy as a single s-t min-cut on a pixel graph; user-marked seeds enter as hard constraints, the output is a binary labelling $A : P \\to \\{\\text{obj}, \\text{bkg}\\}$ with topology-free segments.",
       "path": "/atlas/graph-cut-segmentation"
+    },
+    "guided-filter": {
+      "slug": "guided-filter",
+      "type": "algorithm",
+      "title": "Guided Filter",
+      "summary": "Edge-preserving filtering under a guide image: the output is a linear function of the guide in every window, computed in time independent of the window radius.",
+      "path": "/atlas/guided-filter"
     },
     "andreff-sfm-handeye": {
       "slug": "andreff-sfm-handeye",
@@ -458,6 +486,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Robust estimator that eliminates the user-tuned inlier threshold by treating the noise scale σ as a random variable on [0, σ_max] and marginalising the RANSAC quality function over σ; the final model is a single weighted least-squares fit using σ-marginalised point weights (σ-consensus).",
       "path": "/atlas/barath-magsac"
     },
+    "marr-hildreth-edge-detector": {
+      "slug": "marr-hildreth-edge-detector",
+      "type": "algorithm",
+      "title": "Marr–Hildreth Edge Detector",
+      "summary": "Edge contours as the zero-crossings of the Laplacian of a Gaussian-smoothed image, computed at one or several scales.",
+      "path": "/atlas/marr-hildreth-edge-detector"
+    },
     "mei-rives-omni-calibration": {
       "slug": "mei-rives-omni-calibration",
       "type": "algorithm",
@@ -499,6 +534,13 @@ export const contentGraph: ContentGraph = {
       "title": "Nistér Visual Odometry",
       "summary": "Real-time visual odometry from a calibrated stereo rig or a single camera: Harris corners matched by normalised correlation, motion by preemptive RANSAC over minimal solvers with iterative refinement, and firewalls that bound the reuse of old observations.",
       "path": "/atlas/nister-visual-odometry"
+    },
+    "non-local-means": {
+      "slug": "non-local-means",
+      "type": "algorithm",
+      "title": "Non-Local Means",
+      "summary": "Denoising by a weighted mean over a large search window, with weights that depend on the similarity of the patches around two pixels.",
+      "path": "/atlas/non-local-means"
     },
     "fundamental-matrix-eight-point": {
       "slug": "fundamental-matrix-eight-point",
@@ -563,6 +605,13 @@ export const contentGraph: ContentGraph = {
       "summary": "Subpixel edge localisation from an acquisition model rather than a gradient maximum: each pixel value is the area-weighted mix of the two intensities either side of the edge, so three column sums of a 5x3 window, together with two three-pixel corner averages that give the side intensities, determine in closed form the edge position, orientation, curvature and intensity step. Variants handle smoothed images, nearby edges (floating column limits) and high noise (iterative restoration).",
       "path": "/atlas/trujillo-partial-area-edge"
     },
+    "perona-malik-diffusion": {
+      "slug": "perona-malik-diffusion",
+      "type": "algorithm",
+      "title": "Perona–Malik Diffusion",
+      "summary": "Smooths a grey image by iterated diffusion whose conductance falls with the local gradient, so that noise and texture are averaged inside regions while strong boundaries stay sharp.",
+      "path": "/atlas/perona-malik-diffusion"
+    },
     "photometric-visual-servoing": {
       "slug": "photometric-visual-servoing",
       "type": "algorithm",
@@ -618,6 +667,13 @@ export const contentGraph: ContentGraph = {
       "title": "ROCHADE: Robust Checkerboard Advanced Detection",
       "summary": "Detect a full planar checkerboard in an image by reducing the gradient-magnitude edge set to a single-pixel centreline graph, extracting inner corners as graph saddle points, then refining each corner to subpixel accuracy by fitting a bivariate quadratic to a cone-filtered neighbourhood and solving for its stationary point.",
       "path": "/atlas/rochade"
+    },
+    "rof-total-variation-denoising": {
+      "slug": "rof-total-variation-denoising",
+      "type": "algorithm",
+      "title": "ROF Total-Variation Denoising",
+      "summary": "Removes additive noise of known standard deviation by finding an image of small total variation whose mean squared difference from the input equals the noise variance.",
+      "path": "/atlas/rof-total-variation-denoising"
     },
     "rufli-blurred-checkerboard-detection": {
       "slug": "rufli-blurred-checkerboard-detection",
@@ -919,6 +975,13 @@ export const contentGraph: ContentGraph = {
       "title": "DINOv3",
       "summary": "A 6.7B-parameter self-supervised ViT trained on 1.7B curated images, with gram anchoring to stop dense-feature degradation at scale — one frozen backbone whose patch features match or beat specialized fine-tuned pipelines on detection, segmentation, and depth.",
       "path": "/atlas/dinov3"
+    },
+    "dncnn": {
+      "slug": "dncnn",
+      "type": "model",
+      "title": "DnCNN",
+      "summary": "Plain convolutional network that takes a noisy image, predicts the noise and subtracts it, trained on synthetic additive Gaussian noise at one level or over a range of levels.",
+      "path": "/atlas/dncnn"
     },
     "dope": {
       "slug": "dope",
@@ -1536,6 +1599,13 @@ export const contentGraph: ContentGraph = {
       "summary": "An invertible projective transformation of the plane, represented by a 3×3 matrix defined up to a non-zero scalar, mapping points between two images of a planar surface or capturing a pure camera rotation.",
       "path": "/atlas/homography"
     },
+    "image-denoising": {
+      "slug": "image-denoising",
+      "type": "concept",
+      "title": "Image Denoising",
+      "summary": "Removing additive noise from an image: Gaussian smoothing and seven edge-preserving, variational, patch-based and learned methods in one decision table, the error measures, which published numbers can be compared, and what smoothing does to edge positions.",
+      "path": "/atlas/image-denoising"
+    },
     "image-gradient": {
       "slug": "image-gradient",
       "type": "concept",
@@ -1547,7 +1617,7 @@ export const contentGraph: ContentGraph = {
       "slug": "image-pyramid",
       "type": "concept",
       "title": "Image Pyramid",
-      "summary": "A discrete multi-resolution representation — a sequence of images at progressively coarser resolution, each smoothed and downsampled from its predecessor.",
+      "summary": "A sequence of images at progressively coarser resolution, each smoothed and downsampled from its predecessor, with its invertible band-pass form, the Laplacian pyramid.",
       "path": "/atlas/image-pyramid"
     },
     "integral-image": {
@@ -1833,6 +1903,34 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "bilateral-filter": {
+      "prerequisites": [
+        "image-denoising",
+        "convolution"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "guided-filter",
+          "confidence": "high",
+          "caution": "He et al. compare by visual examples and run time; no error against ground truth."
+        },
+        {
+          "type": "compared_with",
+          "target": "non-local-means",
+          "confidence": "medium",
+          "caution": "Buades et al. measure the Yaroslavsky filter and state that it does not differ from the bilateral filter in practice."
+        },
+        {
+          "type": "compared_with",
+          "target": "perona-malik-diffusion",
+          "confidence": "medium",
+          "caution": "The 1998 paper contrasts one pass with iterative diffusion in text only, without an experiment.",
+          "mirrored": true
+        }
+      ]
+    },
     "black-anandan-robust-flow": {
       "prerequisites": [
         "image-gradient",
@@ -1846,6 +1944,21 @@ export const contentGraph: ContentGraph = {
           "target": "classic-nl-flow",
           "confidence": "medium",
           "caution": "Same form of robust energy, with a mildly non-convex penalty and the optimisation practice of 2010; adds a weighted median step derived from a non-local term."
+        }
+      ]
+    },
+    "bm3d": {
+      "prerequisites": [
+        "image-denoising"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "non-local-means",
+          "confidence": "medium",
+          "caution": "Argued in the BM3D paper, not measured there; it cites the authors' journal review, not the 2005 paper.",
+          "mirrored": true
         }
       ]
     },
@@ -1925,7 +2038,15 @@ export const contentGraph: ContentGraph = {
         "convolution"
       ],
       "failureModes": [],
-      "relations": []
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "marr-hildreth-edge-detector",
+          "confidence": "high",
+          "caution": "The comparison is Canny's and analytical; neither paper reports a measured one.",
+          "mirrored": true
+        }
+      ]
     },
     "chess-corners": {
       "prerequisites": [
@@ -2214,6 +2335,15 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "forstner-interest-operator": {
+      "prerequisites": [
+        "structure-tensor",
+        "image-gradient",
+        "non-maximum-suppression"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "fpfh-sac-ia": {
       "prerequisites": [
         "object-pose-estimation",
@@ -2338,6 +2468,22 @@ export const contentGraph: ContentGraph = {
           "type": "extended_by",
           "target": "grabcut-iterative-segmentation",
           "confidence": "high"
+        }
+      ]
+    },
+    "guided-filter": {
+      "prerequisites": [
+        "image-denoising",
+        "integral-image"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "bilateral-filter",
+          "confidence": "high",
+          "caution": "He et al. compare by visual examples and run time; no error against ground truth.",
+          "mirrored": true
         }
       ]
     },
@@ -2878,6 +3024,22 @@ export const contentGraph: ContentGraph = {
         }
       ]
     },
+    "marr-hildreth-edge-detector": {
+      "prerequisites": [
+        "convolution",
+        "image-gradient",
+        "scale-space"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "canny-edge-detector",
+          "confidence": "high",
+          "caution": "The comparison is Canny's and analytical; neither paper reports a measured one."
+        }
+      ]
+    },
     "mei-rives-omni-calibration": {
       "prerequisites": [
         "pinhole-camera-model",
@@ -2978,6 +3140,33 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": []
+    },
+    "non-local-means": {
+      "prerequisites": [
+        "image-denoising"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "compared_with",
+          "target": "bm3d",
+          "confidence": "medium",
+          "caution": "Argued in the BM3D paper, not measured there; it cites the authors' journal review, not the 2005 paper."
+        },
+        {
+          "type": "feeds_into",
+          "target": "classic-nl-flow",
+          "confidence": "medium",
+          "caution": "The flow method takes the non-local term; its weights use position, colour and occlusion, not patch distances."
+        },
+        {
+          "type": "compared_with",
+          "target": "bilateral-filter",
+          "confidence": "medium",
+          "caution": "Buades et al. measure the Yaroslavsky filter and state that it does not differ from the bilateral filter in practice.",
+          "mirrored": true
+        }
+      ]
     },
     "fundamental-matrix-eight-point": {
       "prerequisites": [
@@ -3172,6 +3361,28 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "perona-malik-diffusion": {
+      "prerequisites": [
+        "image-denoising",
+        "scale-space",
+        "image-gradient"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "kaze",
+          "confidence": "high",
+          "caution": "KAZE takes the equation and both conductances, evaluates them on a smoothed gradient and integrates with an implicit splitting scheme."
+        },
+        {
+          "type": "compared_with",
+          "target": "bilateral-filter",
+          "confidence": "medium",
+          "caution": "The 1998 paper contrasts one pass with iterative diffusion in text only, without an experiment."
+        }
+      ]
+    },
     "photometric-visual-servoing": {
       "prerequisites": [
         "visual-servoing",
@@ -3332,6 +3543,21 @@ export const contentGraph: ContentGraph = {
           "target": "yang-sub-pixel-corner-fit",
           "confidence": "high",
           "mirrored": true
+        }
+      ]
+    },
+    "rof-total-variation-denoising": {
+      "prerequisites": [
+        "image-denoising",
+        "image-gradient"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "feeds_into",
+          "target": "tv-l1-optical-flow",
+          "confidence": "high",
+          "caution": "TV-L1 uses the form with a fixed weight and solves it with Chambolle's dual iteration, not the constrained time marching."
         }
       ]
     },
@@ -4373,6 +4599,22 @@ export const contentGraph: ContentGraph = {
       ],
       "failureModes": [],
       "relations": []
+    },
+    "dncnn": {
+      "prerequisites": [
+        "image-denoising",
+        "convolutional-neural-network",
+        "normalization"
+      ],
+      "failureModes": [],
+      "relations": [
+        {
+          "type": "learned_alternative_of",
+          "target": "bm3d",
+          "confidence": "medium",
+          "caution": "About 0.6 dB higher PSNR than BM3D on BSD68 with synthetic Gaussian noise; BM3D stays ahead on the repetitive texture of Barbara."
+        }
+      ]
     },
     "dope": {
       "prerequisites": [
@@ -5597,6 +5839,12 @@ export const contentGraph: ContentGraph = {
           "caution": "Eight residual blocks form most of the 2D feature tower; the cost volume and 3D network are GC-Net's own."
         },
         {
+          "type": "feeds_into",
+          "target": "dncnn",
+          "confidence": "medium",
+          "caution": "DnCNN uses one residual connection over the whole network, not residual blocks."
+        },
+        {
           "type": "compared_with",
           "target": "hrnet",
           "confidence": "medium",
@@ -6063,6 +6311,12 @@ export const contentGraph: ContentGraph = {
           "caution": "ResNet's plain baselines follow VGG design rules; identity shortcuts remove the degradation seen in deeper plain nets (ResNet Fig. 1, §4.1)."
         },
         {
+          "type": "feeds_into",
+          "target": "dncnn",
+          "confidence": "medium",
+          "caution": "DnCNN keeps VGG's stacks of 3x3 convolutions and removes the pooling layers."
+        },
+        {
           "type": "parallel_foundation_with",
           "target": "googlenet",
           "confidence": "high",
@@ -6379,6 +6633,14 @@ export const contentGraph: ContentGraph = {
       "failureModes": [],
       "relations": []
     },
+    "image-denoising": {
+      "prerequisites": [
+        "convolution",
+        "scale-space"
+      ],
+      "failureModes": [],
+      "relations": []
+    },
     "image-gradient": {
       "prerequisites": [
         "convolution"
@@ -6666,6 +6928,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "bilateral-filter": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "black-anandan-robust-flow": {
       "usedBy": [],
       "affects": [],
@@ -6684,6 +6954,20 @@ export const contentGraph: ContentGraph = {
       ],
       "fedBy": [],
       "hasLearnedAlternative": []
+    },
+    "bm3d": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": [
+        {
+          "slug": "dncnn",
+          "confidence": "medium",
+          "caution": "About 0.6 dB higher PSNR than BM3D on BSD68 with synthetic Gaussian noise; BM3D stays ahead on the repetitive texture of Barbara."
+        }
+      ]
     },
     "brief": {
       "usedBy": [],
@@ -6776,7 +7060,13 @@ export const contentGraph: ContentGraph = {
           "caution": "Same form of robust energy, with a mildly non-convex penalty and the optimisation practice of 2010; adds a weighted median step derived from a non-local term."
         }
       ],
-      "fedBy": [],
+      "fedBy": [
+        {
+          "slug": "non-local-means",
+          "confidence": "medium",
+          "caution": "The flow method takes the non-local term; its weights use position, colour and occlusion, not patch distances."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "colmap": {
@@ -6908,6 +7198,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "forstner-interest-operator": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "fpfh-sac-ia": {
       "usedBy": [],
       "affects": [],
@@ -7022,6 +7320,14 @@ export const contentGraph: ContentGraph = {
           "caution": "The SAM papers do not compare with graph cuts; the shared task is segmentation from foreground/background marks."
         }
       ]
+    },
+    "guided-filter": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
     },
     "andreff-sfm-handeye": {
       "usedBy": [],
@@ -7168,7 +7474,13 @@ export const contentGraph: ContentGraph = {
       "affects": [],
       "generalises": [],
       "extending": [],
-      "fedBy": [],
+      "fedBy": [
+        {
+          "slug": "perona-malik-diffusion",
+          "confidence": "high",
+          "caution": "KAZE takes the equation and both conductances, evaluates them on a smoothed gradient and integrates with an implicit splitting scheme."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "kinectfusion": {
@@ -7293,6 +7605,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "marr-hildreth-edge-detector": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "mei-rives-omni-calibration": {
       "usedBy": [],
       "affects": [],
@@ -7350,6 +7670,14 @@ export const contentGraph: ContentGraph = {
           "caution": "Used in the monocular scheme only; that paper cites the CVPR 2003 version of the solver."
         }
       ],
+      "hasLearnedAlternative": []
+    },
+    "non-local-means": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
       "hasLearnedAlternative": []
     },
     "fundamental-matrix-eight-point": {
@@ -7486,6 +7814,14 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "perona-malik-diffusion": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "photometric-visual-servoing": {
       "usedBy": [],
       "affects": [],
@@ -7554,6 +7890,14 @@ export const contentGraph: ContentGraph = {
       "hasLearnedAlternative": []
     },
     "rochade": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "rof-total-variation-denoising": {
       "usedBy": [],
       "affects": [],
       "generalises": [],
@@ -7749,7 +8093,13 @@ export const contentGraph: ContentGraph = {
           "caution": "Same variational energy with an L1 data term and total variation in place of the quadratic penalties; the solver is different."
         }
       ],
-      "fedBy": [],
+      "fedBy": [
+        {
+          "slug": "rof-total-variation-denoising",
+          "confidence": "high",
+          "caution": "TV-L1 uses the form with a fixed weight and solves it with Chambolle's dual iteration, not the constrained time marching."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "raguram-usac": {
@@ -8139,6 +8489,25 @@ export const contentGraph: ContentGraph = {
         }
       ],
       "fedBy": [],
+      "hasLearnedAlternative": []
+    },
+    "dncnn": {
+      "usedBy": [],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [
+        {
+          "slug": "resnet",
+          "confidence": "medium",
+          "caution": "DnCNN uses one residual connection over the whole network, not residual blocks."
+        },
+        {
+          "slug": "vgg",
+          "confidence": "medium",
+          "caution": "DnCNN keeps VGG's stacks of 3x3 convolutions and removes the pooling layers."
+        }
+      ],
       "hasLearnedAlternative": []
     },
     "dope": {
@@ -9323,11 +9692,14 @@ export const contentGraph: ContentGraph = {
     },
     "convolution": {
       "usedBy": [
+        "bilateral-filter",
         "canny-edge-detector",
         "convolutional-neural-network",
         "farneback-optical-flow",
         "fast-normalized-cross-correlation",
+        "image-denoising",
         "image-gradient",
+        "marr-hildreth-edge-detector",
         "mobilenetv2",
         "mobilenetv3",
         "scale-space",
@@ -9346,6 +9718,7 @@ export const contentGraph: ContentGraph = {
         "bisenet",
         "detr",
         "diffusion-policy",
+        "dncnn",
         "droid-slam",
         "efficientad",
         "fast-scnn",
@@ -9571,6 +9944,22 @@ export const contentGraph: ContentGraph = {
       "fedBy": [],
       "hasLearnedAlternative": []
     },
+    "image-denoising": {
+      "usedBy": [
+        "bilateral-filter",
+        "bm3d",
+        "dncnn",
+        "guided-filter",
+        "non-local-means",
+        "perona-malik-diffusion",
+        "rof-total-variation-denoising"
+      ],
+      "affects": [],
+      "generalises": [],
+      "extending": [],
+      "fedBy": [],
+      "hasLearnedAlternative": []
+    },
     "image-gradient": {
       "usedBy": [
         "apriltag",
@@ -9585,6 +9974,7 @@ export const contentGraph: ContentGraph = {
         "fast-corner-detector",
         "feature-descriptors",
         "felzenszwalb-deformable-parts",
+        "forstner-interest-operator",
         "geiger-chessboard-detector",
         "gp-checkerboard-enhancement",
         "harris-corner-detector",
@@ -9597,16 +9987,19 @@ export const contentGraph: ContentGraph = {
         "local-feature-detection",
         "loy-fast-radial-symmetry",
         "lucas-kanade",
+        "marr-hildreth-edge-detector",
         "mate-checkerboard-detector",
         "ni-generalized-fast-radial-symmetry",
         "ocpad",
         "optical-flow",
         "orb",
+        "perona-malik-diffusion",
         "photometric-visual-servoing",
         "point-tracking",
         "puzzleboard",
         "pyramidal-blur-aware-xcorner",
         "rochade",
+        "rof-total-variation-denoising",
         "shape-based-matching",
         "shi-tomasi-corner-detector",
         "shu-topological-grid",
@@ -9657,6 +10050,7 @@ export const contentGraph: ContentGraph = {
         "brief",
         "brisk",
         "fast-normalized-cross-correlation",
+        "guided-filter",
         "orb",
         "surf",
         "viola-jones-detector"
@@ -9739,6 +10133,7 @@ export const contentGraph: ContentGraph = {
       "usedBy": [
         "canny-edge-detector",
         "fast-corner-detector",
+        "forstner-interest-operator",
         "harris-corner-detector",
         "hough-transform",
         "local-feature-detection",
@@ -9756,6 +10151,7 @@ export const contentGraph: ContentGraph = {
     "normalization": {
       "usedBy": [
         "diffusion-policy",
+        "dncnn",
         "self-supervised-learning",
         "transformer"
       ],
@@ -10006,9 +10402,12 @@ export const contentGraph: ContentGraph = {
     "scale-space": {
       "usedBy": [
         "black-anandan-robust-flow",
+        "image-denoising",
         "kaze",
         "local-feature-detection",
+        "marr-hildreth-edge-detector",
         "orb",
+        "perona-malik-diffusion",
         "pyramidal-blur-aware-xcorner",
         "sift",
         "surf"
@@ -10066,6 +10465,7 @@ export const contentGraph: ContentGraph = {
     },
     "structure-tensor": {
       "usedBy": [
+        "forstner-interest-operator",
         "harris-corner-detector",
         "klt-tracker",
         "lucas-kanade",
@@ -10251,9 +10651,12 @@ export const contentGraph: ContentGraph = {
     "spatially-varying-image-stitching": 2,
     "apap-image-stitching": 3,
     "scale-space": 1,
+    "image-denoising": 2,
+    "bilateral-filter": 3,
     "structure-tensor": 2,
     "optical-flow": 3,
     "black-anandan-robust-flow": 4,
+    "bm3d": 3,
     "feature-descriptors": 2,
     "integral-image": 0,
     "brief": 3,
@@ -10287,6 +10690,7 @@ export const contentGraph: ContentGraph = {
     "loy-fast-radial-symmetry": 2,
     "felzenszwalb-graph-segmentation": 0,
     "fischler-bolles-ransac": 1,
+    "forstner-interest-operator": 3,
     "object-pose-estimation": 3,
     "fpfh-sac-ia": 4,
     "stereo-rectification": 3,
@@ -10300,6 +10704,7 @@ export const contentGraph: ContentGraph = {
     "energy-minimization": 0,
     "grabcut-iterative-segmentation": 1,
     "graph-cut-segmentation": 1,
+    "guided-filter": 3,
     "andreff-sfm-handeye": 3,
     "harris-corner-detector": 3,
     "hartley-projective-rectification": 4,
@@ -10330,12 +10735,14 @@ export const contentGraph: ContentGraph = {
     "lsd-slam": 5,
     "lucas-kanade": 4,
     "barath-magsac": 1,
+    "marr-hildreth-edge-detector": 2,
     "mei-rives-omni-calibration": 2,
     "monoslam": 5,
     "msckf": 5,
     "mser": 3,
     "nister-five-point": 4,
     "nister-visual-odometry": 5,
+    "non-local-means": 3,
     "fundamental-matrix-eight-point": 3,
     "ocpad": 2,
     "orb": 3,
@@ -10345,6 +10752,7 @@ export const contentGraph: ContentGraph = {
     "lu-orthogonal-iteration": 2,
     "park-martin-handeye": 3,
     "trujillo-partial-area-edge": 2,
+    "perona-malik-diffusion": 3,
     "photometric-visual-servoing": 4,
     "dense-stereo-matching": 4,
     "pixelwise-view-selection-mvs": 5,
@@ -10354,6 +10762,7 @@ export const contentGraph: ContentGraph = {
     "puzzleboard": 3,
     "pyramidal-blur-aware-xcorner": 2,
     "rochade": 3,
+    "rof-total-variation-denoising": 3,
     "chessboard-x-corner-detection": 2,
     "rufli-blurred-checkerboard-detection": 3,
     "scaramuzza-omni-calibration": 2,
@@ -10409,6 +10818,7 @@ export const contentGraph: ContentGraph = {
     "dino": 3,
     "dinov2": 3,
     "dinov3": 4,
+    "dncnn": 3,
     "dope": 4,
     "dpt": 3,
     "droid-slam": 5,

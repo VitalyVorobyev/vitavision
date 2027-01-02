@@ -38,7 +38,7 @@ Each frame passes through four components (§3, Fig. 3):
 
 ## Surface measurement (§3.2)
 
-The raw depth is smoothed by a bilateral filter (Eq. 2):
+The raw depth is smoothed by a [bilateral filter](/atlas/bilateral-filter) (Eq. 2):
 
 $$
 D_k(\mathbf u) = \frac{1}{W_p} \sum_{\mathbf q \in U} N_{\sigma_s}\!\left(\lVert \mathbf u - \mathbf q \rVert_2\right) N_{\sigma_r}\!\left(\lVert R_k(\mathbf u) - R_k(\mathbf q) \rVert_2\right) R_k(\mathbf q), \qquad N_\sigma(t) = \exp(-t^2 \sigma^{-2}),

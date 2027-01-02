@@ -1,9 +1,9 @@
 {
   "slug": "vgg",
   "kind": "model",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "55c718573c627c38ccefa5b3451c4cd90a3294b74afb7905e8d64635929b3888",
+  "pageHash": "0489544338e5757b109e4b0c952898c564b9dd1ece31bb200a272e98b19815ce",
   "sources": [
     {
       "id": "simonyan2014-vgg",
@@ -89,11 +89,21 @@
       "id": "he2016-resnet",
       "cacheFile": "docs/papers/.cache/he2016-resnet.pdf",
       "cacheHash": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+    },
+    {
+      "id": "zhang2017-dncnn",
+      "cacheFile": "docs/papers/.cache/zhang2017-dncnn.txt",
+      "cacheHash": "2c6399234fd37c31556e11a6f539d63d08944b51a65fdab09ff1c94e83643a50"
+    },
+    {
+      "id": "zhang2017-dncnn",
+      "cacheFile": "docs/papers/.cache/zhang2017-dncnn.pdf",
+      "cacheHash": "b18e48b3d041730b993dcc692c9e3de9524ba131d798a70a1556319066f804bc"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 56,
+    "match": 57,
     "derived": 5,
     "mismatch": 0,
     "not-in-source": 0,
@@ -547,6 +557,14 @@
       "sourceLocator": "Appendix A.2; Table 9",
       "sourceId": "simonyan2014-vgg",
       "quoteVerified": true
+    },
+    {
+      "id": "w13-1",
+      "claim": "relation feeds_into dncnn (confidence medium); caution: DnCNN keeps VGG's stacks of 3x3 convolutions and removes the pooling layers",
+      "sourceQuote": "data. For network architecture design, we modify the VGG",
+      "sourceLocator": "§III, §III-A",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -653,5 +671,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "frontmatter change only (edge to dncnn) on 2027-01-02: the new relation was checked; other items carried over from 2026-12-22 (claude-opus-5-6)"
 }

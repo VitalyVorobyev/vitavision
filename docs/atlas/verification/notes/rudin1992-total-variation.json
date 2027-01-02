@@ -1,0 +1,609 @@
+{
+  "slug": "rudin1992-total-variation",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "676250985381848e4df08c1dd935cdc4a4e68fa8e852f74d75d4df06120e3bb0",
+  "sources": [
+    {
+      "id": "rudin1992-total-variation",
+      "cacheFile": "docs/papers/.cache/rudin1992-total-variation.txt",
+      "cacheHash": "12ad73ca1b28dd325168dac7d59c62f76d0021dbc005b6b871b4e1c61d73bac3"
+    },
+    {
+      "id": "rudin1992-total-variation",
+      "cacheFile": "docs/papers/.cache/rudin1992-total-variation.pdf",
+      "cacheHash": "aaf7ae77a74f5a520c124338d07085765714fe32c379293027224b54043f7862"
+    },
+    {
+      "id": "zach2007-tvl1",
+      "cacheFile": "docs/papers/.cache/zach2007-tvl1.txt",
+      "cacheHash": "4659ca48cd2b5cf0a75644bb1377b7fdb5117d0fd83cbdf35740e89237981610"
+    },
+    {
+      "id": "zach2007-tvl1",
+      "cacheFile": "docs/papers/.cache/zach2007-tvl1.pdf",
+      "cacheHash": "e2351135040b271021dc2deb1129014f83110bb8df824648aa4826c46386927f"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 47,
+    "derived": 21,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Additive model u0 = u + n",
+      "sourceQuote": "denote the pixel values of a noisy image for x,",
+      "sourceLocator": "Eq. 2.1, p. 260",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "White noise of zero mean; standard deviation sigma given a priori",
+      "sourceQuote": "that the standard deviation of the noise n(x, y) is",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Values 0-255; processed outside the range, clipped for display",
+      "sourceQuote": "outside this range. For display purposes only we",
+      "sourceLocator": "§3, p. 265",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Steady state is the denoised image",
+      "sourceQuote": "steady state which is the denoised image.",
+      "sourceLocator": "Abstract, p. 259",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Least-squares forerunner (2.2a-c) with int (u-u0)^2 = sigma^2",
+      "sourceQuote": "dimensional continuous framework their con-",
+      "sourceLocator": "Eqs. 2.2a-c, p. 260",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Its results are disappointing but better than the MEM",
+      "sourceQuote": "ever, the results are again disappointing (but",
+      "sourceLocator": "§2, p. 260",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "(2.3a) total variation objective",
+      "sourceQuote": "Thus, our constrained minimization problem",
+      "sourceLocator": "Eq. 2.3a, p. 260",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "(2.3b) mean constraint",
+      "sourceQuote": "This constraint signifies the fact that the white",
+      "sourceLocator": "Eq. 2.3b, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "(2.3c) int 1/2 (u-u0)^2 = sigma^2 as printed",
+      "sourceQuote": "The second constraint uses a priori information",
+      "sourceLocator": "Eq. 2.3c, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "One linear and one nonlinear constraint; method general in number and shape",
+      "sourceQuote": "constraint. The method is totally general as re-",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "(2.4a-b) Euler-Lagrange equation with lambda_1, lambda_2",
+      "sourceQuote": "We arrive at the Euler-Lagrange equations",
+      "sourceLocator": "Eqs. 2.4a-b, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "(2.5a-c) evolution equation and Neumann condition",
+      "sourceQuote": "tion with time as an evolution parameter, or",
+      "sourceLocator": "Eqs. 2.5a-c, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "The mean constraint is kept by the evolution",
+      "sourceQuote": "our evolution procedure (2.5a-c) if the mean of",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "(2.6) multiplier",
+      "sourceQuote": "(2.5a) vanishes. We then have",
+      "sourceLocator": "Eq. 2.6, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "lambda(t) appears to converge",
+      "sourceQuote": "appears to converge as t",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Alvarez-Lions-Morel: lambda = 0 and the right side times |grad u|",
+      "sourceQuote": "as a model for smoothing and edge detection.",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Level curves move with curvature over gradient magnitude",
+      "sourceQuote": "level surface divided by the magnitude of the",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Constraints prevent distortion and give a nontrivial steady state",
+      "sourceQuote": "needed to prevent distortion and to obtain a",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Second step projects onto the constraint set",
+      "sourceQuote": "the level set divided by the magnitude of the gradient of the image, and a second step which projects the image back onto",
+      "sourceLocator": "Abstract, p. 259",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Geman-Reynolds: simulated annealing, slow, global minimum",
+      "sourceQuote": "simulated annealing, which is a computationally",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "A fast PDE solver for a 'good' local minimum",
+      "sourceQuote": "computes a “good” local minimum of the TV",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "Two confidential contract reports",
+      "sourceQuote": "this method in two confidential contract reports",
+      "sourceLocator": "§2, p. 261; refs. 11-12, p. 268",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Gradient-projection method of Rosen",
+      "sourceQuote": "fact that it is merely the gradient-projection",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "(2.7a-d) grid, time and initial data",
+      "sourceQuote": "The modified initial data are chosen so that",
+      "sourceLocator": "Eqs. 2.7a-d, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "(2.9a) differences, not divided by h",
+      "sourceQuote": "and similarly for",
+      "sourceLocator": "Eq. 2.9a, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "(2.9b) minmod",
+      "sourceQuote": "m(a, b) = minmod(a, b)",
+      "sourceLocator": "Eq. 2.9b, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "(2.8a) update with minmod in the cross direction",
+      "sourceQuote": "The numerical approximation to (2.5), (2.6) is",
+      "sourceLocator": "Eq. 2.8a, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "(2.8b) boundary conditions as printed",
+      "sourceQuote": "with boundary conditions",
+      "sourceLocator": "Eq. 2.8b, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "(2.9c) discrete multiplier, forward differences without minmod",
+      "sourceQuote": "is defined discreetly via",
+      "sourceLocator": "Eq. 2.9c, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "(2.9d) step restriction, constant c not given",
+      "sourceQuote": "A step size restriction is imposed for stability:",
+      "sourceLocator": "Eq. 2.9d, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "(3.1) SNR as a ratio of sums of squares",
+      "sourceQuote": "Signal to noise ratio (SNR) is defined by:",
+      "sourceLocator": "Eq. 3.1, p. 265",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Fig. 1-2: bars of 38x38 pixels, 256 levels, from Fig. 3a",
+      "sourceQuote": "from fig. 3a. This is 38 by 38 pixels wide 256 gray",
+      "sourceLocator": "§3, p. 266",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Fig. 3: 256x256 resolution chart, USC IPI, Wiener filter with spectrum from the noisy image",
+      "sourceQuote": "original 256 x 256 pixels resolution chart. Fig. 3b",
+      "sourceLocator": "§3, p. 267",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Fig. 4: 256x256 airplane, SNR 1, Wiener with moving average",
+      "sourceQuote": "spectrum estimated from the noisy image, via a",
+      "sourceLocator": "§3, p. 268",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Fig. 5: 512x512 tank, SNR 4 in the text, 1.0 in the caption",
+      "sourceQuote": "result of adding Gaussian white noise SNR 4.",
+      "sourceLocator": "§3, p. 268; Fig. 5, p. 267",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "The error is fairly hollow",
+      "sourceQuote": "fairly “hollow”. It is zero both within the origi-",
+      "sourceLocator": "§3, p. 266",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The procedure appears to beat the human eye",
+      "sourceQuote": "It appears that our denoising procedure beats",
+      "sourceLocator": "§3, p. 267",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "Wiener result has background noise and oscillatory artifacts",
+      "sourceQuote": "oscillatory artifacts.",
+      "sourceLocator": "§3, p. 268",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "More constraints will yield more details",
+      "sourceQuote": "Our recent experiments indicate that the use",
+      "sourceLocator": "§3, p. 268",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "C1: minimise the total variation norm",
+      "sourceQuote": "pose to denoise images by minimizing the total",
+      "sourceLocator": "§1, p. 259",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "C2: simple, relatively fast, state of the art for very noisy images, noninvasive",
+      "sourceQuote": "state-of-the-art for very noisy images. The method is noninvasive, yielding sharp edges in the image. The technique could",
+      "sourceLocator": "Abstract, p. 259",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "TV conjectured to be the proper norm in [6]",
+      "sourceQuote": "images is the total variation (TV) norm and not",
+      "sourceLocator": "§1, p. 259",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "BV is the proper class for many tasks; the L1 result looks better, partly psychological",
+      "sourceQuote": "This may be at least partly psychological; how-",
+      "sourceLocator": "§2, p. 260",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Builds on shock-filter work [6,7]",
+      "sourceQuote": "shock related image enhancement [6,7], we pro-",
+      "sourceLocator": "§1, p. 259",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Phillips and Twomey as first attempts",
+      "sourceQuote": "made by Phillips [1] and later refined by Twomey",
+      "sourceLocator": "§2, p. 260",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Misprint 9: text and captions exchange Wiener and TV panels",
+      "sourceQuote": "SNR 1. Fig. 3c shows the result of our denoising",
+      "sourceLocator": "§3, p. 267; Figs. 3-4",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "TV-L1 flow uses this denoising model as the step for fixed v (candidate feeds_into tv-l1-optical-flow)",
+      "sourceQuote": "This is the total variation based image denoising model of Rudin, Osher and",
+      "sourceLocator": "§2.1, Eq. 6",
+      "sourceId": "zach2007-tvl1",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c014",
+      "claim": "lambda_1 = 0",
+      "sourceQuote": "We arrive at the Euler-Lagrange equations",
+      "sourceLocator": "Eq. 2.4a, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "integrate (2.4a): the divergence vanishes by (2.4b), int (u-u0) = 0 by (2.3b)"
+    },
+    {
+      "id": "c017",
+      "claim": "lambda = -A / int (u-u0)^2; 2 sigma^2 follows from (2.3c), sigma^2 from (2.2c)",
+      "sourceQuote": "(2.5Sa) by (u — uy) and integrate by parts over 2.",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "int (u-u0) div(grad u/|grad u|) = -A with A = int(|grad u| - grad u0 . grad u/|grad u|)"
+    },
+    {
+      "id": "c033",
+      "claim": "Constraint level: sigma^2 and not 2 sigma^2 agrees with sigma as the noise standard deviation",
+      "sourceQuote": "The second constraint uses a priori information",
+      "sourceLocator": "Eqs. 2.2c, 2.3c, 2.6, 2.7d, 2.9c",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "1/2 dR/dt = A(R/D - 1), so R tends to D for A < 0. Runs with a matching discretisation: R/sigma^2 = 1.000 for D = sigma^2 and 2.000 for D = 2 sigma^2, on bars and on a 64x64 scene"
+    },
+    {
+      "id": "c034",
+      "claim": "Ratios 1.15-1.20 with (2.9c) come from the different gradient discretisation",
+      "sourceQuote": "The numerical approximation to (2.5), (2.6) is",
+      "sourceLocator": "Eqs. 2.8a, 2.9c, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "reproduced: 1.21 with 1e-6 under the roots, 1.15 with 1; 1.000 when lambda uses the divergence of the update"
+    },
+    {
+      "id": "c035",
+      "claim": "First run of the note: near-constant result with 2 sigma^2",
+      "sourceQuote": "signal with additive Gaussian white noise, signal",
+      "sourceLocator": "Fig. 1, p. 266",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "reproduced with other noise: ratios 1.97 and 2.01, RMS error 120-123, noisy input 123"
+    },
+    {
+      "id": "c036",
+      "claim": "At SNR 1 a constant image satisfies (2.3b) and (2.3c)",
+      "sourceQuote": "to noise ratio SNR 1. Fig. 1d shows the noisy",
+      "sourceLocator": "§3, p. 266",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "variance of u0 is 2.02 sigma^2 in the run"
+    },
+    {
+      "id": "c037",
+      "claim": "Steady state agrees with a dual solver of the constrained problem",
+      "sourceQuote": "computes a “good” local minimum of the TV",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "RMS distance 1.6 grey levels without minmod, 1 added under the roots"
+    },
+    {
+      "id": "c039",
+      "claim": "SNR 1/2 is twice the noise variance, sqrt2 in standard deviation",
+      "sourceQuote": "white noise as signal. Fig. 2b shows the noisy",
+      "sourceLocator": "§3, p. 266",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "from (3.1)"
+    },
+    {
+      "id": "c054",
+      "claim": "Not stated: sigma, dt, c, iteration counts, stopping rule, phi, rule for zero gradient, error measures, times, sigma estimator",
+      "sourceQuote": "A step size restriction is imposed for stability:",
+      "sourceLocator": "whole paper",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "all 10 pages read"
+    },
+    {
+      "id": "c055",
+      "claim": "Zero gradient undefined in (2.8a) and (2.9c)",
+      "sourceQuote": "The numerical approximation to (2.5), (2.6) is",
+      "sourceLocator": "Eqs. 2.8a, 2.9c, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "0/0; the paper gives no rule"
+    },
+    {
+      "id": "c056",
+      "claim": "Step bound of order |Delta u|/(4h); with eps^2 under the roots dt/h <= eps/4",
+      "sourceQuote": "A step size restriction is imposed for stability:",
+      "sourceLocator": "Eq. 2.9d, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "four arcs of weight (dt/h)/|Delta|; runs: eps = 1 settles at 0.2 and oscillates from 0.5, eps = 10 settles at 2 and oscillates at 5"
+    },
+    {
+      "id": "c057",
+      "claim": "The constraint set is a sphere, so nonconvex",
+      "sourceQuote": "Thus we have one linear and one nonlinear",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "equality constraint on a norm"
+    },
+    {
+      "id": "c058",
+      "claim": "Misprint 1: domain 0 for Omega in (2.3c)",
+      "sourceQuote": "This constraint signifies the fact that the white",
+      "sourceLocator": "Eq. 2.3c, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "confirmed on the page image"
+    },
+    {
+      "id": "c059",
+      "claim": "Misprint 2: 2.2c and 2.7d against 2.3c, 2.6 and 2.9c",
+      "sourceQuote": "the constraints are both satisfied initially, i.e.",
+      "sourceLocator": "Eqs. 2.2c-2.9c",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "confirmed on the page images; (2.7d) gives int (u^0-u_0)^2 = sigma^2"
+    },
+    {
+      "id": "c060",
+      "claim": "Misprint 3: missing square in the second fraction of (2.8a)",
+      "sourceQuote": "The numerical approximation to (2.5), (2.6) is",
+      "sourceLocator": "Eq. 2.8a, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "confirmed on the page image; printed radicand negative at 35 % of pixels at the first step"
+    },
+    {
+      "id": "c061",
+      "claim": "Misprint 4: u_i0 = u_iN = u_i,N-1",
+      "sourceQuote": "with boundary conditions",
+      "sourceLocator": "Eq. 2.8b, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "confirmed on the page image; on a ramp column 0 takes the value of the opposite side"
+    },
+    {
+      "id": "c062",
+      "claim": "Misprint 5: spurious k in (2.9c)",
+      "sourceQuote": "is defined discreetly via",
+      "sourceLocator": "Eq. 2.9c, p. 262",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "confirmed on the page image"
+    },
+    {
+      "id": "c063",
+      "claim": "Misprint 6: u^0 of (2.9c) is the perturbed start, (2.6) has u_0",
+      "sourceQuote": "is defined discreetly via",
+      "sourceLocator": "Eqs. 2.6, 2.7d, 2.9c",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "confirmed as an inconsistency; ratio 1.138 against 1.151 in a run"
+    },
+    {
+      "id": "c064",
+      "claim": "Misprint 7: reference numbers shifted by one",
+      "sourceQuote": "[1] B.R. Frieden, Restoring with maximum likelihood and",
+      "sourceLocator": "§2, p. 260; p. 268",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "Phillips is [2], Twomey [3,4]"
+    },
+    {
+      "id": "c065",
+      "claim": "Misprints 8, 10, 11: panel labels, SNR of Fig. 5, figure pointers",
+      "sourceQuote": "and 2c.",
+      "sourceLocator": "Figs. 1, 2, 5; p. 267",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "confirmed on the page images"
+    },
+    {
+      "id": "c067",
+      "claim": "Item 12: velocity curvature/|grad u| belongs to the unmultiplied equation",
+      "sourceQuote": "normal velocity equal to the curvature of the",
+      "sourceLocator": "§2, p. 261",
+      "sourceId": "rudin1992-total-variation",
+      "quoteVerified": true,
+      "note": "normal velocity = u_t/|grad u|, u_t = curvature for (2.5a) with lambda = 0"
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "All equations read from page images; scheme implemented and run. Constraint level settled: int (u-u0)^2 = sigma^2, lambda with 1/sigma^2; residual ratio 1.000 (2.000 with the printed 2 sigma^2) when lambda uses the divergence of the update. The note's ratio 1.20 was reproduced and traced to the different gradient discretisation of (2.9c). Added: lambda_1 = 0, step bound with a regulariser, effect sizes of misprints 3 and 6, TV-L1 feeds_into candidate. Slug in the update plan corrected. All listed misprints confirmed."
+}

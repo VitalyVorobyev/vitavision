@@ -1,0 +1,717 @@
+{
+  "slug": "he2013-guided-filter",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "a7ee47d08568d7608807b42c942d1b815e678e75d7bde28f7e387fe589e65111",
+  "sources": [
+    {
+      "id": "he2013-guided-filter",
+      "cacheFile": "docs/papers/.cache/he2013-guided-filter.txt",
+      "cacheHash": "6946c976675e18dafb4b55f79244e8c7a39bb614342e8c2c285aeb50ae5f3d3c"
+    },
+    {
+      "id": "he2013-guided-filter",
+      "cacheFile": "docs/papers/.cache/he2013-guided-filter.pdf",
+      "cacheHash": "3c2cf1949edc72aec0d4541ca76a9b2e1d8a85d37b52081d08a1f98ea0fd65da"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 64,
+    "derived": 19,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Eq. 1, linear in p; I and p may be identical",
+      "sourceQuote": "function of the guidance image I and independent of p. This",
+      "sourceLocator": "Eq. 1, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Eq. 2 joint bilateral kernel without the factor 1/2",
+      "sourceQuote": "parameter to ensure that",
+      "sourceLocator": "Eq. 2, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Eq. 3 implicit filters Aq = p",
+      "sourceQuote": "optimize a quadratic function and solve a linear system in",
+      "sourceLocator": "Eq. 3, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Fig. 2 input scaled in [0, 1]; not repeated elsewhere",
+      "sourceQuote": "guidance I is identical to the input p. The input image is scaled in",
+      "sourceLocator": "Fig. 2, p. 5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Eq. 5, no statistical noise model",
+      "sourceQuote": "as the input p subtracting some unwanted components n",
+      "sourceLocator": "Eq. 5, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Window sums are box means, linear time for any radius",
+      "sourceQuote": "burden is the mean filter",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C1 novel explicit filter from a local linear model",
+      "sourceQuote": "computes the filtering output by considering the content of a guidance image, which can be the input image itself or another different",
+      "sourceLocator": "Abstract",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C2 like the bilateral filter, better near edges",
+      "sourceQuote": "image. The guided filter can be used as an edge-preserving smoothing operator like the popular bilateral filter [1], but it has better",
+      "sourceLocator": "Abstract",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C3 structure transfer",
+      "sourceQuote": "image to the filtering output, enabling new filtering applications like dehazing and guided feathering. Moreover, the guided filter",
+      "sourceLocator": "Abstract",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C4 nonapproximate linear time; one of the fastest",
+      "sourceQuote": "naturally has a fast and nonapproximate linear time algorithm, regardless of the kernel size and the intensity range. Currently, it is one",
+      "sourceLocator": "Abstract",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "40 ms per megapixel, gray-scale, CPU",
+      "sourceQuote": "40 ms per mega-pixel performing gray-scale filtering: To the",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Eq. 4 and grad q = a grad I",
+      "sourceQuote": "local linear model ensures that q has an edge only if I has an",
+      "sourceLocator": "Eq. 4, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Eq. 6 ridge cost",
+      "sourceQuote": "we minimize the following cost function in the window",
+      "sourceLocator": "Eq. 6, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eqs. 9-10 averaging over windows",
+      "sourceQuote": "simple strategy is to average all the possible values of",
+      "sourceLocator": "Eq. 9, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "grad q approx mean a grad I after averaging",
+      "sourceQuote": "expected to be much smaller than that of I near strong edges.",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Overlapping windows popular in denoising, building block of BM3D",
+      "sourceQuote": "denoising (see [53]) and is a building block of the very",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Self-guided a = var/(var + eps), b = (1 - a) mu; eps = 0 case",
+      "sourceQuote": "investigate the special case where the guide I is identical to",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "High variance and flat patch cases",
+      "sourceQuote": "middle of a “flat patch” area, its value becomes the average",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "epsilon as the threshold, similar to sigma_r^2",
+      "sourceQuote": "variance” one is given by the parameter",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Flat region: cascade of two box means; empirical correspondence r-sigma_s, eps-sigma_r^2",
+      "sourceQuote": "cascade of two box mean filters whose radius is r. Cascades",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "PSNR table 39.38 ... 37.72; not ground truth; 40 dB",
+      "sourceQuote": "It is often considered as visually insensitive when",
+      "sourceLocator": "Fig. 2, p. 5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Step edge: bracket close to zero across the edge; flat patch: LTI low-pass",
+      "sourceQuote": "and Ij are on the same side of an edge, while they have",
+      "sourceLocator": "§3.3, p. 5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Fig. 4 settings r 7, eps 0.1^2; r 8, eps 0.2^2",
+      "sourceQuote": "textured patch and a constant patch (guided filter:",
+      "sourceLocator": "Fig. 4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Gaussian guided filter, w_ik, sigma_g = sigma_s/sqrt2, footnote 3",
+      "sourceQuote": "This problem can be solved by using a Gaussian weighted",
+      "sourceLocator": "Eq. 17, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Recursive Gaussian 15 against two operations; original filter \"always good enough\"",
+      "sourceQuote": "the box filter (15 operations versus two operations per pixel",
+      "sourceLocator": "§4, p. 10",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Detail enhancement: base plus boosted detail",
+      "sourceQuote": "the boosted detail layer and the base layer. An elaborate",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Bilateral gradient reversal: q sharper than p; cannot be safely avoided",
+      "sourceQuote": "tuning parameters because natural images usually have",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Patch-wise guarantee, self-guided; approximate after averaging",
+      "sourceQuote": "model (4), it is guaranteed to not have gradient reversal in the",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Fig. 6: height 1, 20 pixels, r 30, eps 0.15^2; small but essential weights",
+      "sourceQuote": "edge. In this example, the edge height is 1 and the edge slope spans",
+      "sourceLocator": "Fig. 6, p. 7",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Domain Transform also shows gradient reversal",
+      "sourceQuote": "in the recent edge-preserving Domain Transform filter [38]",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Colour guide, Eqs. 18-21",
+      "sourceQuote": "multichannel, we rewrite the local linear model (4) as",
+      "sourceLocator": "Eqs. 18-21, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "About 30 operations per matrix",
+      "sourceQuote": "4. In (19), we have to invert a 3-by-3 symmetric matrix. The solution can",
+      "sourceLocator": "Footnote 4, p. 9",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Fig. 8 halos with the gray guide; misprint 3 (double negation)",
+      "sourceQuote": "edge is not undistinguishable in gray-scale.",
+      "sourceLocator": "Fig. 8, p. 7",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Colour guide essential for matting and dehazing",
+      "sourceQuote": "linear model is more likely to be valid in the RGB color",
+      "sourceLocator": "§3.5, p. 7",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Structure transfer; guided feathering from a binary mask",
+      "sourceQuote": "the output q, even if the filtering input p is smooth (see Fig. 9).",
+      "sourceLocator": "§3.6, p. 7",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Fig. 10 settings r 60, eps 0.01^2; sigma_s 60, sigma_r 0.01; DT 60, 0.5",
+      "sourceQuote": "input mask and does not improve the quality).",
+      "sourceLocator": "Fig. 10, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Matting cost and linear system",
+      "sourceQuote": "optimal. To solve for the unknown alpha matte, this method",
+      "sourceLocator": "Eqs. 22-23, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Matting Laplacian elements and L = |w|(U - W)",
+      "sourceQuote": "we find that the elements of the matting Laplacian matrix",
+      "sourceLocator": "Eqs. 24-25, 27, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Elad [43]: bilateral filter as one Jacobi iteration",
+      "sourceQuote": "bilateral filter is one Jacobi iteration in solving the Gaussian",
+      "sourceLocator": "§2.2, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Algorithm 1, five steps",
+      "sourceQuote": "algorithm, fmean is a mean filter with a window radius r.",
+      "sourceLocator": "Algorithm 1, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Algorithm 2 moving sum",
+      "sourceQuote": "2: for i ¼ 1 to end do",
+      "sourceLocator": "Algorithm 2, p. 9",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Two operations per direction, five plus one division as printed",
+      "sourceQuote": "pixel, five addition/subtraction operations and one @",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Table 1: 6, 17, 33, 9+8K, 4, 18 mean filters and run times",
+      "sourceQuote": "needed in different scenarios. Here, the",
+      "sourceLocator": "Table 1, p. 9",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Joint upsampling variant",
+      "sourceQuote": "scale (replacing the mean filter on a and b), and compute the",
+      "sourceLocator": "§5, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Hardware, C++, single core, no SIMD unless specified; mean filter 5-7 ms/Mp",
+      "sourceQuote": "Intel core i7 3.0 GHz CPU and 8 GB RAM. The",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Table 2 run times 155, 310, 40, 80, 65, 120, 1000, 40",
+      "sourceQuote": "histograms (B ¼ 32) and 310 ms/Mp using 64-bin as",
+      "sourceLocator": "Table 2, p. 9",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "6B against 2B + 2; unpublished state of the art",
+      "sourceQuote": "operations per pixel. With SSE our implementation of",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Table 3: >10,000, >=1,000, 160, 60, 300, 150",
+      "sourceQuote": "takes 160 ms/Mp, and its Recursive Filter (RF) version takes",
+      "sourceLocator": "Table 3, p. 9",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Feathering under 1 s, closed form about two minutes",
+      "sourceQuote": "this 6-mega-pixel image, while the closed-form solution",
+      "sourceLocator": "§5, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Dehazing 40 ms for 600x400, against 10 s",
+      "sourceQuote": "10 seconds using the matting Laplacian matrix as in [11].",
+      "sourceLocator": "§5, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Joint bilateral upsampling 180 ms, 2 s/Mp in [31], guided 20 ms/Mp",
+      "sourceQuote": "implementation, the joint bilateral upsampling takes 180 ms",
+      "sourceLocator": "§5, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Implicit filters take at least a few seconds",
+      "sourceQuote": "process a one megapixel image either by preconditioning",
+      "sourceLocator": "§2.2, p. 2",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Brute-force bilateral O(N r^2)",
+      "sourceQuote": "efficiency. A brute-force implementation is",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Application settings table",
+      "sourceQuote": "Fig. 12. Detail enhancement. The parameters are",
+      "sourceLocator": "Figs. 12-16, 18",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Feathering visually comparable; global sampling; alphamatting June 2012",
+      "sourceQuote": "with the closed-form solution in this short hair case. Both",
+      "sourceLocator": "§5, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Haze: max filter first; visually similar",
+      "sourceQuote": "to counteract the morphological effects of the min filter (see",
+      "sourceLocator": "§5, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Halos against gradient reversal; unavoidable for local filters; WLS intensity shift",
+      "sourceQuote": "edges. “Halos” refer to the artifacts of unwanted smoothing",
+      "sourceLocator": "§5, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "ECCV 2010 version; new applications since then; changes not listed",
+      "sourceQuote": "A preliminary version of this paper was published in",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "tomasi1998: compared_with, high, hosted on the older page",
+      "sourceQuote": "filter has good edge-preserving smoothing properties like the",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c072",
+      "claim": "perona1990: no edge, background only",
+      "sourceQuote": "image. The pioneer work of anisotropic diffusion [7] uses the",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c073",
+      "claim": "rudin1992: no edge, text only; nonaverage filters often expensive",
+      "sourceQuote": "equivalent to iterative median filtering [46]. The L",
+      "sourceLocator": "§2.3, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c074",
+      "claim": "Bilateral filter independently proposed in [12], [13], [1]",
+      "sourceQuote": "filter, independently proposed in [12], [13], and [1] and",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "integral-image: prerequisite candidate, [57] is Crow 1984, one of two options",
+      "sourceQuote": "[57] or a simple moving sum method (see Algorithm 2).",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c076",
+      "claim": "Cost-volume stereo [23], [24] enabled by the filter",
+      "sourceQuote": "matching algorithm [23]. A similar stereo method is",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c014",
+      "claim": "Eqs. 7-8 solve Eq. 6; epsilon is compared with the variance, not with the window size",
+      "sourceQuote": "Equation (6) is the linear ridge regression model [51], [52]",
+      "sourceLocator": "Eqs. 7-8, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "least squares on a random window agrees to 1e-16"
+    },
+    {
+      "id": "c022",
+      "claim": "Correspondence in the Tomasi convention: r/sqrt2, sqrt(eps/2); widths 6.9 against 5.7 pixels at r = 8",
+      "sourceQuote": "of box filters are good approximations of Gaussian filters.",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "variance of a box of width 2r+1 is r(r+1)/3. Added by the verifier"
+    },
+    {
+      "id": "c024",
+      "claim": "Eq. 11 kernel; Eqs. 12-16 proof; weights sum to 1",
+      "sourceQuote": "prove that the kernel weights is explicitly expressed by",
+      "sourceLocator": "Eq. 11, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "page images read; explicit kernel times p equals Algorithm 1 to 2e-15, row sums 1 to 3e-16, border included with normalised means"
+    },
+    {
+      "id": "c027",
+      "claim": "Weights can be negative; example entry -0.25",
+      "sourceQuote": "edge. In the middle row are the kernels in a patch with small",
+      "sourceLocator": "§3.3, p. 5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "re-run with an own explicit kernel: -0.2539"
+    },
+    {
+      "id": "c034",
+      "claim": "Exact only for Eq. 4: 0 of 20 samples at the Fig. 6 setting, 10 of 20 up to 1.047 at r 8, eps 0.01; bilateral 14 of 20 up to 1.65",
+      "sourceQuote": "conclusion is still approximately true. In practice, we do not",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "re-run with an independent implementation; enhanced ramp q + 5d: smallest slope +0.054 and +0.041 (guided), -0.079 (bilateral)"
+    },
+    {
+      "id": "c044",
+      "claim": "One Jacobi iteration with Lambda = |w| W_d gives Wp",
+      "sourceQuote": "Following the strategy in [43], we prove that the output of",
+      "sourceLocator": "Eqs. 26-31, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "own run on a periodic guide: agreement 2e-16"
+    },
+    {
+      "id": "c046",
+      "claim": "Expectation 2 holds for eps to 0",
+      "sourceQuote": "constraint in (22) is soft. Equation (29) is then reduced to",
+      "sourceLocator": "Eq. 30, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "own run: mean 2.0000 (eps 1e-9), 1.870 (0.01), 1.417 (0.1)"
+    },
+    {
+      "id": "c063",
+      "claim": "Apart from the alphamatting ranking all comparisons in §5 are visual",
+      "sourceQuote": "ting benchmark (www.alphamatting.com, performance re-",
+      "sourceLocator": "§5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Corrected: the note said all"
+    },
+    {
+      "id": "c066",
+      "claim": "Self-guided: noise next to a strong edge is kept (0.070 against 0.022 away from it)",
+      "sourceQuote": "middle of a “high variance” area, then its value is",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "own run, unit step, noise 0.1, r 5, eps 0.2^2; bilateral 0.038 and 0.037. Added by the verifier"
+    },
+    {
+      "id": "c067",
+      "claim": "eps in squared guide units: 255^2 eps for 0-255",
+      "sourceQuote": "guidance I is identical to the input p. The input image is scaled in",
+      "sourceLocator": "§3.2",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "own run: equal to 2e-12"
+    },
+    {
+      "id": "c068",
+      "claim": "Gray guide replicated to three channels equals the gray filter with eps/3",
+      "sourceQuote": "Here Ii is a 3 1 color vector, ak is a 3 1 coefficient vector,",
+      "sourceLocator": "Eqs. 19-21, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "a^T I = 3 cov/(3 var + eps) g; own run 6e-16. Added by the verifier"
+    },
+    {
+      "id": "c069",
+      "claim": "Precision matters for small eps",
+      "sourceQuote": "burden is the mean filter",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "own run, 1 Mp, integral images in float32: variance down to -0.0011, error 0.028 at eps 1e-6, 0.0017 at 1e-2"
+    },
+    {
+      "id": "c077",
+      "claim": "Misprint 1: code citation [22] should be [27]",
+      "sourceQuote": "in [22], including both gray-scale and color versions.",
+      "sourceLocator": "§4, p. 9",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "§1 says \"We have provided a public code to facilitate future studies [27]\"; reference list: [22] ECCV paper, [27] Matlab code"
+    },
+    {
+      "id": "c078",
+      "claim": "Misprint 2: five operations do not follow from two per direction",
+      "sourceQuote": "takes two operations (addition/subtraction) per pixel along",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "two directions x two = 4, for the moving sum and for separable 1-D prefix sums; a 2-D integral image needs 2 to build and 3 to read = 5"
+    },
+    {
+      "id": "c079",
+      "claim": "Misprint 4: index i reused in Eq. 15",
+      "sourceQuote": "otherwise. On the other hand, the partial derivative",
+      "sourceLocator": "Eq. 15, p. 5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "page image read"
+    },
+    {
+      "id": "c080",
+      "claim": "Misprint 5: all nine PSNR values below 40 dB",
+      "sourceQuote": "It is often considered as visually insensitive when",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "maximum 39.38"
+    },
+    {
+      "id": "c081",
+      "claim": "Misprint 6: recombination with the base layer or with the input",
+      "sourceQuote": "detail layer is magnified and recombined with the input",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "both forms run; the base-layer form matches Fig. 5. Added by the verifier"
+    },
+    {
+      "id": "c082",
+      "claim": "Misprint 7: caption and labels (d), (e) swapped",
+      "sourceQuote": "(d) Using the matting Laplacian in [11]. (e) Recovered image using (c).",
+      "sourceLocator": "Fig. 16, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "labels read in the page image. Added by the verifier"
+    },
+    {
+      "id": "c083",
+      "claim": "Not stated: border rule, precision, choice of eps and r, ground-truth error, intensity range of other figures, hardware of §5",
+      "sourceQuote": "We experiment with the running time in a PC with an",
+      "sourceLocator": "§4, pp. 8-9",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "all 13 pages searched, no hit for border, boundary, padding, precision, MSE"
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Full text read; pages 3-12 (all equations, tables, figures) read as images; gray, colour and Gaussian variants, explicit kernel, Jacobi identity and borders implemented and run. First pass: 4 statements corrected (every step a box mean; only a_k printed in the text; detail added back to the input; all comparisons visual). Omissions added: convention of the r-sigma correspondence, Elad's Jacobi result, independent origin of the bilateral filter, noise kept at strong edges, replicated gray guide, two further inconsistencies (recombination, Fig. 16 caption). Misprints 1-5 of the note confirmed."
+}

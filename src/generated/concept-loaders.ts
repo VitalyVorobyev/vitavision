@@ -18,6 +18,7 @@ export const conceptHtmlLoaders: Record<string, () => Promise<GeneratedHtmlModul
   "hand-eye-calibration": () => import("./content/concepts/hand-eye-calibration.ts"),
   "hessian-saddle-response": () => import("./content/concepts/hessian-saddle-response.ts"),
   "homography": () => import("./content/concepts/homography.ts"),
+  "image-denoising": () => import("./content/concepts/image-denoising.ts"),
   "image-gradient": () => import("./content/concepts/image-gradient.ts"),
   "image-pyramid": () => import("./content/concepts/image-pyramid.ts"),
   "integral-image": () => import("./content/concepts/integral-image.ts"),

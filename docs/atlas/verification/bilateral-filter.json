@@ -1,0 +1,574 @@
+{
+  "slug": "bilateral-filter",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "2babf29e3d2b6b5bac656896c5c57a64a6bda39c66739af3d24144f3d6a32534",
+  "sources": [
+    {
+      "id": "tomasi1998-bilateral-filter",
+      "cacheFile": "docs/papers/.cache/tomasi1998-bilateral-filter.txt",
+      "cacheHash": "fd37e831fc23c04b8b77d8408ba05fa0fdfeaf4e5441da047e865f6d0c1d0a82"
+    },
+    {
+      "id": "tomasi1998-bilateral-filter",
+      "cacheFile": "docs/papers/.cache/tomasi1998-bilateral-filter.pdf",
+      "cacheHash": "086f8530c42b274b2c4d6bfcf5242f925bd9c8e1cc0cc4bb461b4ff2a558c664"
+    },
+    {
+      "id": "he2013-guided-filter",
+      "cacheFile": "docs/papers/.cache/he2013-guided-filter.txt",
+      "cacheHash": "6946c976675e18dafb4b55f79244e8c7a39bb614342e8c2c285aeb50ae5f3d3c"
+    },
+    {
+      "id": "he2013-guided-filter",
+      "cacheFile": "docs/papers/.cache/he2013-guided-filter.pdf",
+      "cacheHash": "3c2cf1949edc72aec0d4541ca76a9b2e1d8a85d37b52081d08a1f98ea0fd65da"
+    },
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.txt",
+      "cacheHash": "541f122eb5d760630d6b23440e1f66fb8969180fe39fa44d8e11d2fe08322a5f"
+    },
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.pdf",
+      "cacheHash": "6c5d67f2ad36e4fabd9ff21e66e27fc759720233e967c8f9fff9a9203a8d03d1"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 38,
+    "derived": 24,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Edge-preserving smoothing by a nonlinear combination of nearby values, weighted by closeness and similarity",
+      "sourceQuote": "edges, by means of a nonlinear combination of nearby",
+      "sourceLocator": "Abstract",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Noniterative: output computed in one pass",
+      "sourceQuote": "In this paper, we propose a noniterative scheme for edge",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Gray or multiband input and output",
+      "sourceQuote": "output images may be multiband.",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Bilateral output and normalisation k(x), written as sums over a finite window",
+      "sourceQuote": "Combined domain and range filtering will be denoted",
+      "sourceLocator": "Eqs. 5-6, p. 2",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Closeness weight: Gaussian of spatial distance with the factor 1/2",
+      "sourceQuote": "is the Euclidean distance between",
+      "sourceLocator": "§2.1, p. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Similarity weight: Gaussian of the value distance with the factor 1/2",
+      "sourceQuote": "is a suitable measure of distance between the two intensity",
+      "sourceLocator": "§2.1, p. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "sigma_r in units of the image values; gain on the image needs the same gain on sigma_r",
+      "sourceQuote": "or attenuated,",
+      "sourceLocator": "§2.1, p. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Colour: one scalar weight from the full colour vector, Euclidean distance in CIE-Lab",
+      "sourceQuote": "to perceived dissimilarity by using Euclidean distance in the",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Twice as expensive as a nonseparable domain filter of the same size; no timing, size or hardware",
+      "sourceQuote": "as expensive as a nonseparable domain filter of the same",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Range filter alone is a gray map from the histogram",
+      "sourceQuote": "Range filtering merely transforms the gray map",
+      "sourceLocator": "§3, Eq. 7, p. 4",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "It narrows a bell-shaped histogram",
+      "sourceQuote": "flanks of the histogram are compressed together.",
+      "sourceLocator": "§3, p. 4",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "sigma_r = 100 or 300 with small sigma_d acts as a Gaussian filter; values 1 to 254",
+      "sourceQuote": "to the overall range of values in the image (1 through 254),",
+      "sourceLocator": "§4, p. 4; Fig. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "sigma_d = 10, sigma_r = 100 crisper but hazy against sigma_d = 3",
+      "sourceQuote": "image is crisper than that above it, although somewhat hazy.",
+      "sourceLocator": "§4, p. 4; Fig. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Separate filtering sharpens the pink band but does not shrink it; the joint CIE-Lab distance shrinks it",
+      "sourceQuote": "components sharpens the pink band, but does not shrink it. Combined",
+      "sourceLocator": "Fig. 6, p. 8",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "One and five passes on a colour portrait; cartoon-like result",
+      "sourceQuote": "cartoon-like appearance of figure 7 (c).",
+      "sourceLocator": "§5, p. 5; Fig. 7, p. 8",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Comparison with diffusion is on the Perona-Malik page",
+      "sourceQuote": "differential equations, and are therefore inherently iterative.",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "compared_with guided-filter, high; bilateral page is older and hosts",
+      "sourceQuote": "filter can be used as an edge-preserving smoothing operator like the popular bilateral filter [1], but it has better",
+      "sourceLocator": "Abstract; §3.2-3.4, §4, §5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Caution: visual examples and run time, no error against ground truth",
+      "sourceQuote": "bilateral filter results are not considered as",
+      "sourceLocator": "footnote 2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Guided filter: linear model of the guide per window, coefficients averaged",
+      "sourceQuote": "coefficients of all windows overlapping i. The averaging",
+      "sourceLocator": "Eqs. 4, 9, 10, pp. 3-4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Guided: cost independent of the radius, exact",
+      "sourceQuote": "algorithm, independent of the window radius r and the",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Bilateral detail gradient can reverse",
+      "sourceQuote": "direction w.r.t. the input signal (see Fig. 5 (top)). When the",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Self-guided: no reversal per window, approximately after averaging",
+      "sourceQuote": "conclusion is still approximately true. In practice, we do not",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Halos with both filters",
+      "sourceQuote": "guided/bilateral filters would concentrate the blurring near",
+      "sourceLocator": "§5, Limitations, p. 11; Fig. 18",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Detail enhancement: base plus boosted detail, factor 5",
+      "sourceQuote": "the boosted detail layer and the base layer. An elaborate",
+      "sourceLocator": "Fig. 12, p. 10; §3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Reversal is unwanted sharpening, halo unwanted smoothing; He et al. keep them apart",
+      "sourceQuote": "artifacts of unwanted sharpening of edges. In the literature,",
+      "sourceLocator": "§5, Limitations, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Ramp of height 1 over 20 pixels; r 30, eps 0.15^2, sigma_s 30, sigma_r 0.15",
+      "sourceQuote": "edge. In this example, the edge height is 1 and the edge slope spans",
+      "sourceLocator": "Fig. 6, p. 7",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Reversal at edge pixels with few similar neighbours; tuning cannot safely avoid it",
+      "sourceQuote": "This artifact is inherent and cannot be safely avoided by",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Gray-scale linear-time bilateral filters sample the range; 32 bins show quantisation artefacts on the HDR example",
+      "sourceQuote": "artifacts even when B",
+      "sourceLocator": "Fig. 11, p. 10; §4, p. 9",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Feathering example, r = 60, eps = 0.01^2, sigma_s = 60, sigma_r = 0.01; bilateral may lose thin structures",
+      "sourceQuote": "bilateral filter may lose some thin structures (see zoom-in).",
+      "sourceLocator": "§3.6, p. 7; Fig. 10, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "He et al. record an independent proposal by several authors",
+      "sourceQuote": "filter, independently proposed in [12], [13], and [1] and",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Buades et al. place the Yaroslavsky filter of 1985 before this filter",
+      "sourceQuote": "The Yaroslavsky filter is less known than more recent",
+      "sourceLocator": "§2.4, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "relation compared_with non-local-means (confidence medium)",
+      "sourceQuote": "experimentation section we only compare the Yaroslavsky",
+      "sourceLocator": "§2.4, p. 3; Table 1, p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Caution: the measured filter does not differ from the bilateral filter in practice",
+      "sourceQuote": "tice, there is no difference between",
+      "sourceLocator": "§2.4, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Non-local means compares patches and has no spatial weight in its window",
+      "sourceQuote": "gle point but the the geometrical configuration in a whole",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Table 1: 129 and 381 against 68 and 292; noise levels and Yaroslavsky parameters not stated",
+      "sourceQuote": "Baboon      507    418    365      381     292",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Separate widths sigma_d and sigma_r",
+      "sourceQuote": "is the Euclidean distance between",
+      "sourceLocator": "§2.1, p. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Non-local means for white noise of known sigma and many similar patches; textures and periodic patterns",
+      "sourceQuote": "case for the NL-means is the textured or periodic case. In",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Buades et al. argue that patch comparison is more robust than single noisy values",
+      "sourceQuote": "grey level values in a single pixel is not so robust when",
+      "sourceLocator": "§2.4, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c004",
+      "claim": "Weights depend on the image, so the filter is nonlinear and not a convolution",
+      "sourceQuote": "filters are nonlinear because their weights depend on image",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": ""
+    },
+    {
+      "id": "c009",
+      "claim": "A width written without the factor 1/2 is sqrt(2) times the width of this page",
+      "sourceQuote": "adjust the sensitivity of the spatial similarity and the",
+      "sourceLocator": "Eq. 2, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "exp(-t^2/s'^2) = exp(-t^2/(2 s^2)) with s = s'/sqrt2. Eq. 2 read on the page image."
+    },
+    {
+      "id": "c010",
+      "claim": "Window, radius ceil(3 sigma_d) and clipped border are implementation conventions; the paper shows a 23x23 support with sigma_d = 5 and gives no rule",
+      "sourceQuote": "neighborhood centered two pixels to the right of the step in (a)",
+      "sourceLocator": "Fig. 1, p. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "Whole paper searched: no window rule and no border rule."
+    },
+    {
+      "id": "c012",
+      "claim": "Similarity table with n entries, one per absolute difference",
+      "sourceQuote": "computation cost considerably is to precompute all values",
+      "sourceLocator": "§4, p. 5",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "The paper prints 2n+1 values for signed differences; n levels have n absolute differences. Table of 256 entries checked in the snippet."
+    },
+    {
+      "id": "c013",
+      "claim": "k(x) >= 1 because the centre weight is 1",
+      "sourceQuote": "term k(x) ensures that the weights for all the pixels add up",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "c = s = 1 at the centre; all weights are positive."
+    },
+    {
+      "id": "c014",
+      "claim": "Snippet: compiles; equals a direct evaluation",
+      "sourceQuote": "Combined domain and range filtering will be denoted",
+      "sourceLocator": "Eqs. 5-6, p. 2",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "Extracted from the page and compiled with overflow checks. Nine image sizes, empty ones included, and five radii: largest difference to an f64 reference 4.6e-4 on a 0-255 scale. Constant image within 4e-4; radius 0 returns the input; zero width and wrong length panic."
+    },
+    {
+      "id": "c015",
+      "claim": "Invalid pixels left out of both sums is an implementation convention",
+      "sourceQuote": "term k(x) ensures that the weights for all the pixels add up",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "Labelled as a convention; the normalisation covers what is left."
+    },
+    {
+      "id": "c017",
+      "claim": "Direct evaluation is proportional to the window area",
+      "sourceQuote": "efficiency. A brute-force implementation is O",
+      "sourceLocator": "§2.1, p. 2",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "O(N r^2)."
+    },
+    {
+      "id": "c018",
+      "claim": "Step 0/100, sigma_d 5, sigma_r 50, 23x23: edge columns 10.3 and 89.7",
+      "sourceQuote": "step in (a) after bilateral filtering with",
+      "sourceLocator": "Fig. 1, p. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "Own implementation: 10.31 and 89.69."
+    },
+    {
+      "id": "c019",
+      "claim": "sigma_r 25, noise 10: edge means within one gray level",
+      "sourceQuote": "A 100-gray-level step perturbed by Gaussian noise with",
+      "sourceLocator": "Fig. 1, p. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "Own implementation: 0.09 and 99.89."
+    },
+    {
+      "id": "c022",
+      "claim": "No error measure in the paper",
+      "sourceQuote": "The parameters used for bilateral filtering in our illus",
+      "sourceLocator": "§7, p. 7",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "All 8 pages searched."
+    },
+    {
+      "id": "c025",
+      "claim": "Impulse: an isolated 255 among values near 100 stays 255",
+      "sourceQuote": "much more distant than",
+      "sourceLocator": "§2.1, p. 3",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "Own implementation: 254.99986 with sigma_d 5, sigma_r 25."
+    },
+    {
+      "id": "c027",
+      "claim": "The output is a weighted mean and can be a colour that no pixel has",
+      "sourceQuote": "an average of similar and nearby pixel values. In smooth",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "Eq. 5 is a convex combination. The paper's 'no new colors' is a statement about its example images."
+    },
+    {
+      "id": "c029",
+      "claim": "The paper does not say what later range weights are computed from",
+      "sourceQuote": "iterations of bilateral filtering of the image in figure 7 (a).",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "Every passage on iteration read."
+    },
+    {
+      "id": "c033",
+      "claim": "prerequisites: convolution",
+      "sourceQuote": "A low-pass domain filter applied to image",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "The filter is defined against shift-invariant domain filtering. image-denoising is written in the same wave."
+    },
+    {
+      "id": "c036",
+      "claim": "Kernel weights nonnegative against possibly negative",
+      "sourceQuote": "prove that the kernel weights is explicitly expressed by",
+      "sourceLocator": "Eq. 11, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Product of exponentials is positive; an entry of Eq. 11 of -0.254 computed in 1-D and -0.334 in 2-D."
+    },
+    {
+      "id": "c040",
+      "claim": "Matching: r = sigma_s, eps = sigma_r^2, without 1/2; 5 and 0.2 give 3.54 and 0.141",
+      "sourceQuote": "Thus, we empirically set up a",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "5/sqrt2 = 3.536, 0.2/sqrt2 = 0.1414."
+    },
+    {
+      "id": "c041",
+      "claim": "First run: means 0.00/1.00 and 0.09/0.91; noise 0.037 and 0.069 in eight columns, 0.036 and 0.021 away",
+      "sourceQuote": "variance much larger than",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Own implementation, 4000 rows: 0.001/1.001 and 0.088/0.915; 0.0364 and 0.0685; 0.0354 and 0.0212. Two shorter runs agree to 0.002. Earlier values 0.08, 0.038, 0.070, 0.037, 0.022 replaced."
+    },
+    {
+      "id": "c042",
+      "claim": "Noise-free guide, eps = 0.1^2: 0.009 in the eight columns",
+      "sourceQuote": "image [14]. The bilateral filter can smooth small fluctua-",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Own run 0.0086; 0.0063 is the value far from the step. The page had 0.006 for the edge: corrected."
+    },
+    {
+      "id": "c046",
+      "claim": "Steeper steps: 14 (1.64), 0, 16 (1.32), 10 (1.05) of 20; bilateral falls in two sections, guided rises",
+      "sourceQuote": "value, making the filtered signal q sharper than the input p.",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Own implementation: 14/1.644, 0/0.979, 16/1.315, 10/1.047. Same with the rounded widths and with window half-width 64 or 90."
+    },
+    {
+      "id": "c047",
+      "claim": "Range of the enhanced signal: -0.03..1.03, -0.20..1.20, -0.04..1.04, -0.13..1.13; overshoot of the guided filter three to seven times as large",
+      "sourceQuote": "of edges. (On the contrary,",
+      "sourceLocator": "§5, Limitations, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Own implementation: 0.030, 0.204, 0.041, 0.128 at ramp samples 0 and 20; ratios 6.8 and 3.1. Added so that both artefacts are shown."
+    },
+    {
+      "id": "c051",
+      "claim": "Nonnegative weights keep the output within the window's values",
+      "sourceQuote": "term k(x) ensures that the weights for all the pixels add up",
+      "sourceLocator": "§2, p. 2",
+      "sourceId": "tomasi1998-bilateral-filter",
+      "quoteVerified": true,
+      "note": "Convex combination."
+    },
+    {
+      "id": "c057",
+      "claim": "1x1 patches give the Yaroslavsky filter, not the bilateral filter",
+      "sourceQuote": "ing to the spatial neighborhood",
+      "sourceLocator": "Eqs. 2 and 3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Eq. 3 has the extra factor exp(-|y-x|^2/rho^2)."
+    },
+    {
+      "id": "c059",
+      "claim": "Bilateral: cost of the window area, no patch factor",
+      "sourceQuote": "the number of pixels of the image, then the final complexity",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Window times patch area (441 x 49) against the window area."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "2027-01-02: second run, limited to the new section on non-local means and its relation (c054-c062). The rest of the page is byte-identical to the version verified before; verdicts c001-c053 carried over."
+}

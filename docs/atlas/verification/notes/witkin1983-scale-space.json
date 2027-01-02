@@ -1,0 +1,522 @@
+{
+  "slug": "witkin1983-scale-space",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "db9f0cb6c1f2804c4fb173cad268f2aec077a5811f51b238e5da24ee3ce40d50",
+  "sources": [
+    {
+      "id": "witkin1983-scale-space",
+      "cacheFile": "docs/papers/.cache/witkin1983-scale-space.txt",
+      "cacheHash": "dc21aa9ef0b08313761051a1a091a314cf4d27d834311c9e5e45d36519044fcd"
+    },
+    {
+      "id": "witkin1983-scale-space",
+      "cacheFile": "docs/papers/.cache/witkin1983-scale-space.pdf",
+      "cacheHash": "4b70303a85788f7e79cc7f9cc6e24f0cfc975e3e956e01395b30aeff2d625820"
+    },
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.txt",
+      "cacheHash": "318b30d3fe74a0821c354fe2537221d47a22ce294daa2252fa873ccd40e6dd68"
+    },
+    {
+      "id": "lindeberg1994-scale-space",
+      "cacheFile": "docs/papers/.cache/lindeberg1994-scale-space.pdf",
+      "cacheHash": "41af9e475ede93837ba7198f21cd9c1dca97e2d7ed2b605111815cf7f7a72add"
+    }
+  ],
+  "status": "verified-with-findings",
+  "counts": {
+    "match": 47,
+    "derived": 4,
+    "mismatch": 2,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "describes a signal by extrema of the signal and its first few derivatives, and the intervals between them",
+      "sourceQuote": "The extrema in a signal and its first few derivatives provide a useful general-purpose qualitative description",
+      "sourceLocator": "abstract",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "the goal is to manage and reduce the ambiguity of scale, not to remove it",
+      "sourceQuote": "but rather to manage it effectively, and reduce it where possible",
+      "sourceLocator": "§1",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "every setting of the smoothing parameter gives a different description",
+      "sourceQuote": "yields a different description; new extremal points may appear",
+      "sourceLocator": "§1",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "2-D extension announced; volume with zero-crossing surfaces",
+      "sourceQuote": "of a 2-D signal occupies a volume, containing zero-crossing surfaces",
+      "sourceLocator": "§6",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "C1: manages the ambiguity of scale \"in an organized and natural way\"",
+      "sourceQuote": "is a method that describes signals qualitatively, managing the ambiguity of scale in an organized and natural way",
+      "sourceLocator": "abstract",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "C2: large-scale events localised precisely",
+      "sourceQuote": "precisely localizing large-scale events",
+      "sourceLocator": "§6",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "C3: concise but complete qualitative description over all scales",
+      "sourceQuote": "but complete qualitative description of the signal over all scales of observation",
+      "sourceLocator": "§6",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "C4: no arbitrary thresholds or free parameters",
+      "sourceQuote": "without introducing arbitrary thresholds or free parameters",
+      "sourceLocator": "§6",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "C5: stability criterion \"radically\" improves the correspondence with percepts",
+      "sourceQuote": "of these radically improve correspondence between the in-",
+      "sourceLocator": "§5",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Eq. 1: F = f * g with factor 1/(sigma sqrt(2 pi)) and exponent -(x-u)^2/(2 sigma^2)",
+      "sourceQuote": "denotes convolution with respect to",
+      "sourceLocator": "Eq. 1",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "definitions of \"scale space\" and \"scale-space image\"",
+      "sourceQuote": "the (z,o)-plane scale space , and the function, F, defined in (1), the scale-space image of f",
+      "sourceLocator": "§2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "derivatives are taken on the Gaussian; extrema of the n-th derivative are zeros of the (n+1)-th",
+      "sourceQuote": "the smoothed signal are given by the zero-crossings in the",
+      "sourceLocator": "§2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "methods apply to zeros of any derivative; restricted to the second (inflections)",
+      "sourceQuote": "derivative, we will restrict our attention to those in the",
+      "sourceLocator": "§2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Eq. 2: F_xx = 0, F_xxx != 0",
+      "sourceQuote": "the inflections at all values of o are the points that satisfy",
+      "sourceLocator": "Eq. 2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "footnote 3: the second condition excludes crossings parallel to the x-axis",
+      "sourceQuote": "Note that the second condition in (2) excludes zero-crossings",
+      "sourceLocator": "footnote 3",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "footnote 2: log sigma is the convenient scale parameter",
+      "sourceQuote": "uniform expansion or contraction of the signal in the z-",
+      "sourceLocator": "footnote 2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "reasons for the Gaussian: symmetric, strictly decreasing, well behaved at both limits, readily differentiated",
+      "sourceQuote": "is symmetric and strictly decreasing about the mean",
+      "sourceLocator": "§2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "limits: un-smoothed signal for small sigma, signal mean for large sigma",
+      "sourceQuote": "ing the un-smoothed signal for small o, and approaching the signal’s mean for large o",
+      "sourceLocator": "§2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "other kernels meet these criteria too",
+      "sourceQuote": "The gaussian is not the only convolution kernel that meets these criteria",
+      "sourceLocator": "§2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "zeros may appear but existing ones cannot in general disappear as sigma decreases; stated, no proof",
+      "sourceQuote": "additional zeroes may appear, but existing ones cannot in general disappear",
+      "sourceLocator": "§2, pp. 1019-1020",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "the Gaussian is the only well-behaved kernel with that guarantee, citing [12]",
+      "sourceQuote": "above,) the gaussian is the only one guaranteed to satisfy this condition [12]",
+      "sourceLocator": "§2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "[12] is Babaud, Duda and Witkin, in preparation",
+      "sourceQuote": "J. Babaud, R. Duda, and A. Witkin, in preparation",
+      "sourceLocator": "references",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "later article: Babaud, Witkin, Baudin, Duda, PAMI 8(1), 1986",
+      "sourceQuote": "J. Babaud, A. P. Witkin, M. Baudin, and R. O. Duda",
+      "sourceLocator": "Lindeberg 1994, references",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "contours form arches, closed above and open below; never closed below",
+      "sourceQuote": "arches, closed above, but open below",
+      "sourceLocator": "§3",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "F_xxx = 0 at the apex, so the apex is not on the contour; pair of opposite sign",
+      "sourceQuote": "so by eq. (2), these points do not belong to the contour",
+      "sourceLocator": "§3",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "identity assumption",
+      "sourceQuote": "lying on a common zero-contour in scale space, arise from a single underlying event",
+      "sourceLocator": "§3",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "localisation assumption",
+      "sourceQuote": "that the true location of an event giving rise to a",
+      "sourceLocator": "§3",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "two effects of smoothing: simplification; dislocation, broadening and flattening",
+      "sourceQuote": "broadening and flattening of the features that survive",
+      "sourceLocator": "§3",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "each contour reduces to an (x, sigma) pair",
+      "sourceQuote": "and the coarsest scale at which the contour appears",
+      "sourceLocator": "§3",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Fig. 3 and footnote 4: parabolic arcs, fitted independently, for display only",
+      "sourceQuote": "crude, particularly because continuity is not enforced across",
+      "sourceLocator": "footnote 4",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "extremal points appear and disappear at singular points; a pair of opposite sign appears",
+      "sourceQuote": "a pair of extrema of opposite sign appear in the smoothed signal",
+      "sourceLocator": "§4",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "the undistinguished interval splits into three",
+      "sourceQuote": "occurs splits into three subintervals",
+      "sourceLocator": "§4",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "bounded above by the merging point, below by the dividing point",
+      "sourceQuote": "by the singular point at which it merges into an enclosing",
+      "sourceLocator": "§4",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "\"generally ternary-branching\" tree; rectangles tessellate the plane",
+      "sourceQuote": "in a (generally ternary-branching) tree, whose parent node",
+      "sourceLocator": "§4",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "two readings of the tree",
+      "sourceQuote": "This interval tree may be viewed in two ways",
+      "sourceLocator": "§4",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "interactive matching of spontaneous sketches; the tree is not constrained enough",
+      "sourceQuote": "but the tree also generates many descriptions that plainly have no perceptual counterpart",
+      "sourceLocator": "§4",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "stability is the scale range of an interval; correspondence with salience \"observed empirically\"",
+      "sourceQuote": "We have observed empirically a marked correspondence be-",
+      "sourceLocator": "§5",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "two versions of the criterion",
+      "sourceQuote": "removes nodes from the tree, splicing out nodes that are",
+      "sourceLocator": "§5",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Fig. 5: generated automatically, without thresholds; noisy sine and square waves synthetic",
+      "sourceQuote": "the noisy sine and square waves are synthetic signals",
+      "sourceLocator": "Fig. 5 caption",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "measure of stability (sigma or log sigma) not stated",
+      "sourceQuote": "boundaries define the scale range",
+      "sourceLocator": "§5",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "sampling, kernel truncation, borders, contour linking, run time, hardware not stated",
+      "sourceQuote": "over a continuum of sizes",
+      "sourceLocator": "§6",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "misprint 1: \"with with\", \"a a concise\", \"persist of large changes\"",
+      "sourceQuote": "zero-crossings may never disappear with with decreasing",
+      "sourceLocator": "§3",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "Marr [4] suggested coinciding zero-crossings are \"physically significant\"; idea \"neither justified nor tested\"",
+      "sourceQuote": "but this idea was neither justified nor tested",
+      "sourceLocator": "§1",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "edge pyramids have no clear-cut criteria",
+      "sourceQuote": "but no clear-cut criteria for con- structing them have been put forward",
+      "sourceLocator": "§1",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Hoffman: complementary approach",
+      "sourceQuote": "has been developed by Hoffman [9]",
+      "sourceLocator": "footnote 1",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "no 2-D claim: keep the 1-D qualifier",
+      "sourceQuote": "The one-dimensional signal is first ex-",
+      "sourceLocator": "§6",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "no new local extrema in this family: Lindeberg attributes the 1-D observation to Witkin",
+      "sourceQuote": "signals, and observed that new local extrema cannot be created in this family",
+      "sourceLocator": "Lindeberg 1994, §4.1",
+      "sourceId": "lindeberg1994-scale-space",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c018",
+      "claim": "F_a(x, sigma) = F(x/a, sigma/a), so x is rescaled as well",
+      "sourceQuote": "direction will cause a translation of the scale-space image along the logo axis",
+      "sourceLocator": "footnote 2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true,
+      "note": "substitution u = a v in Eq. 1. Correct"
+    },
+    {
+      "id": "c026",
+      "claim": "1-D property holds numerically",
+      "sourceQuote": "zero-crossings (and those of its derivatives)",
+      "sourceLocator": "§2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true,
+      "note": "Own run: F_xx of 200 random periodic signals, 39 scale steps each, sigma 1 to 60: the number of zero-crossings never grew; a growing box filter raised the number of extrema 484 times in 1450 steps"
+    },
+    {
+      "id": "c046",
+      "claim": "a sampled implementation still needs a scale grid and range",
+      "sourceQuote": "without introducing arbitrary thresholds or free parameters",
+      "sourceLocator": "§6",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true,
+      "note": "follows from sampling a continuum"
+    },
+    {
+      "id": "c048",
+      "claim": "misprint 2: the mean as limit needs a well-defined average or a border rule",
+      "sourceQuote": "the signal’s mean for large",
+      "sourceLocator": "§2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true,
+      "note": "Correct: for a compactly supported signal on the infinite line the limit is 0"
+    }
+  ],
+  "findings": [
+    {
+      "id": "c004",
+      "claim": "First version: images are only mentioned as future work",
+      "location": "Setting",
+      "verdict": "mismatch",
+      "category": "other",
+      "sourceQuote": "e.g. as edges in images",
+      "sourceLocator": "§1",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true,
+      "note": "§1 uses edges in images as an example; only the 2-D extension is future work",
+      "proposedFix": "say so",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/witkin1983-scale-space.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "c027",
+      "claim": "First version: proof and uniqueness both deferred to Babaud, Duda and Witkin",
+      "location": "Atlas update plan",
+      "verdict": "mismatch",
+      "category": "attribution",
+      "sourceQuote": "above,) the gaussian is the only one guaranteed to satisfy this condition [12]",
+      "sourceLocator": "§2",
+      "sourceId": "witkin1983-scale-space",
+      "quoteVerified": true,
+      "note": "[12] is attached to the uniqueness half only; the no-disappearance half has neither proof nor citation",
+      "proposedFix": "separate the two",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/witkin1983-scale-space.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "omissions": [
+    {
+      "id": "o001",
+      "description": "The later publication of [12] is not named, although the uniqueness claim rests on it",
+      "location": "Why the Gaussian",
+      "sourceQuote": "J. Babaud, A. P. Witkin, M. Baudin, and R. O. Duda",
+      "sourceLocator": "Lindeberg 1994, references",
+      "sourceId": "lindeberg1994-scale-space",
+      "proposedFix": "name it",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/witkin1983-scale-space.md",
+        "date": "2027-01-02"
+      }
+    },
+    {
+      "id": "o002",
+      "description": "Two further misprints (abstract, §6)",
+      "location": "Suspected misprints",
+      "sourceQuote": "that persist of large changes in scale",
+      "sourceLocator": "abstract",
+      "sourceId": "witkin1983-scale-space",
+      "proposedFix": "add them",
+      "resolution": {
+        "status": "fixed",
+        "ref": "docs/research/notes/witkin1983-scale-space.md",
+        "date": "2027-01-02"
+      }
+    }
+  ],
+  "runNote": "Verified at ingestion; all four pages read as images; 1-D zero-crossing counts run on random signals. Findings describe the note as first written; the note is corrected. Misprints confirmed, two added."
+}

@@ -1,0 +1,512 @@
+{
+  "slug": "non-local-means",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "29d2e2ceca8be013df3d3c356a2e47671d699e3e69f679fdd70f990a15799d46",
+  "sources": [
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.txt",
+      "cacheHash": "541f122eb5d760630d6b23440e1f66fb8969180fe39fa44d8e11d2fe08322a5f"
+    },
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.pdf",
+      "cacheHash": "6c5d67f2ad36e4fabd9ff21e66e27fc759720233e967c8f9fff9a9203a8d03d1"
+    },
+    {
+      "id": "buades2011-nlm-ipol",
+      "cacheFile": "docs/papers/.cache/buades2011-nlm-ipol.txt",
+      "cacheHash": "1416d5dcc406f45a353f65fbf3548d72236c55cad0ca675f9dd24fe0ffbea93c"
+    },
+    {
+      "id": "buades2011-nlm-ipol",
+      "cacheFile": "docs/papers/.cache/buades2011-nlm-ipol.pdf",
+      "cacheHash": "752ea0bb9cd47333b8e692862b7c20e6af6744e5aa76abb1e0a9833a6b5a64e1"
+    },
+    {
+      "id": "dabov2007-bm3d",
+      "cacheFile": "docs/papers/.cache/dabov2007-bm3d.txt",
+      "cacheHash": "a9e99cc61cd1b1282ce269ae164b7f7260ed3c961d845969d3d983cf78c4efb2"
+    },
+    {
+      "id": "dabov2007-bm3d",
+      "cacheFile": "docs/papers/.cache/dabov2007-bm3d.pdf",
+      "cacheHash": "c4002eb4bef308dc4cecb79dd276011f08a252c62ad72a3c7925eb68af59faa5"
+    },
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.txt",
+      "cacheHash": "92f15c7e11161a954ea6e9d1a0532a218e9e07702e18a2b0a1eba9ede938cab7"
+    },
+    {
+      "id": "sun2010-secrets",
+      "cacheFile": "docs/papers/.cache/sun2010-secrets.pdf",
+      "cacheHash": "59ed6739077782d7dc3897a355d6356eb44c49ae31e94f50714c18e70285d34b"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 38,
+    "derived": 16,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Weighted mean with weights from patch similarity; no spatial term; whole patches",
+      "sourceQuote": "gle point but the the geometrical configuration in a whole",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Input noisy image and sigma",
+      "sourceQuote": "is added. Due to the fast decay of the exponential kernel,",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "v = u + n, white Gaussian noise, zero mean, variance sigma^2",
+      "sourceQuote": "values with zero mean and variance",
+      "sourceLocator": "Eq. 1, p. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "NL[v](i), w(i,j), Z(i) with the Gaussian-weighted distance; sum over all pixels",
+      "sourceQuote": "weighted average of all the pixels in the image,",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "a is the standard deviation of the Gaussian kernel",
+      "sourceQuote": "of the Gaussian kernel. The application of the Euclidean",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Expected distance: clean distance plus 2 sigma^2, for j != i and unit kernel sum",
+      "sourceQuote": "This equality shows the robustness of the algorithm since in",
+      "sourceLocator": "§3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "21x21 window and 7x7 patch in the experiments",
+      "sourceQuote": "similarity square neighborhood",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "h = 10 sigma; kernel normalisation not stated",
+      "sourceQuote": "been fixed to 10",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "2011 article by the same authors: equal patch weights, offset, colour mean over three channels",
+      "sourceQuote": "have the same importance, and therefore the weight",
+      "sourceLocator": "§1, p. 209; §2, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "Weight with max(d^2 - 2 sigma^2, 0)",
+      "sourceQuote": "accordingly to the exponential kernel.",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Weight 1 within 2 sigma^2",
+      "sourceQuote": "patches with square distances smaller than 2σ 2 are set to 1, while larger distances decrease rapidly",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Pixelwise estimate",
+      "sourceQuote": "indicates a neighborhood centered at p and with size (2r + 1)",
+      "sourceLocator": "§2, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Patchwise estimate and average over |P| estimates",
+      "sourceQuote": "possible estimates for each pixel. These estimates can be finally averaged at each pixel",
+      "sourceLocator": "§3, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Patchwise: PSNR gain, fewer oscillations near edges, details not improved, no values",
+      "sourceQuote": "due to the larger noise reduction of the final aggregation process. Spurious noise oscillations near",
+      "sourceLocator": "§3, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Tables are for the patchwise version, sigma up to 100",
+      "sourceQuote": "Table 1: Parameters of the patchwise implementation of the method.",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Grey 0-15: 3x3, 21x21, 0.40",
+      "sourceQuote": "0 < σ ≤ 15         3×3         21 × 21     0.40σ",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Grey 15-30: 5x5, 21x21, 0.40; colour 0-25: 3x3, 21x21, 0.55",
+      "sourceQuote": "15 < σ ≤ 30         5×5         21 × 21     0.40σ       0 < σ ≤ 25       3×3         21 × 21     0.55σ",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Grey 30-45: 7x7, 35x35, 0.35; colour 25-55: 5x5, 35x35, 0.40",
+      "sourceQuote": "30 < σ ≤ 45         7×7         35 × 35     0.35σ      25 < σ ≤ 55       5×5         35 × 35     0.40σ",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Grey 45-75: 9x9, 35x35, 0.35; colour 55-100: 7x7, 35x35, 0.35",
+      "sourceQuote": "45 < σ ≤ 75         9×9         35 × 35     0.35σ      55 < σ ≤ 100      7×7         35 × 35     0.35σ",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Grey 75-100: 11x11, 35x35, 0.30",
+      "sourceQuote": "75 < σ ≤ 100       11 × 11      35 × 35     0.30σ",
+      "sourceLocator": "Table 1, p. 211",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Method noise u - D_h u, applied without adding noise",
+      "sourceQuote": "to evaluate any denoising method in that way, without the",
+      "sourceLocator": "Definition 1, p. 2",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Fig. 4: Lena, h for noise 2.5, no noticeable geometrical structures",
+      "sourceQuote": "present any noticeable geometrical structures.",
+      "sourceLocator": "§5, p. 5; Fig. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Theorem 4: strictly stationary and mixing, |NL_n(j) - r(j)| to 0 almost surely",
+      "sourceQuote": "tionary and mixing process.",
+      "sourceLocator": "Theorem 4, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Full hypotheses and proof in Roussas",
+      "sourceQuote": "proof can be found in a more general framework in [12].",
+      "sourceLocator": "§4, p. 4; [12], p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Theorem 5: equal conditional expectations; minimises the mean square error among functions of the neighbourhood without the centre",
+      "sourceQuote": "is the function of V (Ni \\{i}) that minimizes the mean",
+      "sourceLocator": "Theorem 5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "About 49 x 441 x N^2 operations; no running time in either paper",
+      "sourceQuote": "the number of pixels of the image, then the final complexity",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Textured or periodic images most favourable; flat zones and edges also have similar patches",
+      "sourceQuote": "case for the NL-means is the textured or periodic case. In",
+      "sourceLocator": "§5, p. 5",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Table 1: 68 and 292 for NL-means, 110 and 365 for total variation, the next best",
+      "sourceQuote": "Lena        120    114    110      129      68",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "sigma needed, no estimator in either paper",
+      "sourceQuote": "denotes the standard deviation of the noise and h is the filtering parameter set depending",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Patent notice and EP 1,749,278",
+      "sourceQuote": "these files may violate exclusive patents rights in certain countries. The situation being different",
+      "sourceLocator": "Source Code, p. 208; [3], p. 212",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Other files under the GPL, according to the article",
+      "sourceQuote": "rest of files are distributed under GPL license. A C/C++ implementation is provided. Please",
+      "sourceLocator": "Source Code, p. 208",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Same assumption about the signal; zero-order argument; high-order estimates (quotes)",
+      "sourceQuote": "only weighted means) to be calculated for all grouped blocks.",
+      "sourceLocator": "§VII, p. 14",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "BM3D row entries: blocks within a threshold in a 3-D group, hard thresholding then Wiener, parameters with a second set above 40",
+      "sourceQuote": "is used to improve the correctness of the grouping",
+      "sourceLocator": "§IV-B and Table I, p. 8",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "BM3D 4.1 s and 5.8 s, 256x256 grey, Normal Profile, 1.5 GHz Celeron M, Matlab code",
+      "sourceQuote": "0.7 sec 4.1 sec 5.8 sec",
+      "sourceLocator": "Table I, p. 8",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "BM3D colour: groups from the luminance, reused for chrominance",
+      "sourceQuote": "grouping only once for the luminance Y and reuse exactly the",
+      "sourceLocator": "§V, p. 9",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "relation compared_with bm3d (confidence medium)",
+      "sourceQuote": "worth comparing this class of techniques with our method. The",
+      "sourceLocator": "§VII, p. 14",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "relation feeds_into classic-nl-flow (confidence medium)",
+      "sourceQuote": "introducing a weight into the non-local term [14, 15]:",
+      "sourceLocator": "§6, Eq. 8, p. 6; §5, Eq. 2, p. 5",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Caution: weights from position, colour and occlusion",
+      "sourceQuote": "cording to their spatial distance, their color-value distance,",
+      "sourceLocator": "§6, Eq. 9, p. 6",
+      "sourceId": "sun2010-secrets",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c009",
+      "claim": "Plain sum over 49 pixels: h = 1.43 sigma on the mean; unit sum: factor above 0.9 within a root mean square difference of 3 sigma",
+      "sourceQuote": "been fixed to 10",
+      "sourceLocator": "§5, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "10/7 = 1.4286; exp(-9/100) = 0.914. Replaces 'almost equal weights', which fails for large clean differences at small sigma."
+    },
+    {
+      "id": "c011",
+      "claim": "Grey mean squared distance",
+      "sourceQuote": "color patches centered respectively at p and q",
+      "sourceLocator": "§2, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "One channel of the printed colour formula."
+    },
+    {
+      "id": "c014",
+      "claim": "Reference pixel takes the largest of the OTHER weights",
+      "sourceQuote": "The weight of the reference pixel p in the average is set to the maximum of the weights in",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "The text sets the rule against w(p,p) = 1, so p is not in the maximum. Confirmed in the authors' code archive of 2021-08-17: the loop skips the reference, then adds it with the largest weight."
+    },
+    {
+      "id": "c024",
+      "claim": "Table values in the pixelwise version are a convention of the page",
+      "sourceQuote": "The set of parameters used by the method, for different values of",
+      "sourceLocator": "§3.1, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "Labelled. Own implementation on a 48x48 image with texture and an edge, all rows: mean square error 24 to 4 (sigma 5), 416 to 70 (20), 1199 to 102 (35), 2447 to 149 (50), 10122 to 279 (100); colour 101 to 14 (10), 9976 to 166 (100). The patchwise version is within 21 per cent of it."
+    },
+    {
+      "id": "c025",
+      "claim": "Flat image, sigma 20, h 0.4 sigma: 410 before, 386 without offset and self-weight 1, 9 with the 2011 weight",
+      "sourceQuote": "average. Otherwise, w(p, p) should be equal to 1 and a larger value of h would be necessary to ensure",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "Re-run: 409.6, 386.3, 9.2."
+    },
+    {
+      "id": "c031",
+      "claim": "Needs zero-mean noise independent between pixels; the limit is not the clean image; the filter keeps the centre",
+      "sourceQuote": "means algorithm converges to the conditional expectation",
+      "sourceLocator": "§4, p. 4",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "White noise of zero mean gives E[N(i) | X_i] = 0 only with independence from the other pixels."
+    },
+    {
+      "id": "c032",
+      "claim": "Procedure: five steps, fallback v(i) at a zero normaliser",
+      "sourceQuote": "average of the same pixels.",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "Same result as the formulas. The fallback has no source and is part of the code described as the page's own."
+    },
+    {
+      "id": "c033",
+      "claim": "Snippet: compiles and equals the formulas",
+      "sourceQuote": "indicates a neighborhood centered at p and with size (2r + 1)",
+      "sourceLocator": "§2, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "Extracted from the page, compiled with overflow checks. Against an own reference: largest difference 8.5e-14 over four settings and three images smaller than the window. Empty image gives an empty result, h = 0 panics, r = 0 returns the input."
+    },
+    {
+      "id": "c034",
+      "claim": "Mirrored border is a convention; neither paper states a border rule",
+      "sourceQuote": "indicates a neighborhood centered at p and with size (2r + 1)",
+      "sourceLocator": "§2, p. 209",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "Both papers searched."
+    },
+    {
+      "id": "c035",
+      "claim": "Runs: 391 to 6 flat, 415 to 11 step at sigma 20; 111 and 137 at sigma 50; outputs in range on small images",
+      "sourceQuote": "The set of parameters used by the method, for different values of",
+      "sourceLocator": "§3.1, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "Re-run: 390.5 to 6.4, 415.0 to 10.9, columns 111.2 and 137.0, four small images in range."
+    },
+    {
+      "id": "c038",
+      "claim": "Reference value at most half of the weight; input returned when all weights underflow",
+      "sourceQuote": "the neighborhood B(p, r). This setting avoids the excessive weighting of the reference point in the",
+      "sourceLocator": "§2, p. 210",
+      "sourceId": "buades2011-nlm-ipol",
+      "quoteVerified": true,
+      "note": "Sum of the others is at least their maximum. Isolated 1000 among 100 comes back unchanged."
+    },
+    {
+      "id": "c040",
+      "claim": "The table does not state noise levels or the parameters of the other filters",
+      "sourceQuote": "Table 1. Mean square error table. A smaller mean",
+      "sourceLocator": "Table 1, p. 6",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Whole paper searched."
+    },
+    {
+      "id": "c044",
+      "claim": "1x1 patches: Yaroslavsky filter on a square window, not the bilateral filter",
+      "sourceQuote": "ing to the spatial neighborhood",
+      "sourceLocator": "Eqs. 2 and 3, p. 3",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "Distance becomes |v(i) - v(j)|^2; Eq. 3 has the extra spatial factor."
+    },
+    {
+      "id": "c046",
+      "claim": "Non-local means is in none of the BM3D experiments; the tables share no measurement",
+      "sourceQuote": "BLS-GSM [3], FSP+TUP BLS-GSM [4], exemplar-based [11],",
+      "sourceLocator": "§VI-A, p. 10; Tables III-VI",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "Reference [10] occurs in the introduction, §II and §VII only. MSE without a noise level against PSNR."
+    },
+    {
+      "id": "c050",
+      "claim": "Choice lists: one pass, outputs in the range of the inputs; reported errors and times; higher order",
+      "sourceQuote": "weighted mean used in the non-local estimation corresponds",
+      "sourceLocator": "§VII, p. 14",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "Labelled as an editorial reading; no ranking by error. Convex combination keeps the range."
+    },
+    {
+      "id": "c054",
+      "claim": "prerequisites: image-denoising",
+      "sourceQuote": "The goal of image denoising methods is to recover the",
+      "sourceLocator": "§1, p. 1",
+      "sourceId": "buades2005-non-local-means",
+      "quoteVerified": true,
+      "note": "No cycle: that concept requires convolution and scale-space only."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "2027-01-02: first verification. Corrected: sum range of the 2005 definition, unit-sum reading of h, order of favourable cases, licence attribution, caution of the bm3d relation."
+}

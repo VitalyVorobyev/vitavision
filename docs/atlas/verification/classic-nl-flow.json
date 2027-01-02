@@ -1,9 +1,9 @@
 {
   "slug": "classic-nl-flow",
   "kind": "algorithm",
-  "verifiedAt": "2027-01-01",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "ba14fb5448bc7ddcc29212f66d05dec3a83e405e5726e3034a9034ca73b91bdd",
+  "pageHash": "7cdcb2be8f5e7a2a77c56e9337b2f3acba14fa0570e239374468808b89212a3f",
   "sources": [
     {
       "id": "sun2010-secrets",
@@ -875,5 +875,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Full verification against the PDF, equations and tables read as page images. Method implemented from the page text and run on a synthetic pair; printed snippet compiled and run. Mismatch and not-in-source items describe the page before the correction; the edited lines were checked again. MATLAB run times were removed, hardware and image size are not stated."
+  "runNote": "2027-01-02: link to the ROF page added; text unchanged. Full verification against the PDF, equations and tables read as page images. Method implemented from the page text and run on a synthetic pair; printed snippet compiled and run. Mismatch and not-in-source items describe the page before the correction; the edited lines were checked again. MATLAB run times were removed, hardware and image size are not stated."
 }

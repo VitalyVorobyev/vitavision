@@ -1,10 +1,20 @@
 {
   "slug": "image-pyramid",
   "kind": "concept",
-  "verifiedAt": "2027-01-01",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "a679bc79087d604aa7172e5af655d93cad1499c4e0e49f9b308494538bf9bd93",
+  "pageHash": "615ac4a31241f001d76f8623352b7670bb324f823dd354e00ae12ab01a910c08",
   "sources": [
+    {
+      "id": "burt1983-laplacian-pyramid",
+      "cacheFile": "docs/papers/.cache/burt1983-laplacian-pyramid.txt",
+      "cacheHash": "225c3fea3e84400f165efc76499f256058624e94566d7be6c785fd07be3532d2"
+    },
+    {
+      "id": "burt1983-laplacian-pyramid",
+      "cacheFile": "docs/papers/.cache/burt1983-laplacian-pyramid.pdf",
+      "cacheHash": "304d0bf108d6781b7c98dc95367d5441daf28aa7f4fd60c78d77a98580786cb1"
+    },
     {
       "id": "lowe2004-sift",
       "cacheFile": "docs/papers/.cache/lowe2004-sift.txt",
@@ -53,21 +63,13 @@
   ],
   "status": "verified",
   "counts": {
-    "match": 33,
-    "derived": 10,
+    "match": 56,
+    "derived": 19,
     "mismatch": 0,
     "not-in-source": 0,
     "unverifiable": 0
   },
   "matches": [
-    {
-      "id": "c001",
-      "claim": "summary: a sequence of images at progressively coarser resolution, each smoothed and downsampled from its predecessor",
-      "sourceQuote": "After each octave, the Gaussian image is",
-      "sourceLocator": "Sec. 3, Figure 1 caption (p. 6)",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true
-    },
     {
       "id": "c004",
       "claim": "within an octave the resolution is fixed while the effective smoothing scale doubles; between octaves the image is downsampled by two",
@@ -270,7 +272,7 @@
     },
     {
       "id": "c039",
-      "claim": "The continuous object this Gaussian pyramid samples is the scale space L(x,y;sigma) = G_sigma * I; the pyramid is its sampled, downsampled realisation",
+      "claim": "A pyramid built with Gaussian kernels is a sampled and downsampled form of scale space, L(x,y;sigma) = G_sigma * I",
       "sourceQuote": "Figure 1: For each octave of scale space, the initial image is repeatedly convolved with Gaussians to",
       "sourceLocator": "Sec. 3, Figure 1 caption, p. 6; L = G * I on p. 5",
       "sourceId": "lowe2004-sift",
@@ -278,7 +280,7 @@
     },
     {
       "id": "c042",
-      "claim": "Reference 1: D. G. Lowe, IJCV 60(2):91–110, 2004",
+      "claim": "Reference 2: D. G. Lowe, IJCV 60(2):91–110, 2004",
       "sourceQuote": "Accepted for publication in the International Journal of Computer Vision, 2004.",
       "sourceLocator": "title page, p. 1",
       "sourceId": "lowe2004-sift",
@@ -286,7 +288,7 @@
     },
     {
       "id": "c043",
-      "claim": "Reference 2: H. Bay, T. Tuytelaars, L. Van Gool. SURF: Speeded Up Robust Features. ECCV, 2006.",
+      "claim": "Reference 3: H. Bay, T. Tuytelaars, L. Van Gool. SURF: Speeded Up Robust Features. ECCV, 2006.",
       "sourceQuote": "SURF: Speeded Up Robust Features",
       "sourceLocator": "title page, p. 1",
       "sourceId": "bay2006-surf",
@@ -294,7 +296,7 @@
     },
     {
       "id": "c044",
-      "claim": "Reference 3: P. Abeles. Pyramidal Blur Aware X-Corner Chessboard Detector. arXiv 2110.13793, 2021.",
+      "claim": "Reference 4: P. Abeles. Pyramidal Blur Aware X-Corner Chessboard Detector. arXiv 2110.13793, 2021.",
       "sourceQuote": "2110.13793v1 [cs.CV] 26 Oct 2021",
       "sourceLocator": "arXiv stamp, p. 1",
       "sourceId": "abeles2021-pyramidal",
@@ -310,39 +312,222 @@
     },
     {
       "id": "c046",
-      "claim": "Let L_0 be the input image I blurred to the base scale sigma_0.",
+      "claim": "SIFT starts from the octave base B_0, the input blurred to the base scale sigma_0.",
       "sourceQuote": "there is a cost to using a large σ in terms of efficiency, so we have chosen to use σ = 1.6,",
       "sourceLocator": "Sec. 3.3, p. 9",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true
     },
     {
-      "id": "c047",
-      "claim": "The continuous object the Gaussian pyramid discretises is the scale-space concept.",
-      "sourceQuote": "Scale spaces are usually implemented as image pyramids. The images are",
-      "sourceLocator": "Sec. 3, p. 5",
-      "sourceId": "bay2006-surf",
+      "id": "n001",
+      "claim": "Level 0 is the input; g_l = REDUCE(g_{l-1}), 1 <= l <= N; C columns and R rows; each level about half the size",
+      "sourceQuote": "each dimension as its predecessor, due to reduced sample density.",
+      "sourceLocator": "Eq. 1, p. 533; p. 534",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n002",
+      "claim": "Reduction sum with a 5x5 kernel, g_{l-1}(2i+m, 2j+n), i columns, j rows",
+      "sourceQuote": "The level-to-level averaging process is performed by the",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n003",
+      "claim": "One kernel serves all levels",
+      "sourceQuote": "generate each pyramid array from its predecessor. This weight-",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n004",
+      "claim": "Separable, normalised, symmetric, equal contribution a + 2c = 2b",
+      "sourceQuote": "case equal contribution requires that a + 2c = 2b. These three",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n005",
+      "claim": "w(0)=a, w(±1)=1/4, w(±2)=1/4-a/2; one free parameter",
+      "sourceQuote": "constraints are satisfied when",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n006",
+      "claim": "g_l as one weighted sum over g_0 with h_l",
+      "sourceQuote": "Iterative pyramid generation is equivalent to convolving the",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n008",
+      "claim": "The shape converges quickly and depends on a",
+      "sourceQuote": "of the equivalent function converges rapidly to a characteristic",
+      "sourceLocator": "p. 534",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n009",
+      "claim": "Shapes for a = 0.3, 0.4, 0.5, 0.6",
+      "sourceQuote": "positive mode is sharply peaked, and is flanked by small nega-",
+      "sourceLocator": "p. 534; Fig. 3",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n010",
+      "claim": "EXPAND with factor 4; only integer terms enter",
+      "sourceQuote": "included in this sum.",
+      "sourceLocator": "Eq. 2, p. 534",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n012",
+      "claim": "L_l = g_l - EXPAND(g_{l+1}), L_N = g_N",
+      "sourceQuote": "Since there is no image gN + 1 to serve as the prediction image for",
+      "sourceLocator": "Eq. 3, p. 535",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n013",
+      "claim": "Decoding from the top, g_l = L_l + EXPAND(g_{l+1})",
+      "sourceQuote": "and for l = N – 1, N – 2, …, 0,",
+      "sourceLocator": "p. 535",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n014",
+      "claim": "g_0 is the sum of all L_{l,l}; reconstruction is exact",
+      "sourceQuote": "exactly by expanding, then summing all the levels of the",
+      "sourceLocator": "Eq. 4, p. 535",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n015",
+      "claim": "Uniform quantiser, half-open bins",
+      "sourceQuote": "value of the bin which contains",
+      "sourceLocator": "Eq. 5, p. 538",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n016",
+      "claim": "Entropy formula",
+      "sourceQuote": "tropy of the pixel value distribution. This optimum may be ap-",
+      "sourceLocator": "pp. 535-537",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n017",
+      "claim": "Lady image, 257x257",
+      "sourceQuote": "Lady\" image The original image, level 0, meusures 257 by 257 pixels and each",
+      "sourceLocator": "Fig. 4, p. 535",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n018",
+      "claim": "8-bit",
+      "sourceQuote": "image is initially represented at 256 gray levels, and would be",
+      "sourceLocator": "p. 537",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n019",
+      "claim": "Input 2736 / 7.57; L0 71 / 4.48 / 0.77; L1 133 / 5.01 / 1.99; L2 255 / 5.63 / 3.36; L3 439 / 6.21 / 4.71, a = 0.6",
+      "sourceQuote": "level are shown in (f)-(i).",
+      "sourceLocator": "Fig. 6, p. 537",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n020",
+      "claim": "1.58 bits/pixel for Lady and 0.73 for Walter",
+      "sourceQuote": "while (b) and (d) give their encoded versions of the data rates are 1.58 and 0.73 bits/pixel for",
+      "sourceLocator": "Fig. 8, p. 538",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n021",
+      "claim": "Rates are entropy estimates weighted by sample density, not coded file sizes",
+      "sourceQuote": "estimated entropy times its sample density, and the bit rate for",
+      "sourceLocator": "p. 539",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n022",
+      "claim": "Bin size raised until degradation was just perceptible at about five image widths",
+      "sourceQuote": "a distance of approximately five times the image width",
+      "sourceLocator": "p. 538",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n023",
+      "claim": "Decoded images almost indistinguishable at that distance",
+      "sourceQuote": "indistinguishable from the originals under viewing conditions",
+      "sourceLocator": "p. 539",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n024",
+      "claim": "In their examples a = 0.6 gave the lowest variance and entropy",
+      "sourceQuote": "that the greatest reduction was obtained for a = 0.6 in our exam-",
+      "sourceLocator": "p. 537; Fig. 7, p. 538",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n025",
+      "claim": "Laplacian pyramid: a level minus the expanded next level, one difference image per octave, for coding",
+      "sourceQuote": "level of the pyramid, while the center frequency of the passband",
+      "sourceLocator": "p. 535",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n027",
+      "claim": "C = M_C 2^N + 1, R = M_R 2^N + 1; level l has M_C 2^(N-l) + 1 columns",
+      "sourceQuote": "construction if integers M",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true
+    },
+    {
+      "id": "n035",
+      "claim": "Reference 1: Burt and Adelson, IEEE Trans. Communications 31(4):532-540, 1983",
+      "sourceQuote": "The Laplacian Pyramid as a Compact Image Code",
+      "sourceLocator": "title page, p. 532",
+      "sourceId": "burt1983-laplacian-pyramid",
       "quoteVerified": true
     }
   ],
   "derived": [
     {
       "id": "c002",
-      "claim": "L_{o+1} = down(G_{sqrt3 sigma_0} * L_o), the Gaussian raising the blur from sigma_0 to 2 sigma_0; down(.) takes every second pixel in each row and column",
+      "claim": "B_{o+1} = down(G_{sqrt3 sigma_0} * B_o), the Gaussian raising the blur from sigma_0 to 2 sigma_0; down(.) takes every second pixel in each row and column",
       "sourceQuote": "processed, we resample the Gaussian image that has twice the initial value of σ (it will be 2",
       "sourceLocator": "Sec. 3, p. 7",
       "sourceId": "lowe2004-sift",
       "quoteVerified": true,
       "note": "Check: sqrt(sigma_0^2 + 3 sigma_0^2) = 2 sigma_0. After taking every second pixel, 2 sigma_0 on the fine grid is sigma_0 on the coarse grid, so each octave base again has blur sigma_0. This is consistent with Lowe, who builds the same blur incrementally (by the semigroup property)."
-    },
-    {
-      "id": "c003",
-      "claim": "Output: octave bases L_0,...,L_K at resolutions W/2^o x H/2^o",
-      "sourceQuote": "down-sampled by a factor of 2, and the process repeated",
-      "sourceLocator": "Figure 1 caption (p. 6)",
-      "sourceId": "lowe2004-sift",
-      "quoteVerified": true,
-      "note": "Fixed. One factor-2 downsampling per octave gives W/2^o x H/2^o for octave base o: correct."
     },
     {
       "id": "c005",
@@ -415,9 +600,99 @@
       "sourceId": "lowe2004-sift",
       "quoteVerified": true,
       "note": "Fixed. Taking every second pixel in rows and columns keeps 1/2 x 1/2 = 1/4: correct."
+    },
+    {
+      "id": "n007",
+      "claim": "The identity holds away from the borders; M_l = 2^(l+1)-2: 2, 6, 14",
+      "sourceQuote": "of the equivalent weighting function doubles",
+      "sourceLocator": "p. 534",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "M_l = 2 M_{l-1} + 2, checked for l = 1 to 11. The paper says only that the size doubles."
+    },
+    {
+      "id": "n011",
+      "claim": "The factor 4 gives unit gain",
+      "sourceQuote": "case equal contribution requires that a + 2c = 2b. These three",
+      "sourceLocator": "p. 533; Eq. 2",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "1-D: even nodes 2(a+2c) = 1, odd nodes 4b = 1."
+    },
+    {
+      "id": "n026",
+      "claim": "DoG pyramid: two blurred images of one resolution, s + 2 differences per octave",
+      "sourceQuote": "We must produce s + 3 images in the stack of blurred images for each octave, so that final",
+      "sourceLocator": "§3, p. 7",
+      "sourceId": "lowe2004-sift",
+      "quoteVerified": true,
+      "note": "s + 3 images give s + 2 adjacent differences."
+    },
+    {
+      "id": "n028",
+      "claim": "Ceil convention for any size agrees with the paper on its sizes; EXPAND needs the finer size",
+      "sourceQuote": "construction if integers M",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "Labelled as a convention. 97 -> 49 -> 25 -> 13 -> 7 -> 4 and 257 -> ... -> 2; C and C+1 share ceil(C/2) for odd C."
+    },
+    {
+      "id": "n029",
+      "claim": "The paper gives no border rule",
+      "sourceQuote": "included in this sum.",
+      "sourceLocator": "whole paper read",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "No statement on values outside an array."
+    },
+    {
+      "id": "n030",
+      "claim": "Mirror rule keeps parity and unit gain; a constant image gives L_l = 0; exact under any shared rule",
+      "sourceQuote": "exactly by expanding, then summing all the levels of the",
+      "sourceLocator": "Eqs. 2-4",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "Labelled as a convention. Reflection at 0 or n-1 changes an index by an even number. Constant image: |L| < 1e-12 for all sizes, 1x1 and 2x3 included."
+    },
+    {
+      "id": "n031",
+      "claim": "Integer storage: level by level bit-exact with identical rounding; the expanded sum is not",
+      "sourceQuote": "A more efficient procedure is to expand",
+      "sourceLocator": "p. 535",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "Run: 40 of 40 cases exact level by level; the sum was wrong in 30 of 40."
+    },
+    {
+      "id": "n032",
+      "claim": "16-bit signed integers suffice for 8-bit input; with a = 0.6 values can exceed ±255",
+      "sourceQuote": "image is initially represented at 256 gray levels, and would be",
+      "sourceLocator": "p. 537",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "Worst case from the operator rows at levels 0-4: ±310 for a = 0.6, ±239 for a = 0.5; the 1-D sum of |h_l| stays at 1.2 up to level 11."
+    },
+    {
+      "id": "n033",
+      "claim": "Non-negative weights only for 0 <= a <= 0.5; -0.05 at a = 0.6; variance 2.5 - 4a; binomial at 3/8",
+      "sourceQuote": "constraints are satisfied when",
+      "sourceLocator": "p. 533",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "2(1/4) + 8(1/4 - a/2) = 2.5 - 4a: 0.9, 0.1 and 1 at 0.4, 0.6, 3/8; weights at 3/8 are (1,4,6,4,1)/16."
+    },
+    {
+      "id": "n034",
+      "claim": "Burt and Adelson give no aliasing analysis",
+      "sourceQuote": "octave from level to level, and reduces the sample interval by the",
+      "sourceLocator": "p. 534; whole paper searched",
+      "sourceId": "burt1983-laplacian-pyramid",
+      "quoteVerified": true,
+      "note": "The word does not occur; the paper says only that band limit and sample interval are both halved."
     }
   ],
   "findings": [],
   "omissions": [],
-  "runNote": "Targeted re-check: the two statements that the pyramid samples Gaussian scale space narrowed to the Gaussian pyramid; the page cites neither Lindeberg 1994 nor Burt and Adelson 1983. Other items carried over from the previous ledger."
+  "runNote": "Wave 13 revision read in full. Unchanged statements carried over from the ledger of 2027-01-01; all new or reworded statements checked against the cached PDFs, equations and figures on page images."
 }

@@ -145,7 +145,7 @@ For the rows that change the pre-processing or the penalty, $\lambda$ was optimi
 ::input[Frames $I_1$, $I_2$.]
 ::output[Dense flow $(u, v)$ on the grid of $I_1$.]
 
-1. Split each frame into structure and texture by Rudin-Osher-Fatemi (ROF) denoising, and combine texture and structure 20:1.
+1. Split each frame into structure and texture by [Rudin-Osher-Fatemi (ROF) denoising](/atlas/rof-total-variation-denoising), and combine texture and structure 20:1.
 2. Build a pyramid with a top level about 20 to 30 pixels wide or high, with downsampling factor $0.8$ in the final stages and a Gaussian pre-filter of standard deviation $1/\sqrt{2d}$ for factor $d$.
 3. Estimate the flow from coarse to fine with 10 warping steps per level, and by GNC, which combines a quadratic and the robust objective in varying proportions, from fully quadratic to fully robust.
 4. At each warping step, warp $I_2$ and its derivatives by spline-based bicubic interpolation, differentiating with the kernel $\tfrac{1}{12}[-1\;8\;0\;{-8}\;1]$ applied by convolution.

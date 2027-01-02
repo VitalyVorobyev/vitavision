@@ -601,6 +601,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "finding-the-same-point-again",
       "title": "Finding the Same Point Again"
+    },
+    {
+      "slug": "smoothing-without-losing-the-edge",
+      "title": "Smoothing Without Losing the Edge"
     }
   ],
   "brief": [
@@ -1187,6 +1191,10 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
       "title": "Measuring With a Camera"
     },
     {
+      "slug": "smoothing-without-losing-the-edge",
+      "title": "Smoothing Without Losing the Edge"
+    },
+    {
       "slug": "where-did-the-inductive-bias-go",
       "title": "Where Did the Inductive Bias Go?"
     }
@@ -1475,6 +1483,60 @@ export const narrativeRefs: Record<string, { slug: string; title: string }[]> = 
     {
       "slug": "slam-from-filters-to-learned-bundle-adjustment",
       "title": "SLAM from Filters to Learned Bundle Adjustment"
+    }
+  ],
+  "scale-space": [
+    {
+      "slug": "smoothing-without-losing-the-edge",
+      "title": "Smoothing Without Losing the Edge"
+    }
+  ],
+  "marr-hildreth-edge-detector": [
+    {
+      "slug": "smoothing-without-losing-the-edge",
+      "title": "Smoothing Without Losing the Edge"
+    }
+  ],
+  "perona-malik-diffusion": [
+    {
+      "slug": "smoothing-without-losing-the-edge",
+      "title": "Smoothing Without Losing the Edge"
+    }
+  ],
+  "rof-total-variation-denoising": [
+    {
+      "slug": "smoothing-without-losing-the-edge",
+      "title": "Smoothing Without Losing the Edge"
+    }
+  ],
+  "bilateral-filter": [
+    {
+      "slug": "smoothing-without-losing-the-edge",
+      "title": "Smoothing Without Losing the Edge"
+    }
+  ],
+  "non-local-means": [
+    {
+      "slug": "smoothing-without-losing-the-edge",
+      "title": "Smoothing Without Losing the Edge"
+    }
+  ],
+  "bm3d": [
+    {
+      "slug": "smoothing-without-losing-the-edge",
+      "title": "Smoothing Without Losing the Edge"
+    }
+  ],
+  "guided-filter": [
+    {
+      "slug": "smoothing-without-losing-the-edge",
+      "title": "Smoothing Without Losing the Edge"
+    }
+  ],
+  "dncnn": [
+    {
+      "slug": "smoothing-without-losing-the-edge",
+      "title": "Smoothing Without Losing the Edge"
     }
   ],
   "yang-sub-pixel-corner-fit": [
@@ -2828,6 +2890,66 @@ export const narrativeTrails: Record<string, NarrativeTrail> = {
         "slug": "droid-slam",
         "title": "DROID-SLAM",
         "step": 6
+      }
+    ]
+  },
+  "smoothing-without-losing-the-edge": {
+    "title": "Smoothing Without Losing the Edge",
+    "pages": [
+      {
+        "slug": "scale-space",
+        "title": "Scale Space",
+        "step": 1
+      },
+      {
+        "slug": "marr-hildreth-edge-detector",
+        "title": "Marr–Hildreth Edge Detector",
+        "step": 2
+      },
+      {
+        "slug": "canny-edge-detector",
+        "title": "Canny Edge Detector",
+        "step": 2
+      },
+      {
+        "slug": "perona-malik-diffusion",
+        "title": "Perona–Malik Diffusion",
+        "step": 3
+      },
+      {
+        "slug": "kaze",
+        "title": "KAZE Features",
+        "step": 3
+      },
+      {
+        "slug": "rof-total-variation-denoising",
+        "title": "ROF Total-Variation Denoising",
+        "step": 4
+      },
+      {
+        "slug": "bilateral-filter",
+        "title": "Bilateral Filter",
+        "step": 5
+      },
+      {
+        "slug": "guided-filter",
+        "title": "Guided Filter",
+        "step": 5
+      },
+      {
+        "slug": "non-local-means",
+        "title": "Non-Local Means",
+        "step": 6
+      },
+      {
+        "slug": "bm3d",
+        "title": "BM3D",
+        "step": 6
+      },
+      {
+        "slug": "dncnn",
+        "title": "DnCNN",
+        "step": 7
       }
     ]
   },

@@ -1,0 +1,680 @@
+{
+  "slug": "farid2004-differentiation",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "d543162fe0d2f602269c940a49aea3bce40e7a0bf09837030e18ed946436fcc8",
+  "sources": [
+    {
+      "id": "farid2004-differentiation",
+      "cacheFile": "docs/papers/.cache/farid2004-differentiation.txt",
+      "cacheHash": "9a86a5a8f21b840e574c8fbcd0bc5a93dfc9f7215fa3b2f650e8f75900fc95fb"
+    },
+    {
+      "id": "farid2004-differentiation",
+      "cacheFile": "docs/papers/.cache/farid2004-differentiation.pdf",
+      "cacheHash": "3468822e30c1e34af57cc3fbb819ebd5fe81292b7aba36ad90d9ca20dbf813a2"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 65,
+    "derived": 14,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Journal article, IEEE TIP 13(4):496-508, April 2004",
+      "sourceQuote": "IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 13, NO. 4, APRIL 2004",
+      "sourceLocator": "p. 496",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Design of finite-length, linear-phase, separable derivative filters",
+      "sourceQuote": "We describe the design of finite-size linear-phase",
+      "sourceLocator": "Abstract",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "First and higher order, 2-D and K-D",
+      "sourceQuote": "develop extensions of this formulation to both higher dimensions",
+      "sourceLocator": "Abstract",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Lattice has the same spacing T on all axes",
+      "sourceQuote": "where is the sample spacing (assumed to be identical along",
+      "sourceLocator": "§I-B, after (5)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Signal from uniform sampling of a continuous function above the Nyquist rate",
+      "sourceQuote": "uniformly sampling a continuous function above the Nyquist",
+      "sourceLocator": "§I-B",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Filters \"meant to be used jointly in computing the full set of separable derivatives of the chosen order\"",
+      "sourceQuote": "a set of matched 1-D differentiation filters that are meant to be",
+      "sourceLocator": "§IV",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "The computed derivative is that of a spectrally reshaped signal",
+      "sourceQuote": "compute the derivative of the original signal, but of a spectrally",
+      "sourceLocator": "§II, p. 498",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Finite differences can be a poor approximation on a fixed lattice",
+      "sourceQuote": "can provide a very poor approximation to a derivative when the",
+      "sourceLocator": "§I-A",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Sinc derivative decays slowly and needs very large filters",
+      "sourceQuote": "sinc derivative decay very slowly, as shown in Fig. 1, and accu-",
+      "sourceLocator": "§I-A, p. 497",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Sinc derivative has a large response at high frequencies",
+      "sourceQuote": "sinc derivative operator has a large response at high frequen-",
+      "sourceLocator": "§I-A, p. 497",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Polynomial fitting and truncated Gaussians are \"somewhat arbitrary\"",
+      "sourceQuote": "choices are, however, somewhat arbitrary, and the primary",
+      "sourceLocator": "§I-B, p. 498",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "(2) sinc reconstruction and s_T(x)",
+      "sourceQuote": "implies that the continuous signal may be reconstituted from the",
+      "sourceLocator": "§I-A, (2)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "(4) convolution with the T-sampled sinc derivative, and d(x) after (3)",
+      "sourceQuote": "side of this expression is a convolution of the discretely sampled",
+      "sourceLocator": "§I-A, (3), (4)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "(8): the x-derivative is d_T[n-k] times a unit impulse in the other direction",
+      "sourceQuote": "-sampling the sinc function gives the Kroenecker delta",
+      "sourceLocator": "§I-B, (8)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Synthesised oblique sinc derivative is non-zero only on one row and one column",
+      "sourceQuote": "will contain nonzero samples from a single row",
+      "sourceLocator": "§I-B, Fig. 2",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Separable interpolator of identical symmetric 1-D functions, d1 = p'",
+      "sourceQuote": "identical symmetric 1-D functions.",
+      "sourceLocator": "§II, (10)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "(9) directional derivative is the linear combination of the axis derivatives",
+      "sourceQuote": "the derivative in an arbitrary direction can be computed from a",
+      "sourceLocator": "§I-B, (9)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "The paper calls it \"rotation-invariance of the gradient operator\"; \"rotation-equivariant\" is in the title of [20]",
+      "sourceQuote": "rotation-invariance of the gradient operator, which results in a",
+      "sourceLocator": "Abstract; reference [20]",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "(11) separable convolution, d1 along x and p along y",
+      "sourceQuote": "accomplished by separable convolution with the differentiation",
+      "sourceLocator": "§II, (11)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "(12) Fourier form of the constraint, for frequencies in (-pi, pi) and all directions",
+      "sourceQuote": "to multiplication by a unit-slope ramp function in the frequency",
+      "sourceLocator": "§II-A, (12)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "(14) squared violation over frequency and direction, divided by the prefilter energy",
+      "sourceQuote": "the trivial zero solution), we divide the expression by the total",
+      "sourceLocator": "§II-A, (14)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Cross terms vanish, two equal integrals, P^2(w_y) factors out, giving (16)",
+      "sourceQuote": "symmetry of , we can factor it out of both numerator and",
+      "sourceLocator": "§II-A, (15), (16)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "(16) is \"the fundamental error functional used within this paper\"; frequency weighting is an option",
+      "sourceQuote": "that the integral in the numerator can be augmented to include",
+      "sourceLocator": "§II-A",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "(17) second-order constraint and (21) functional",
+      "sourceQuote": "dividing by the -norm of the prefilter, as shown in (21), at the",
+      "sourceLocator": "§II-B",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "First term reduces to 1-D, the second does not",
+      "sourceQuote": "but the second term does not, and thus we are forced to optimize",
+      "sourceLocator": "§II-B",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "(22), (23) order N, K dimensions, D^n = D_n",
+      "sourceQuote": "where the right-hand side will require th order derivative filters",
+      "sourceLocator": "§II-C",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Exact steerability with a separable product would force a Gaussian; secondary use only",
+      "sourceQuote": "interpolator would necessarily be a Gaussian. As such, we chose",
+      "sourceLocator": "§II, p. 498",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Odd length described; even length \"requires only minor modifications\"",
+      "sourceQuote": "sign of odd-length filters",
+      "sourceLocator": "§III",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "(24), (25): Rayleigh quotient, M1, M2, generalised eigenvector of the minimal eigenvalue",
+      "sourceQuote": "standard techniques. Specifically, we solve for the generalized",
+      "sourceLocator": "§III-A, (24), (25)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Rescaled to unit prefilter sum after the fit, because a constraint would destroy the Rayleigh quotient",
+      "sourceQuote": "that the resulting prefilter has unit sum, and the prefilter and",
+      "sourceLocator": "§III-A",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Minimal eigenvalue at machine tolerance at L = 11; further constraint for L > 11",
+      "sourceQuote": "within the machine tolerance of zero when designing filters of",
+      "sourceLocator": "§III-A.1",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "(26), (27) steerability regulariser; bicubic rotation; 2-D Fourier",
+      "sourceQuote": "discrete lattice using bicubic interpolation), and is the 2-D",
+      "sourceLocator": "§III-A.1",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Gradient descent initialised with the zero-padded 11-tap filter",
+      "sourceQuote": "an optimally designed 11-tap filter padded with zeros to",
+      "sourceLocator": "§III-A.1",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "(29), (30) initial second-order filter, then descent on (21)",
+      "sourceQuote": "As before, a discrete version of the error functional on the filter",
+      "sourceLocator": "§III-B",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "(31) for even N with F_s, for odd N with F_a",
+      "sourceQuote": "for even-order derivatives; for odd-order, the estimate is given",
+      "sourceLocator": "§III-C",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Six-step algorithm summary",
+      "sourceQuote": "Precompute the Fourier matrices Fs and Fa .",
+      "sourceLocator": "§III-D",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Table I, 3-tap order 1: p, d1",
+      "sourceQuote": "EXAMPLE FILTER TAPS FOR OPTIMAL DIFFERENTIATORS OF VARIOUS ORDERS",
+      "sourceLocator": "Table I, p. 500",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Table I, 5-tap order 1: p, d1",
+      "sourceQuote": "EXAMPLE FILTER TAPS FOR OPTIMAL DIFFERENTIATORS OF VARIOUS ORDERS",
+      "sourceLocator": "Table I, p. 500",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Table I, 5-tap order 2: p, d1, d2",
+      "sourceQuote": "EXAMPLE FILTER TAPS FOR OPTIMAL DIFFERENTIATORS OF VARIOUS ORDERS",
+      "sourceLocator": "Table I, p. 500",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Table I, 7-tap order 2: p, d1, d2",
+      "sourceQuote": "EXAMPLE FILTER TAPS FOR OPTIMAL DIFFERENTIATORS OF VARIOUS ORDERS",
+      "sourceLocator": "Table I, p. 500",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Table I, 7-tap order 3: p, d1, d2, d3",
+      "sourceQuote": "EXAMPLE FILTER TAPS FOR OPTIMAL DIFFERENTIATORS OF VARIOUS ORDERS",
+      "sourceLocator": "Table I, p. 500",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Table I, 9-tap order 3: p, d1, d2, d3",
+      "sourceQuote": "EXAMPLE FILTER TAPS FOR OPTIMAL DIFFERENTIATORS OF VARIOUS ORDERS",
+      "sourceLocator": "Table I, p. 500",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Symmetry rule of the other half of the taps",
+      "sourceQuote": "DETERMINED BY SYMMETRY: THE PREFILTER AND EVEN-ORDER DERIVATIVES",
+      "sourceLocator": "Table I caption",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "First-order filter of a higher-order set is not necessarily optimal alone; sizes could differ",
+      "sourceQuote": "entiation filter is not necessarily optimal with respect to the",
+      "sourceLocator": "§IV",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "MATLAB source announced at the Dartmouth address",
+      "sourceQuote": "Source code (MATLAB) is available at: [Online] http://www.cs.dart-",
+      "sourceLocator": "footnote 1",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "2-tap and 3-tap binomial filters, Sobel (1 2 1)/4 with (-sqrt2 0 sqrt2)/3.5, Gaussian definition",
+      "sourceQuote": "commonly used differentiators: a standard (binomial) 2-tap",
+      "sourceLocator": "§IV-A, p. 503",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "Gaussian widths 0.96 and 1.12 px",
+      "sourceQuote": "set to 0.96 and 1.12 pixels, respectively. These values minimize",
+      "sourceLocator": "§IV-A, p. 505",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "Barron et al. suggest a 5-tap Gaussian of width 1.5 px",
+      "sourceQuote": "Barron et al. suggest a 5-tap Gaussian of width pixels",
+      "sourceLocator": "§IV-A, p. 507",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Truncated sinc 15-tap; flat prefilter, unit impulse of (8)",
+      "sourceQuote": "15-tap truncated sinc function (see Fig. 1). The optimal filters of",
+      "sourceLocator": "§IV-A; (8); Fig. 4",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Second-order standard 3-tap filters",
+      "sourceQuote": "filters. For comparison, we show the response from a standard",
+      "sourceLocator": "§IV-B, p. 507",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Sobel cited to Gonzalez and Woods [18]; Prewitt only as [8] among polynomial fits; Scharr not mentioned",
+      "sourceQuote": "ting polynomial approximations (e.g., [8]",
+      "sourceLocator": "§I-B; references",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Gratings 32x32, frequencies 0.0078 to 0.4062 cycles/px",
+      "sourceQuote": "frequency ranging from 0.0078 to 0.4062 cycles/pixel. The",
+      "sourceLocator": "§IV-A, p. 507",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Least-squares orientation estimator for first-order filters",
+      "sourceQuote": "orientation is computed as a least-squares estimate across the",
+      "sourceLocator": "§IV-A, p. 507",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Readings of Figs. 5 and 6",
+      "sourceQuote": "Fig. 6. First-order derivatives: errors in estimating the orientation of a sinusoidal grating of varying spatial frequencies and orientations",
+      "sourceLocator": "Figs. 5, 6",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Printed second-order estimator with coefficient 1 on g_xy",
+      "sourceQuote": "timator across the entire 32 32 image. Specifically, we solve",
+      "sourceLocator": "§IV-B, p. 507",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Readings of Fig. 8",
+      "sourceQuote": "Fig. 8. Second-order derivatives: errors in estimating the orientation of a sinusoidal grating of varying spatial frequencies and orientations",
+      "sourceLocator": "Fig. 8",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Optimal filters outperform the conventional filters \"usually by a substantial margin\"",
+      "sourceQuote": "conventional filters, usually by a substantial margin. Note that",
+      "sourceLocator": "§IV-A, p. 505",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Non-separable filters explored, gain not worth the cost",
+      "sourceQuote": "but the marginal improvement in accuracy appears to be not",
+      "sourceLocator": "§II, §V",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Noise ignored, no image prior, no sensor model",
+      "sourceQuote": "design method. We have ignored noise, and have not incorpo-",
+      "sourceLocator": "§V",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Design emphasises the direction of the gradient",
+      "sourceQuote": "mated gradient direction, for a fixed size kernel. This emphasis",
+      "sourceLocator": "§V",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "Danielsson first examined this type of rotation invariance",
+      "sourceQuote": "rotation-invariance property was first examined by Danielsson,",
+      "sourceLocator": "§II, p. 498",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c068",
+      "claim": "Matched filter set first introduced in [19] (Simoncelli 1994)",
+      "sourceQuote": "a concept first introduced in [19].",
+      "sourceLocator": "§V",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c069",
+      "claim": "Misprint 1: units of the band limit",
+      "sourceQuote": "frequencies no higher than cycles/length at a sampling",
+      "sourceLocator": "§I-A, p. 496",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c070",
+      "claim": "Misprint 2: (13) has exp(-j 2 pi w n) with w in (-pi, pi)",
+      "sourceQuote": "of the 1-D filters and , respectively [2]",
+      "sourceLocator": "(13)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    },
+    {
+      "id": "c071",
+      "claim": "Misprint 3: calligraphic D1 in (14) and the next form; w for omega in (25)",
+      "sourceQuote": "with concatenated matrices , ,",
+      "sourceLocator": "(14), (25)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c046",
+      "claim": "Sign: d1 negative at positive samples gives a positive output for an increasing signal under convolution; correlation order (-0.425287, 0, 0.425287)",
+      "sourceQuote": "side of this expression is a convolution of the discretely sampled",
+      "sourceLocator": "(4), (11), Table I",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Own run: convolution with the table order gives +0.8506 on a ramp of slope 1."
+    },
+    {
+      "id": "c047",
+      "claim": "Gains table: sums of p, ramp gains 0.8506, 0.9918, 1.0028, 0.9999, 0.9684, 0.9984, d2 and d3 gains, (16)",
+      "sourceQuote": "EXAMPLE FILTER TAPS FOR OPTIMAL DIFFERENTIATORS OF VARIOUS ORDERS",
+      "sourceLocator": "Table I",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Recomputed; all entries agree after rounding."
+    },
+    {
+      "id": "c048",
+      "claim": "Dividing d1 by the ramp gain gives unit response; the 3-tap d1 becomes (-0.5, 0, 0.5)",
+      "sourceQuote": "EXAMPLE FILTER TAPS FOR OPTIMAL DIFFERENTIATORS OF VARIOUS ORDERS",
+      "sourceLocator": "Table I",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "0.425287 / 0.850574 = 0.5."
+    },
+    {
+      "id": "c055",
+      "claim": "2-tap, standard 3-tap and Sobel have D1/P proportional to tan(w/2), so equal directions; the standard pair is the usual Sobel kernel / 8",
+      "sourceQuote": "commonly used differentiators: a standard (binomial) 2-tap",
+      "sourceLocator": "§IV-A",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "sin w / ((1+cos w)/2) = 2 tan(w/2); identical orientation errors in the own run."
+    },
+    {
+      "id": "c059",
+      "claim": "Largest error away from the slices: 14.7 degrees for the Sobel type pairs",
+      "sourceQuote": "the left column shows the orientation error (brighter pixels correspond to larger errors) across all spatial frequencies",
+      "sourceLocator": "Fig. 5 caption",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Computed on a grid of both frequencies from 0.0078 to 0.4062 cycles/px."
+    },
+    {
+      "id": "c062",
+      "claim": "Principal-axis angles for the tabulated order-2 sets match Fig. 8",
+      "sourceQuote": "Fig. 8. Second-order derivatives: errors in estimating the orientation of a sinusoidal grating of varying spatial frequencies and orientations",
+      "sourceLocator": "Fig. 8",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Own run on gratings: 0.99, 0.01, 0.82, 0.42 and 0.10, 0.06, 0.08 degrees."
+    },
+    {
+      "id": "c072",
+      "claim": "Misprint 4: Fig. 3 caption (30 degrees) is wrong, the text (pi/4) is right",
+      "sourceQuote": "Fig. 3. Shown are: (a) horizontal; (b) vertical; and (c) oblique (30 ) differentiation filters.",
+      "sourceLocator": "Fig. 3; §IV",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Regression of the 15x15 grey values of panel (c) on (a) and (b): weights 0.6823 and 0.6824, 45.0 degrees, R2 0.9987."
+    },
+    {
+      "id": "c073",
+      "claim": "Misprint 5: coefficient of g_xy should be 2; neither form reproduces Fig. 8",
+      "sourceQuote": "for the angle that minimizes",
+      "sourceLocator": "§IV-B, p. 507",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Exact Hessian at 26.565 degrees: 9.73 degrees error with 1, 0 with 2. With the 7-tap order-2 set at 0.02 cycles/px: 9.6 with 1, 2.9 with 2, 0.10 principal axis, 0.1 in Fig. 8."
+    },
+    {
+      "id": "c074",
+      "claim": "Misprint 6: (20) is not the exact integral of (19)",
+      "sourceQuote": "This can again be simplified by noting that cross terms con-",
+      "sourceLocator": "(19), (20)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Numerical angular mean equals 3/8(A^2+C^2)+B^2/2+AC/4."
+    },
+    {
+      "id": "c075",
+      "claim": "Item 8: the Sobel scale is intentional",
+      "sourceQuote": "commonly used differentiators: a standard (binomial) 2-tap",
+      "sourceLocator": "§IV-A; Fig. 4",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Fig. 4 plots the Sobel response below ramp times prefilter at low frequency, unlike the standard 3-tap. Gain 2 sqrt2/3.5 = 0.808."
+    },
+    {
+      "id": "c076",
+      "claim": "Item 9: (30), (31) are least-squares minimisers only for orthonormal columns",
+      "sourceQuote": "of this quadratic error function is easily seen to be",
+      "sourceLocator": "(29), (30)",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Minimiser of |b - F d|^2 is (F^t F)^-1 F^t b."
+    },
+    {
+      "id": "c077",
+      "claim": "K not stated; K = 128 without weighting reproduces the order-1 rows",
+      "sourceQuote": "Choose number of Fourier samples K",
+      "sourceLocator": "§III-D; Table I",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "K in 64, 101, 128, 200, 201, 250, 255, 256, 257, 300, 512, 4096 tried; only 128 gives all digits."
+    },
+    {
+      "id": "c078",
+      "claim": "List \"Not stated\"",
+      "sourceQuote": "Choose number of Fourier samples K",
+      "sourceLocator": "whole paper, no appendix",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Full text read; none of the listed items is given."
+    },
+    {
+      "id": "c079",
+      "claim": "3x3 Scharr kernel has smaller orientation errors than the 3-tap pair on the same gratings",
+      "sourceQuote": "frequency ranging from 0.0078 to 0.4062 cycles/pixel. The",
+      "sourceLocator": "test of §IV-A",
+      "sourceId": "farid2004-differentiation",
+      "quoteVerified": true,
+      "note": "Own run, radial slice 26.565 degrees: 0.105, 0.298, 0.007, 3.267 against 0.345, 1.400, 3.153, 5.016. The paper does not test Scharr."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Corrections made before this ledger: sinc prefilter is flat (note said not stated); decisions on misprints 4, 5, 6, 8; K = 128 derived; slice versus whole-plane wording; Scharr comparison; normalisation sentence. Table I read at 300 dpi and reproduced for the order-1 sets by solving (25)."
+}

@@ -1,0 +1,709 @@
+{
+  "slug": "perona1990-anisotropic-diffusion",
+  "kind": "note",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "242aadf401c6b9b88cabb426795ac9b81cc29d34307f3fa77a456e4154537bb2",
+  "sources": [
+    {
+      "id": "perona1990-anisotropic-diffusion",
+      "cacheFile": "docs/papers/.cache/perona1990-anisotropic-diffusion.txt",
+      "cacheHash": "995f8c834efa95c7308db67f5a76e69442ab68d34c6cdacc618cefc8b7011932"
+    },
+    {
+      "id": "perona1990-anisotropic-diffusion",
+      "cacheFile": "docs/papers/.cache/perona1990-anisotropic-diffusion.pdf",
+      "cacheHash": "6939048dbbd97b20e2cf4fdeb26dc79589cdb9783c5de0c784236d14e2709d2b"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.txt",
+      "cacheHash": "1ac1bd9844539d878e950ead3c252b05346238e5b1fbaa48d4f81256f58cd007"
+    },
+    {
+      "id": "alcantarilla2012-kaze",
+      "cacheFile": "docs/papers/.cache/alcantarilla2012-kaze.pdf",
+      "cacheHash": "bf76297e13f6064de7c7af4a02cf1183ddeacfc763e177ccc78206ff6f12b2ca"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 64,
+    "derived": 17,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Gaussian G(x,y;t) of variance t; larger t coarser",
+      "sourceQuote": "with a Gaussian kernel",
+      "sourceLocator": "§I, p. 629",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Linear scale space as solution of the heat equation (Eq. 2) with the original image as start",
+      "sourceQuote": "heat conduction,",
+      "sourceLocator": "§I, p. 629",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Koenderink's two criteria; the second (homogeneity and isotropy) is the one the paper replaces",
+      "sourceQuote": "fact the major theme of this paper",
+      "sourceLocator": "§I, p. 629",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "No noise model, no grey range, no K or lambda values",
+      "sourceQuote": "The constant K was fixed either by hand at some fixed",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Eq. 3: I_t = div(c grad I) = c Laplacian I + grad c . grad I",
+      "sourceQuote": "Consider the anisotropic diffusion equation",
+      "sourceLocator": "Eq. 3, p. 630",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Ideal coefficient 1 inside regions, 0 at boundaries",
+      "sourceQuote": "the conduction coefficient to be 1 in the interior of each",
+      "sourceLocator": "§III, p. 630",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "g nonnegative, monotonically decreasing, g(0)=1",
+      "sourceQuote": "monotonically decreasing function with g ( 0 ) = 1 (see",
+      "sourceLocator": "§III, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Simplest edge estimate is the gradient of the brightness function",
+      "sourceQuote": "plest estimate of the edge positions, the gradient of the",
+      "sourceLocator": "§III, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Edges are preserved and sharpened for suitable g",
+      "sourceQuote": "will not only preserve, but also sharpen, the brightness",
+      "sourceLocator": "§IV, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "C1: new definition of scale space and a class of algorithms",
+      "sourceQuote": "of scale-space, and introduce a class of algorithms that realize it using",
+      "sourceLocator": "Abstract, p. 629",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "C2: no-new-maxima property preserved",
+      "sourceQuote": "generated at coarse scales” property of conventional scale space is pre-",
+      "sourceLocator": "Abstract, p. 629",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "C3: high quality edge detector using global information",
+      "sourceQuote": "obtain a high quality edge detector which successfully exploits global",
+      "sourceLocator": "Abstract, p. 629",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "C4: elementary local operations suited to parallel hardware",
+      "sourceQuote": "The algorithm involves elementary, local operations replicated over the",
+      "sourceLocator": "Abstract, p. 629",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Criterion 1, causality",
+      "sourceQuote": "that no spurious detail should be generated passing from",
+      "sourceLocator": "§II, p. 630",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "Criterion 2, immediate localization",
+      "sourceQuote": "2) Immediate Localization: At each resolution, the re-",
+      "sourceLocator": "§II, p. 630",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Criterion 3, piecewise smoothing",
+      "sourceQuote": "3 ) Piecewise Smoothing: At all scales, intraregion",
+      "sourceLocator": "§II, p. 630",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Linear scale space shifts edges and destroys junctions; tracking is complicated and expensive",
+      "sourceQuote": "be complicated and expensive",
+      "sourceLocator": "§II, p. 630",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "Maximum principle: extrema belong to the initial condition and, without adiabatic boundaries, to the domain boundary",
+      "sourceQuote": "ditions, the maximum principle is",
+      "sourceLocator": "§IV-A, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Condition on c: never negative, differentiable",
+      "sourceQuote": "that the conduction coefficient c never takes negative value",
+      "sourceLocator": "Appendix, p. 638",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "Appendix theorem, Eq. 20, C > 0, maximum on the side-bottom boundary",
+      "sourceQuote": "ciple, i.e., the maximum o f f i n D is reached on the bot-",
+      "sourceLocator": "Appendix, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Weak inequality handled by g = f - lambda(t-a)",
+      "sourceQuote": "satisfies the strict inequality",
+      "sourceLocator": "Appendix, p. 638",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Proof adapted from John",
+      "sourceQuote": "The following proof is adapted from John",
+      "sourceLocator": "Appendix, p. 638",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "If c = c(t), spatial derivatives obey the maximum principle too; not in general otherwise",
+      "sourceQuote": "true in general for solutions of (3) when the conduction",
+      "sourceLocator": "Appendix, p. 638",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Edge model: step convolved with a Gaussian aligned with the y axis",
+      "sourceQuote": "We model an edge as a step function convolved with a",
+      "sourceLocator": "§IV-B, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Eqs. 5-6 and phi = g(I_x) I_x",
+      "sourceQuote": "Then the 1-D version of the diffusion equation (3) be-",
+      "sourceLocator": "Eqs. 5-6, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Sign rule at the inflection point: slope falls for phi' > 0, rises for phi' < 0",
+      "sourceQuote": "point of inflection corresponds to the point with maximum",
+      "sourceLocator": "§IV-B, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "The steepening is not a scaling, which would violate the maximum principle",
+      "sourceQuote": "Notice that this increase in slope cannot be caused by a",
+      "sourceLocator": "§IV-B, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Example g = C/(1+(I_x/K)^(1+alpha)), alpha > 0, threshold related to K and alpha",
+      "sourceQuote": "There are several possible choices of 4 ( . ), for exam-",
+      "sourceLocator": "§IV-B, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Backward linear diffusion and high-pass filtering are ill-posed",
+      "sourceQuote": "problem, and gives rise to numerically unstable compu-",
+      "sourceLocator": "§IV-B, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "The instability concern is called unwarranted; areas with phi' < 0 shrink",
+      "sourceQuote": "quickly shrink, and the process keeps stable.",
+      "sourceLocator": "§IV-B, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "Limit: noise gradients above edge gradients with a varying noise level",
+      "sourceQuote": "scheme that we have described proves insufficient to ob-",
+      "sourceLocator": "§VII, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "K must be set locally if the typical contrast varies considerably",
+      "sourceQuote": "through the image the value of K has to be set locally. To",
+      "sourceLocator": "§VII, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Eq. 7 with 0 <= lambda <= 1/4 for stability",
+      "sourceQuote": "4-nearest-",
+      "sourceLocator": "Eq. 7, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Eq. 8 neighbour differences",
+      "sourceQuote": "indicates nearest-neighbor dif-",
+      "sourceLocator": "Eq. 8, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Eq. 10: coefficients from the absolute neighbour difference",
+      "sourceQuote": "location with the absolute value of its projection along the",
+      "sourceLocator": "Eq. 10, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Coefficients are updated at every iteration",
+      "sourceQuote": "The conduction coefficients are updated at every itera-",
+      "sourceLocator": "§V, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Diagonal conduction tensor; not the exact discretisation of Eq. 3",
+      "sourceQuote": "This scheme is not the exact discretization of (3), but",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Total brightness preserved",
+      "sourceQuote": "the total amount of brightness in the image is preserved.",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Arc flux depends on two nodes; analog VLSI",
+      "sourceQuote": "the two nodes defining it, which makes the scheme a nat-",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c044",
+      "claim": "Less crude gradients gave perceptually similar results at higher cost",
+      "sourceQuote": "perceptually similar results at the price of increased com-",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "Original image as start, adiabatic boundary as zero conduction",
+      "sourceQuote": "coefficient to zero at the boundaries of the image. A con-",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Discrete maximum principle, Eqs. 11-13",
+      "sourceQuote": "satisfies the maximum (and minimum) principle provided",
+      "sourceLocator": "Eqs. 11-13, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The two conductance functions and the figures they belong to",
+      "sourceQuote": "Different functions were used for g ( ) giving percep-",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "First privileges high-contrast edges, second wide regions",
+      "sourceQuote": "edges over low-contrast ones, the second privileges wide",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "K = 90 % value of the integral of the gradient histogram, each iteration",
+      "sourceQuote": "and K was set equal to the 90% value of its integral at",
+      "sourceLocator": "§V, p. 634",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Iteration counts of Figs. 3, 12 and 14",
+      "sourceQuote": "from left to right) produced by isotropic linear diffusion",
+      "sourceLocator": "Figs. 3, 12, 14, pp. 630-635",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Fig. 9: original and diffused Canaletto image; panel (c) unexplained",
+      "sourceQuote": "Effect of anisotropic ditfusion ( b ) on the Canaletto image ( a )",
+      "sourceLocator": "Fig. 9, p. 634",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "Fig. 11: line 400 of 480; diffusion run in 2-D",
+      "sourceQuote": "Notice that the edges remain sharp until their disappearance",
+      "sourceLocator": "Fig. 11, p. 634",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "Fig. 12: Canny kernels of variance 1, 2, 4",
+      "sourceQuote": "lution kernels of variance 1. 2. 4 pixels).",
+      "sourceLocator": "Fig. 12, p. 634",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c057",
+      "claim": "Fig. 13 spans 7-252 before and 54-223 after",
+      "sourceQuote": "ofthe brightness in Fig. 12. (a) Original image. (b) after smoothing with the",
+      "sourceLocator": "Fig. 13, p. 635",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c058",
+      "claim": "Fig. 15: linear smoothing with the Canny detector, variances 1/2 to 16",
+      "sourceQuote": "the junctions disappear. Images generated using the Canny detector and",
+      "sourceLocator": "Fig. 15, p. 636",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c059",
+      "claim": "Figs. 16-17: thresholded edges, and thinning and linking",
+      "sourceQuote": "is not necessary. Thinning is only for the finer scales. Compare to Fig.",
+      "sourceLocator": "Fig. 16, p. 636",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c060",
+      "claim": "Canny taken as representative; localization-detectability trade-off; combining scales",
+      "sourceQuote": "We pick Canny's scheme [4]as a representative of this",
+      "sourceLocator": "§VI-A, p. 635",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c061",
+      "claim": "Advantages: locality, simplicity, parallelism",
+      "sourceQuote": "edge thinning and linking are almost unnecessary, espe-",
+      "sourceLocator": "§VI-A, p. 635",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c062",
+      "claim": "Cost: more expensive than convolution-based detectors on sequential machines",
+      "sourceQuote": "putationally more expensive than convolution-based de-",
+      "sourceLocator": "§VI-A, p. 635",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c063",
+      "claim": "Eqs. 14-18, energy methods and gradient descent on the a priori term",
+      "sourceQuote": "Section V may be seen as a gradient descent of the a priori",
+      "sourceLocator": "§VI-B, pp. 636-637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c064",
+      "claim": "Data term said to make the energy nonconvex; GNC perhaps the exception",
+      "sourceQuote": "function. This makes the energy function nonconvex and",
+      "sourceLocator": "§VI-B, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c065",
+      "claim": "Flux shapes of [6], [15], [2] resemble the shape of §IV-B",
+      "sourceQuote": "local energy functions V ( ) of [6], [15], [2] are similar",
+      "sourceLocator": "§VI-B, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c066",
+      "claim": "Hummel: a maximum principle is equivalent to causality",
+      "sourceQuote": "equations is equivalent to causality. We will discuss this",
+      "sourceLocator": "§I, p. 629",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "1987 workshop paper [18]",
+      "sourceQuote": "With this as motivation, we enunciate [18] the criteria",
+      "sourceLocator": "§II, p. 630; references, p. 639",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c075",
+      "claim": "Misprint 6: 'elliptic' for a parabolic equation",
+      "sourceQuote": "general class of elliptic equations that satisfy a maximum",
+      "sourceLocator": "§IV-A, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c078",
+      "claim": "Misprint 10: 'multiple sales'",
+      "sourceQuote": "multiple sales. Anisotropic diffusion is a nonlinear pro-",
+      "sourceLocator": "§VI-A, p. 635",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c080",
+      "claim": "Relation canny-edge-detector compared_with (medium), proposed",
+      "sourceQuote": "This section is devoted to comparing the anisotropic dif-",
+      "sourceLocator": "§VI, p. 634",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true
+    },
+    {
+      "id": "c081",
+      "claim": "KAZE takes the diffusion equation and both conductance functions from this paper (candidate feeds_into kaze)",
+      "sourceQuote": "Perona and Malik proposed to make the function c dependent on the gradient magnitude",
+      "sourceLocator": "§3.1, p. 217",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c010",
+      "claim": "c is a scalar, so the coefficient prefers no direction; the scheme used has a diagonal tensor",
+      "sourceQuote": "of similar diffusion equation in which the conduction ten-",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "div(c grad I) with scalar c; diagonal tensor stated by the paper"
+    },
+    {
+      "id": "c030",
+      "claim": "Threshold alpha^(-1/(1+alpha)) K; K for alpha = 1, peak flux CK/2",
+      "sourceQuote": "beyond which 4 ( ) is monotonically decreasing, giv-",
+      "sourceLocator": "§IV-B, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "phi' ~ 1 - alpha (s/K)^(1+alpha); numerically 1.5874, 1, 0.7937, 0.7598 K for alpha = 0.5, 1, 2, 3"
+    },
+    {
+      "id": "c031",
+      "claim": "2-D form g I_xixi + phi' I_etaeta",
+      "sourceQuote": "where we indicate with div the divergence operator, and",
+      "sourceLocator": "Eq. 3, p. 630",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "grad g . grad I = g'(s) s I_etaeta, added to g(I_xixi + I_etaeta)"
+    },
+    {
+      "id": "c034",
+      "claim": "The paper proves no existence, uniqueness or continuous dependence",
+      "sourceQuote": "We have introduced a tool, anisotropic diffusion, that",
+      "sourceLocator": "whole paper; §VII, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "whole text and appendix read: only the maximum principle is proved"
+    },
+    {
+      "id": "c046",
+      "claim": "Update as a sum of fluxes; zero border coefficient equals replicated padding",
+      "sourceQuote": "coefficient to zero at the boundaries of the image. A con-",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "replicated padding makes the border difference zero; arcs are symmetric"
+    },
+    {
+      "id": "c050",
+      "claim": "Flux peaks: K (value K/2) for the rational, K/sqrt2 (0.429 K) for the exponential; §VII's abscissa K holds for the rational only",
+      "sourceQuote": "and edge-related gradients. Moreover, the abscissa K of",
+      "sourceLocator": "§VII, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "phi' = 0 solved for both; numerically 1.0000/0.5000 and 0.70711/0.42888"
+    },
+    {
+      "id": "c053",
+      "claim": "Only constant images are stationary; no data term",
+      "sourceQuote": "original image) are used as the initial condition. In the",
+      "sourceLocator": "§VI-B, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "multiplying the stationary equation by I and summing gives sum of c d^2 over arcs = 0"
+    },
+    {
+      "id": "c068",
+      "claim": "Isolated pixel: unchanged under the exponential, removed slowly under the rational function",
+      "sourceQuote": "brightness function, i.e., E ( x , y, t ) = VZ(x, y , t ) , gives",
+      "sourceLocator": "§III, p. 631",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "run, K = 10, lambda = 1/4, height 200: exponential 250 after 1000 iterations; rational 191.5 at 100, 66 at 200, 50.7 at 250"
+    },
+    {
+      "id": "c069",
+      "claim": "Above lambda = 1/4: divergence for g = 1, bounded checkerboard with g = 1/(4 lambda) for both nonlinear g",
+      "sourceQuote": "that the function g is bounded between 0 and 1 .",
+      "sourceLocator": "§V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "amplitude a -> a(1 - 8 lambda g(2a)); run at 0.3, K = 20: 4.27 and 4.47, as predicted"
+    },
+    {
+      "id": "c070",
+      "claim": "Misprint 1: Eq. 8 and Fig. 7 name the neighbours differently",
+      "sourceQuote": "brightness values I,,, are associated with the nodes of a lattice, the con-",
+      "sourceLocator": "Eq. 8, p. 632; Fig. 7, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "confirmed on the page images; the two differ by an axis convention"
+    },
+    {
+      "id": "c071",
+      "claim": "Misprint 2: half-indices of c_N and c_S in Eq. 9 are swapped against Eq. 8",
+      "sourceQuote": "The conduction coefficients are updated at every itera-",
+      "sourceLocator": "Eq. 9, p. 632",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "confirmed on the page image; with the coefficients so assigned the mean drifts by 1.9 grey levels in 50 iterations"
+    },
+    {
+      "id": "c072",
+      "claim": "Misprint 3: sign of phi = -V' against Eq. 19",
+      "sourceQuote": "function and + ( O ) = 0. Then we may write + ( s ) = s",
+      "sourceLocator": "Eqs. 18-19, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "confirmed: phi = V' gives Eq. 19 with c > 0; printed definition gives c < 0"
+    },
+    {
+      "id": "c073",
+      "claim": "Misprint 4: top and bottom faces exchanged in the definitions",
+      "sourceQuote": "formed by the product D = A x T = { (x, t ) : x E A , t E",
+      "sourceLocator": "Appendix, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "confirmed on the page image; the proof takes f_t >= 0 on the top face, which is t = b"
+    },
+    {
+      "id": "c074",
+      "claim": "Misprint 5: grad c . Laplacian f for grad c . grad f; no 1/2 in Eq. 22",
+      "sourceQuote": "contradicting the hypothesis.",
+      "sourceLocator": "Appendix, p. 638",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "confirmed on the page image"
+    },
+    {
+      "id": "c076",
+      "claim": "Misprint 7: variance t does not solve I_t = Laplacian I; the variance is 2t",
+      "sourceQuote": "with a Gaussian kernel",
+      "sourceLocator": "Eqs. 1-2, p. 629",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "run: impulse at t = lambda n = 8 has variance 16.0 per axis"
+    },
+    {
+      "id": "c077",
+      "claim": "Misprints 8 and 9: nine panels for six variances; K by hand for Figs. 9-14 and automatic for 12(b)",
+      "sourceQuote": "value (see Figs. 9-14), or using the “noise estimator”",
+      "sourceLocator": "Fig. 15, p. 636; §V, p. 633",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "confirmed on the page images"
+    },
+    {
+      "id": "c079",
+      "claim": "Item 11: with a saturating V the a priori term is already nonconvex",
+      "sourceQuote": "is equal to the square of the nearest-neighbor brightness difference, and",
+      "sourceLocator": "Fig. 18, p. 637",
+      "sourceId": "perona1990-anisotropic-diffusion",
+      "quoteVerified": true,
+      "note": "V' decreases beyond the threshold, so V'' < 0 there; a quadratic data term is convex"
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "All equations read from page images; scheme implemented and run. Corrected: isolated-pixel statement (true for the exponential only), energy methods named for the flux shapes, Hummel citation, conjunction of the §VII noise limitation, 1987 workshop wording, Fig. 9 panels. Added: Koenderink's replaced criterion, behaviour above lambda = 1/4, K as flux peak for the rational function only, item 11, KAZE feeds_into candidate. All listed misprints confirmed."
+}

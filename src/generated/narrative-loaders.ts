@@ -29,6 +29,7 @@ export const narrativeLoaders: Record<string, () => Promise<GeneratedNarrativeMo
   "one-homography-is-not-enough": () => import("./content/narratives/one-homography-is-not-enough.ts"),
   "segmentation-from-energy-to-prompt": () => import("./content/narratives/segmentation-from-energy-to-prompt.ts"),
   "slam-from-filters-to-learned-bundle-adjustment": () => import("./content/narratives/slam-from-filters-to-learned-bundle-adjustment.ts"),
+  "smoothing-without-losing-the-edge": () => import("./content/narratives/smoothing-without-losing-the-edge.ts"),
   "subpixel-accuracy-from-target-to-solver": () => import("./content/narratives/subpixel-accuracy-from-target-to-solver.ts"),
   "the-geometry-pipeline-collapses": () => import("./content/narratives/the-geometry-pipeline-collapses.ts"),
   "vision-under-a-latency-budget": () => import("./content/narratives/vision-under-a-latency-budget.ts"),

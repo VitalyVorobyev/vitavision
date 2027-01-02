@@ -1,0 +1,503 @@
+{
+  "slug": "bm3d",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "064bfc0c38f199ee64f6a66eb18f682b27580eb51127f96aff0a62243c46031c",
+  "sources": [
+    {
+      "id": "dabov2007-bm3d",
+      "cacheFile": "docs/papers/.cache/dabov2007-bm3d.txt",
+      "cacheHash": "a9e99cc61cd1b1282ce269ae164b7f7260ed3c961d845969d3d983cf78c4efb2",
+      "reason": "source_version_mismatch: The cache is the accepted manuscript ('To appear in IEEE TIP, vol. 16, no. 8, August 2007'); the index cites the journal article. The printed version was not compared."
+    },
+    {
+      "id": "dabov2007-bm3d",
+      "cacheFile": "docs/papers/.cache/dabov2007-bm3d.pdf",
+      "cacheHash": "c4002eb4bef308dc4cecb79dd276011f08a252c62ad72a3c7925eb68af59faa5",
+      "reason": "source_version_mismatch: The cache is the accepted manuscript ('To appear in IEEE TIP, vol. 16, no. 8, August 2007'); the index cites the journal article. The printed version was not compared."
+    },
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.txt",
+      "cacheHash": "541f122eb5d760630d6b23440e1f66fb8969180fe39fa44d8e11d2fe08322a5f"
+    },
+    {
+      "id": "buades2005-non-local-means",
+      "cacheFile": "docs/papers/.cache/buades2005-non-local-means.pdf",
+      "cacheHash": "6c5d67f2ad36e4fabd9ff21e66e27fc759720233e967c8f9fff9a9203a8d03d1"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 47,
+    "derived": 9,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Observation model z = y + eta, i.i.d. N(0, sigma^2), sigma known",
+      "sourceQuote": "Observation model and notation",
+      "sourceLocator": "Sec. III, p. 4",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Similar blocks stacked in a 3-D group, filtered by shrinkage in a 3-D transform domain, one estimate per block, overlapping estimates averaged",
+      "sourceQuote": "three successive steps: 3D transformation of a group, shrinkage",
+      "sourceLocator": "Abstract",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "First pass hard thresholding gives a basic estimate that guides an empirical Wiener pass",
+      "sourceQuote": "using the basic estimate as the pilot signal for the empir-",
+      "sourceLocator": "Sec. III, p. 4",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Z_x is the N1 x N1 block with its top-left corner at x; superscripts ht and wie mark the steps",
+      "sourceQuote": "where x is the coordinate of the top-left corner of",
+      "sourceLocator": "Sec. III, p. 5",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "T3D is a separable composition of T2D per block and T1D across the blocks",
+      "sourceQuote": "the third dimension of a group, along which the blocks",
+      "sourceLocator": "Sec. IV, p. 7",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Flow chart: step 1 on z, step 2 on z and the basic estimate",
+      "sourceQuote": "(pilot) energy spectrum. Produce estimates of",
+      "sourceLocator": "Fig. 3, Sec. III",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Block distance on thresholded 2-D spectra, threshold lambda_2D sigma, divided by (N1^ht)^2",
+      "sourceQuote": "realized by applying a normalized 2D linear transform on both",
+      "sourceLocator": "Eq. 4, p. 5 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "S^ht: positions with d <= tau^ht; the reference block has distance zero and is always in its set",
+      "sourceQuote": "distance to itself is trivially equal to zero",
+      "sourceLocator": "Eq. 5, p. 5; p. 9",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Collaborative hard thresholding: inverse T3D of thresholded T3D Z, threshold lambda_3D sigma; one estimate per matched block",
+      "sourceQuote": "thresholding in 3D transform domain. The adopted normalized",
+      "sourceLocator": "Eq. 6, p. 6 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "w^ht = 1/(sigma^2 N_har) if N_har >= 1, otherwise 1; N_har = retained non-zero coefficients",
+      "sourceQuote": "is independent, the total sample variance in the corresponding",
+      "sourceLocator": "Eq. 10, p. 6 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "S^wie: normalised squared distance on the basic estimate, no prefilter, strict < tau^wie",
+      "sourceQuote": "with the normalized squared `2 -distance computed within the",
+      "sourceLocator": "Eq. 7, p. 6 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Two stacks at the same positions, from the basic estimate and from the noisy image",
+      "sourceQuote": "capital letter with a subscript that is the set of its grouped",
+      "sourceLocator": "Sec. III and III-A.2, p. 6",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Wiener coefficients W = |T3D Ybasic|^2 / (|T3D Ybasic|^2 + sigma^2), element-wise",
+      "sourceQuote": "(pilot) energy spectrum. Produce estimates of",
+      "sourceLocator": "Eq. 8, p. 6 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Yhat^wie = inverse T3D of W times T3D of the noisy stack",
+      "sourceQuote": "of the noisy data with the Wiener",
+      "sourceLocator": "Eq. 9, p. 6 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c016",
+      "claim": "w^wie = sigma^-2 ||W||_2^-2, one value per group",
+      "sourceQuote": "ple variance of the corresponding block-wise estimates. That",
+      "sourceLocator": "Eq. 11, p. 6 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "Aggregation e, q and their quotient over all reference blocks and matched positions, in both steps",
+      "sourceQuote": "estimates are weighted and accumulating in a buffer (with",
+      "sourceLocator": "Eq. 12, p. 7 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c018",
+      "claim": "Kaiser window N1 x N1 with parameter beta is part of the weights; no formula for the combination is given; the product is a stated convention",
+      "sourceQuote": "Kaiser window (with parameter ) as part",
+      "sourceLocator": "Sec. IV, p. 7",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "Weights follow the inverse total sample variance and assume independent noise in a group, which overlapping blocks violate",
+      "sourceQuote": "the covariances. Hence, the proposed weights (10) and (11) are",
+      "sourceLocator": "Sec. III-B.1, pp. 6-7",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "N2 largest group size, N_step reference step, N_S side of the search window centred at x_R",
+      "sourceQuote": "by exhaustive-search BM",
+      "sourceLocator": "Sec. IV, p. 7 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "Normal Profile switches its set at sigma = 40",
+      "sourceQuote": "on 1.5 GHz Celeron M",
+      "sourceLocator": "Table I, p. 8 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "Step 1 rows: T2D Bior1.5/DCT/Bior1.5; N1 8/12/8; N2 16/16/16; step 3/4/6; NS 39/39/25; beta 2.0; lambda_2D 0/2.0/0; lambda_3D 2.7/2.8/2.7",
+      "sourceQuote": "2D-Bior1.5   2D-Bior1.5    2D-DCT",
+      "sourceLocator": "Table I, p. 8 (rendered, each cell)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c024",
+      "claim": "tau^ht 2500/5000/2500",
+      "sourceQuote": "2500         2500         5000",
+      "sourceLocator": "Table I, p. 8 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Step 2 rows: DCT; N1 8/11/8; N2 32/32/16; step 3/6/5; NS 39/39/25; beta 2.0",
+      "sourceQuote": "25           39           39",
+      "sourceLocator": "Table I, p. 8 (rendered, each cell)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "tau^wie 400/3500/400",
+      "sourceQuote": "400          400         3500",
+      "sourceLocator": "Table I, p. 8 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "T1D Haar in all sets; N_FS 1/1, 1/1, 6/5; N_PR 3/2 in the Fast Profile only",
+      "sourceQuote": "3            -            -",
+      "sourceLocator": "Table I, p. 8 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Predictive search: N_PR windows around previous matches shifted by N_step in the processing direction, full search every N_FS-th block",
+      "sourceQuote": "i.e. the search neighborhoods are non-rectangular and",
+      "sourceLocator": "Sec. IV, p. 7",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "The Fast Profile has one parameter set",
+      "sourceQuote": "on 1.5 GHz Celeron M",
+      "sourceLocator": "Table I, p. 8 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Procedure, 9 steps: grid with N_step, window search, at most N2 blocks, largest power of 2, filter, aggregate; step 2 on the basic estimate",
+      "sourceQuote": "(7) to be the largest power of 2 smaller than or equal to the",
+      "sourceLocator": "Sec. III, IV, IV-B",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Block spectra are computed once per position and reused; two image-sized buffers",
+      "sourceQuote": "pre-computed for each block in a neighborhood",
+      "sourceLocator": "Sec. IV, p. 7",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c036",
+      "claim": "Bior1.5 is not orthonormal and its normalisation is not stated",
+      "sourceQuote": "speci ed in the table. The following normalized transforms",
+      "sourceLocator": "Sec. IV-B, p. 8",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c037",
+      "claim": "Basic estimate, sigma = 25: DCT 29.35 (Boats), 31.42 (Lena)",
+      "sourceQuote": "29.35   29.91    29.88   31.42   32.08   32.07",
+      "sourceLocator": "Table II, p. 8",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c038",
+      "claim": "Basic estimate, sigma = 25: Bior1.5 29.43 (Boats), 31.37 (Lena)",
+      "sourceQuote": "29.43   29.88    29.90   31.37   31.97   32.06",
+      "sourceLocator": "Table II, p. 8",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c039",
+      "claim": "Run time linear in the number of pixels; matching scales with N_S^2 / N_step^2",
+      "sourceQuote": "thus depends linearly on the size of the input image, as all",
+      "sourceLocator": "Sec. IV-A, p. 7",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "Other noise models by changing the coefficient variances, suggested and not demonstrated",
+      "sourceQuote": "models such as additive colored noise, non-Gaussian noise,",
+      "sourceLocator": "Sec. VIII, p. 15",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Sharp PSNR drop near sigma = 40 with the sigma <= 40 set and the Fast Profile, from wrong grouping",
+      "sourceQuote": "= 40 due to erroneous grouping. On the other",
+      "sourceLocator": "Sec. VI-A; Fig. 9; footnote 2",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The set for sigma > 40 changes block size, prefilter and thresholds together",
+      "sourceQuote": "2500         2500         5000",
+      "sourceLocator": "Table I, p. 8",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c046",
+      "claim": "C-BM3D: one luminance and two chrominance channels in an opponent space, matching on luminance only, sets reused, filtering per channel",
+      "sourceQuote": "on each of the three channels. The grouping constraint on",
+      "sourceLocator": "Sec. V, p. 9; Sec. VI-B",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c047",
+      "claim": "Saving of about one third against three grayscale runs",
+      "sourceQuote": "enables a computational reduction of approximately one third",
+      "sourceLocator": "Sec. V, p. 9",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "The paper itself compares the method with non-local means; link to the comparison section of that page",
+      "sourceQuote": "to a zero-order polynomial approximation. Its effectiveness",
+      "sourceLocator": "Sec. VII, p. 14",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c049",
+      "claim": "PSNR = 10 log10(255^2 / MSE) against the clean image",
+      "sourceQuote": "10 log10",
+      "sourceLocator": "Sec. VI-A, p. 10 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c050",
+      "claim": "sigma = 20: Lena 33.05, Barbara 31.78, House 33.77, Cameraman 30.48",
+      "sourceQuote": "20 / 22.11    30.48       33.77    31.29            33.61         33.05     31.78",
+      "sourceLocator": "Table III, p. 11 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c051",
+      "claim": "sigma = 25: Lena 32.08, Barbara 30.72, House 32.86, Cameraman 29.45; Lena and Barbara 512^2, House and Cameraman 256^2",
+      "sourceQuote": "25 / 20.18    29.45       32.86    30.16            32.37         32.08     30.72",
+      "sourceLocator": "Table III, p. 11 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Values are for the Normal Profile",
+      "sourceQuote": "C-BM3D. For all experiments we used the Matlab codes",
+      "sourceLocator": "Sec. VI, pp. 9-10 ('Unless specified otherwise')",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c053",
+      "claim": "Boats, sigma = 25: 29.91 against 29.48 (Pointwise SA-DCT), 29.33 (BLS-GSM), 29.32 dB (K-SVD)",
+      "sourceQuote": "PSNR 29.33 dB                PSNR 29.32 dB                 PSNR 29.48 dB",
+      "sourceLocator": "Fig. 8, p. 13 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c054",
+      "claim": "Averaging across the blocks: 29.91 to 28.03 (Boats), 32.08 to 30.65 dB (Lena)",
+      "sourceQuote": "28.03     -       -     30.65",
+      "sourceLocator": "Table II, p. 8 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c055",
+      "claim": "256 x 256 grayscale: 4.1 s, 5.8 s, 0.7 s on a 1.5 GHz Celeron M",
+      "sourceQuote": "0.7 sec      4.1 sec     5.8 sec",
+      "sourceLocator": "Table I, p. 8",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    },
+    {
+      "id": "c056",
+      "claim": "The times are for the authors' Matlab codes",
+      "sourceQuote": "For all experiments we used the Matlab codes",
+      "sourceLocator": "Sec. VI, p. 9",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "DCT and Haar are orthonormal, so the noise keeps standard deviation sigma in every coefficient",
+      "sourceQuote": "3D linear transform, denoted T3D , is expected to take advan-",
+      "sourceLocator": "Sec. III-A.1, p. 6; Sec. IV-B, p. 9",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "Paper: normalized transforms, 'orthonormal full dyadic decomposition'. An orthonormal transform keeps the covariance sigma^2 I. Checked in the implementation."
+    },
+    {
+      "id": "c019",
+      "claim": "Separable 2-D window from the standard 1-D Kaiser window k(n) = I0(beta sqrt(1-(2n/(N1-1)-1)^2))/I0(beta), labelled as a convention",
+      "sourceQuote": "Kaiser window (with parameter ) as part",
+      "sourceLocator": "Sec. IV, p. 7",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "The paper names the window and gives no formula. Formula checked: symmetric, 1/I0(2) = 0.4387 at the ends, tends to 1 at the centre; standard definition."
+    },
+    {
+      "id": "c030",
+      "claim": "tau is a squared grey-level difference per pixel and does not scale with sigma; for [0, 1] divide tau by 255^2 and sigma by 255",
+      "sourceQuote": "2500         2500         5000",
+      "sourceLocator": "Table I; Eqs. 4, 7",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "From Eqs. 4 and 7. Run on both scales: largest difference of the final estimates 8e-13."
+    },
+    {
+      "id": "c032",
+      "claim": "haar(): orthonormal transform across the blocks, forward and inverse",
+      "sourceQuote": "must be a power of 2. We enforced this requirement by",
+      "sourceLocator": "Sec. IV-B, p. 9",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "Compiles alone. Equals an independent Haar matrix within 8e-6 (f32); round trip 8e-6."
+    },
+    {
+      "id": "c033",
+      "claim": "filter_group(): distance, matching, power-of-2 cut, threshold, N_har, weight",
+      "sourceQuote": "must be a power of 2. We enforced this requirement by",
+      "sourceLocator": "Eqs. 4-6, 10",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "Same sets and weights as an independent f64 version at every reference block of 36 runs, estimates within 1e-3. Edge cases: one candidate, n2 = 1, 3, 5, 7, 16, all-zero group (weight 1), distance equal to tau (kept), sigma = 0 (assert)."
+    },
+    {
+      "id": "c035",
+      "claim": "Implementation choices that the paper does not fix: last row and column, clipped window, nearest N2 blocks, guard of w^wie with weight 1",
+      "sourceQuote": "their block-distance, we resort to using exactly this ordering.",
+      "sourceLocator": "Sec. IV-B, p. 9",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "Labelled as choices on the page. Every pixel is covered; ||W||^2 = 0 for an all-zero basic stack follows from Eq. 8."
+    },
+    {
+      "id": "c040",
+      "claim": "The Fast Profile reduces this by a smaller window, a larger step and the predictive search",
+      "sourceQuote": "mal Pro le, which uses only the exhaustive-search BM).",
+      "sourceLocator": "Table I; Sec. IV-B",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "25 against 39; steps 6 and 5 against 3."
+    },
+    {
+      "id": "c043",
+      "claim": "Expected noisy distance 2 sigma^2 for two equal non-overlapping blocks",
+      "sourceQuote": "do not overlap, this distance is a",
+      "sourceLocator": "Eq. 3, p. 5 (rendered)",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "Eq. 3 with d_ideal = 0."
+    },
+    {
+      "id": "c044",
+      "claim": "2 sigma^2 exceeds 2500 for sigma > 35.4",
+      "sourceQuote": "2500         2500         5000",
+      "sourceLocator": "Eq. 3, Table I",
+      "sourceId": "dabov2007-bm3d",
+      "quoteVerified": true,
+      "note": "sqrt(1250) = 35.36. In the run the mean group size falls from 16 (sigma = 20) to about 8 (40) and 1 (50)."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "Verified against the accepted manuscript (Tables I-III and Eqs. 1-13 read as rendered pages). Both steps implemented from the page text on a synthetic 128 x 128 image (sigma 10 to 75, two seeds, both Normal sets and the Fast Profile, DCT in step 1): step 2 raised the PSNR in all 36 runs. Corrected on the page during this run: orthonormal transforms stated; Kaiser formula named as the standard window; search window named in step 6; fallback weight for an all-zero Wiener group; 'passes' replaced by 'exceeds' for the 2 sigma^2 threshold."
+}

@@ -14,6 +14,8 @@ sources:
     - lowe2004-sift
     - placht2014-rochade
     - dalal2005-hog
+    - farid2004-differentiation
+    - alcantarilla2012-kaze
 ---
 
 # Definition
@@ -32,7 +34,7 @@ The gradient is the foundational quantity in image analysis: many edge, corner, 
 
 ## Discrete derivative kernels
 
-On a discrete image $I: \mathbb{Z}^2 \to \mathbb{R}$, differentiation in the $x$-direction is approximated by a finite-difference kernel $d_x$ applied row-wise. The kernels below are written for application by correlation, $(I \star d)(x) = \sum_k d(k)\,I(x+k)$, with $y$ pointing down the image; true convolution flips the kernel, which for the antisymmetric central-difference and Sobel kernels negates the result. The three standard choices trade isotropy against noise sensitivity:
+On a discrete image $I: \mathbb{Z}^2 \to \mathbb{R}$, differentiation in the $x$-direction is approximated by a finite-difference kernel $d_x$ applied row-wise. The kernels below are written for application by correlation, $(I \star d)(x) = \sum_k d(k)\,I(x+k)$, with $y$ pointing down the image; true convolution flips the kernel, which for the antisymmetric central-difference and Sobel kernels negates the result. Three common choices are:
 
 :::definition[Forward difference]
 The simplest approximation; a two-tap stencil with one-pixel spacing, giving $I(x+1) - I(x)$.
@@ -58,9 +60,32 @@ $$
 k_x = \begin{bmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{bmatrix}, \quad
 k_y = \begin{bmatrix} -1 & -2 & -1 \\ 0 & 0 & 0 \\ 1 & 2 & 1 \end{bmatrix}.
 $$
+
+With these weights the output is 8 times the derivative; divide by 8 for intensity per pixel.
 :::
 
-The 3×3 Scharr kernel has better rotational symmetry than Sobel (Placht et al. 2014, Sec. 2.1). The Prewitt kernel is the same structure with uniform row weights $[1, 1, 1]$ instead of $[1, 2, 1]$.
+The 3×3 Scharr kernel has better rotational symmetry than Sobel (Placht et al. 2014, Sec. 2.1; Alcantarilla et al. 2012). It uses the smoothing weights $[3, 10, 3]$ in place of $[1, 2, 1]$. These weights are the convention of libraries such as scikit-image (v0.24.0, `SCHARR_SMOOTH = [3, 10, 3] / 16`). The Prewitt kernel is the same structure with uniform row weights $[1, 1, 1]$ instead of $[1, 2, 1]$. With the derivative $[-1, 0, 1]$, divide the Scharr output by 32 and the Prewitt output by 6 for intensity per pixel.
+
+## Matched derivative and prefilter pairs
+
+Farid and Simoncelli (2004) design the prefilter $p$ and the derivative filter $d$ together. $I_x$ applies $d$ along $x$ and $p$ along $y$; $I_y$ swaps the two. The goal is that the derivative along any unit vector $u$ equals $u_x I_x + u_y I_y$. Integrated over all directions, the violation of this identity reduces to a one-dimensional criterion.
+
+:::definition[Matched-pair criterion]
+$P(\omega) = \sum_k p(k)\, e^{-j\omega k}$ is the transform of the prefilter, and $D_1(\omega) = \sum_k d(k)\, e^{j\omega k}$ that of the derivative filter, with $d$ in correlation order:
+
+$$
+E\{P, D_1\} = \frac{\int_{-\pi}^{\pi} \left| j\omega P(\omega) - D_1(\omega) \right|^2 d\omega}{\int_{-\pi}^{\pi} P^2(\omega)\, d\omega}.
+$$
+:::
+
+The minimiser is the generalised eigenvector of the smallest eigenvalue, scaled so that $p$ sums to one. The first-order filters of three and five taps, in correlation order, are:
+
+| Taps | $p$ | $d$ |
+|---|---|---|
+| 3 | 0.229879, 0.540242, 0.229879 | −0.425287, 0, 0.425287 |
+| 5 | 0.037659, 0.249153, 0.426375, 0.249153, 0.037659 | −0.109604, −0.276691, 0, 0.276691, 0.109604 |
+
+These filters do not have unit gain. On a ramp of slope 1 the 3-tap pair returns 0.85 and the 5-tap pair 0.99. Dividing $d$ by $\sum_k k\, d(k)$ is a convention that fixes the gain and leaves the gradient direction unchanged. The 3-tap $d$ then becomes $(-0.5, 0, 0.5)$, so that pair differs from Sobel and Scharr only in the prefilter. The rescaled 5-tap $d$ is $(-0.110510, -0.278979, 0, 0.278979, 0.110510)$.
 
 ## Gradient of a Gaussian
 
@@ -98,7 +123,24 @@ The outer product $\nabla I \, (\nabla I)^T$ is a $2\times 2$ rank-1 matrix whos
 
 # Numerical Concerns
 
-**Discretization error.** No 3×3 kernel exactly recovers the continuous derivative of the underlying scene radiance. Sobel's $[1, 2, 1]$ smoothing factor is flat at low frequency and rolls off at high frequency; its derivative factor approximates $i\omega$ only at low frequency. Scharr's filters are optimised in the frequency domain, for criteria such as isotropy and rotation invariance (Scharr 2000). The central difference is more accurate than the forward difference ($O(h^2)$ versus $O(h)$); it is the same derivative stencil as Sobel's but without the perpendicular smoothing.
+**Discretization error.** No 3×3 kernel exactly recovers the continuous derivative of the underlying scene radiance. Sobel's $[1, 2, 1]$ smoothing factor is flat at low frequency and rolls off at high frequency; its derivative factor approximates $i\omega$ only at low frequency. Scharr's filters are optimised in the frequency domain, for criteria such as isotropy and rotation invariance (Scharr 2000). The Farid–Simoncelli filters differentiate a low-pass version of the signal, and their design ignores noise. The central difference is more accurate than the forward difference ($O(h^2)$ versus $O(h)$); it is the same derivative stencil as Sobel's but without the perpendicular smoothing.
+
+**Orientation error.** Farid and Simoncelli measure it on noise-free sinusoidal gratings of $32 \times 32$ pixels, with horizontal and vertical frequencies from 0.0078 to 0.4062 cycles/px, by a least-squares estimate over the image. Along the radial slice that the paper plots, its Sobel pair errs by about 10° at 0.4 cycles/px, its 3-tap pair by about 5° and its 5-tap pair by about 0.4° (read from Figs. 5 and 6). Its 2-tap, binomial 3-tap and Sobel pairs have the same error, because each has a derivative-to-prefilter ratio proportional to $\tan(\omega/2)$.
+
+The next table is a separate calculation for a noise-free grating, not a result of that paper. It gives the largest direction error in degrees. The first three columns cover all directions and radial frequencies up to 0.1, 0.25 and 0.4 cycles/px. The last column covers the square of horizontal and vertical frequencies up to 0.4062 cycles/px, which also contains diagonal frequencies up to a radius of 0.57.
+
+| Pair | Radius ≤ 0.1 | Radius ≤ 0.25 | Radius ≤ 0.4 | Square ≤ 0.4062 |
+|---|---|---|---|---|
+| Central difference, no smoothing | 0.97 | 7.2 | 27.9 | 35.2 |
+| Prewitt | 0.98 | 7.6 | 35.8 | 90 |
+| Sobel | 0.48 | 3.2 | 9.9 | 14.7 |
+| Scharr 3×3, $(3, 10, 3)/16$ | 0.11 | 0.32 | 4.0 | 10.5 |
+| Farid–Simoncelli 3-tap | 0.36 | 2.3 | 5.0 | 5.1 |
+| Farid–Simoncelli 5-tap | 0.06 | 0.18 | 0.40 | 0.56 |
+
+By this largest error, Scharr is the best of the 3×3 pairs in the table for radial frequencies up to 0.4 cycles/px, and the Farid–Simoncelli 3-tap pair is the best of them over the square.
+
+At low frequency the direction error on such a grating has a simple approximation, also derived here. For a central difference with the smoother $(b, 1 - 2b, b)$ it is about $\tfrac14 \left| b - \tfrac16 \right| \omega^2 \left| \sin 4\theta \right|$ radians, where $\omega$ is the radial frequency in radians per pixel and $\theta$ the gradient direction. Sobel has $b = 1/4$, Scharr $3/16$ and Prewitt $1/3$. Hence Scharr's error is a quarter of Sobel's, and Prewitt's is twice Sobel's. The Prewitt smoother also vanishes at 1/3 cycles/px and is negative above it.
 
 **Pre-smoothing is recommended before differentiation.** Differentiating a raw image amplifies high-frequency noise quadratically in the derivative power spectrum. For noisy images, computing $\nabla(G_\sigma * I)$ is the usual preprocessing. Skipping pre-smoothing produces gradient maps dominated by sensor noise rather than scene structure.
 
@@ -116,6 +158,8 @@ The outer product $\nabla I \, (\nabla I)^T$ is a $2\times 2$ rank-1 matrix whos
 
 The image gradient is the lowest-level quantity on which feature detection and image analysis are built. Many algorithms on this site compute $\nabla I$ as their first step; some corner detectors deliberately avoid it.
 
+- **[marr-hildreth-edge-detector](/atlas/marr-hildreth-edge-detector)** takes second derivatives in place of the gradient: its contours are the zero-crossings of the Laplacian of the Gaussian-smoothed image, computed without an estimate of edge orientation.
+- **[forstner-interest-operator](/atlas/forstner-interest-operator)** sums $\nabla I\,(\nabla I)^T$ over a window to select it, then locates a corner or a circle centre by least squares on the lines that the gradients define. The paper's implementation of the selection uses the Roberts gradient.
 - **harris-corner-detector** — builds the structure tensor from $I_x^2$, $I_x I_y$, $I_y^2$; the Harris response $R = \det(M) - k\,\mathrm{tr}(M)^2$ is a function of these gradient products.
 - **shi-tomasi-corner-detector** — uses the identical gradient-based structure tensor; replaces the Harris response with the minimum eigenvalue $\min(\lambda_1, \lambda_2)$.
 - **chess-corners** — does not use gradients: the ChESS response combines raw intensities sampled on a 16-point ring (sum, difference and mean responses), and orientation is the ring rotation maximising the sum response (Bennett and Lasenby 2013, §6).
@@ -133,6 +177,8 @@ The image gradient is the lowest-level quantity on which feature detection and i
 - D. Forsyth, J. Ponce. *Computer Vision: A Modern Approach.* 2nd ed. Prentice Hall, 2011. Chapter 4 covers linear filters and convolution; Chapter 5 covers the image gradient and derivative-of-Gaussian filters.
 - R. Szeliski. *Computer Vision: Algorithms and Applications.* 2nd ed. Springer, 2022. Chapter 3 covers image processing.
 - S. Placht et al. "ROCHADE: Robust Checkerboard Advanced Detection for Camera Calibration." *ECCV*, 2014. Uses the 3×3 Scharr kernel for its rotational symmetry.
+- H. Farid, E. P. Simoncelli. "Differentiation of Discrete Multidimensional Signals." *IEEE Transactions on Image Processing*, 2004. Matched prefilter and derivative filters, and their orientation error.
+- P. F. Alcantarilla, A. Bartoli, A. J. Davison. "KAZE Features." *ECCV*, 2012. Uses Scharr filters for their approximate rotation invariance.
 - N. Dalal, B. Triggs. "Histograms of Oriented Gradients for Human Detection." *IEEE CVPR*, 2005. Compares signed and unsigned gradient orientation.
 - J. Prewitt. "Object Enhancement and Extraction." *Picture Processing and Psychopictorics*, 1970. Original Prewitt kernel.
 - H. Scharr. *Optimale Operatoren in der Digitalen Bildverarbeitung.* Dissertation, Universität Heidelberg, 2000. Optimal choice of filter operators in the frequency domain, for criteria such as isotropy and rotation invariance.

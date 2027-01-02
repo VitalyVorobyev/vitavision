@@ -1,0 +1,331 @@
+{
+  "slug": "guided-filter",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "60142dc238ac6ee0bd964d3e3a4050dc01dcd9ab9dc809d4eb0496223d0e1da2",
+  "sources": [
+    {
+      "id": "he2013-guided-filter",
+      "cacheFile": "docs/papers/.cache/he2013-guided-filter.txt",
+      "cacheHash": "6946c976675e18dafb4b55f79244e8c7a39bb614342e8c2c285aeb50ae5f3d3c"
+    },
+    {
+      "id": "he2013-guided-filter",
+      "cacheFile": "docs/papers/.cache/he2013-guided-filter.pdf",
+      "cacheHash": "3c2cf1949edc72aec0d4541ca76a9b2e1d8a85d37b52081d08a1f98ea0fd65da"
+    },
+    {
+      "id": "tomasi1998-bilateral-filter",
+      "cacheFile": "docs/papers/.cache/tomasi1998-bilateral-filter.txt",
+      "cacheHash": "fd37e831fc23c04b8b77d8408ba05fa0fdfeaf4e5441da047e865f6d0c1d0a82"
+    },
+    {
+      "id": "tomasi1998-bilateral-filter",
+      "cacheFile": "docs/papers/.cache/tomasi1998-bilateral-filter.pdf",
+      "cacheHash": "086f8530c42b274b2c4d6bfcf5242f925bd9c8e1cc0cc4bb461b4ff2a558c664"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 27,
+    "derived": 8,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Output locally linear in the guide; input, guide and output",
+      "sourceQuote": "guided filter is a local linear model between the guidance I",
+      "sourceLocator": "Eq. 4, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Exact computation linear in the number of pixels, independent of r and of the intensity range",
+      "sourceQuote": "algorithm, independent of the window radius r and the",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Square window of radius r",
+      "sourceQuote": "We use a square window of a radius r. This",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "Gradient of q is a times the gradient of I",
+      "sourceQuote": "local linear model ensures that q has an edge only if I has an",
+      "sourceLocator": "§3.1, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Window cost with eps a^2 inside the sum",
+      "sourceQuote": "we minimize the following cost function in the window",
+      "sourceLocator": "Eq. 6, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c006",
+      "claim": "Window coefficients a_k, b_k",
+      "sourceQuote": "can compute the filtering output qi by (4). Fig. 1 (right)",
+      "sourceLocator": "Eqs. 7-8, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c007",
+      "claim": "Output with averaged coefficients",
+      "sourceQuote": "compute the filtering output by",
+      "sourceLocator": "Eqs. 9-10, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "Kernel with 1/|omega|^2",
+      "sourceQuote": "prove that the kernel weights is explicitly expressed by",
+      "sourceLocator": "Eq. 11, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c009",
+      "claim": "Weights sum to 1; output linear in p",
+      "sourceQuote": "No extra effort is needed to normalize",
+      "sourceLocator": "§3.3, p. 5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "Self-guided coefficients",
+      "sourceQuote": "filter can be explained intuitively as following. Consider the",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c012",
+      "claim": "High variance keeps values, low variance returns the mean",
+      "sourceQuote": "those with variance much larger than",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "Colour guide: a_k, b_k and output",
+      "sourceQuote": "qi and bk are scalars. The guided filter for color guidance",
+      "sourceLocator": "Eqs. 18-21, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "Procedure in five steps",
+      "sourceQuote": "algorithm, fmean is a mean filter with a window radius r.",
+      "sourceLocator": "Algorithm 1, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Window means from an integral image",
+      "sourceQuote": "time using the integral image technique",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "4, 6 and 17 mean filters",
+      "sourceQuote": "In Table 1, we summarize the number of mean filters",
+      "sourceLocator": "Table 1, p. 9",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c021",
+      "claim": "r = 16, eps = 0.1^2, boost 5 for enhancement",
+      "sourceQuote": "Fig. 12. Detail enhancement. The parameters are",
+      "sourceLocator": "Fig. 12, p. 10",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c022",
+      "claim": "r = 60, eps = 1e-6 for feathering",
+      "sourceQuote": "Fig. 15. Guided feathering. A binary mask p is filtered under the",
+      "sourceLocator": "Fig. 15, p. 10",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "r = 20, eps = 1e-3 for haze removal",
+      "sourceQuote": "The raw transmission map is refined by the guided filter",
+      "sourceLocator": "Fig. 16, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Empirical correspondence r, sigma_s and eps, sigma_r^2; widths sigma/sqrt2 on the bilateral page",
+      "sourceQuote": "Thus, we empirically set up a",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "No gradient reversal per window; approximately after averaging",
+      "sourceQuote": "conclusion is still approximately true. In practice, we do not",
+      "sourceLocator": "§3.4, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "Halos when strong texture is smoothed, shared with other local filters",
+      "sourceQuote": "filters when the filters are forced to smooth some edges. For",
+      "sourceLocator": "§5, Limitations, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Square window biases the kernel to the axes; Gaussian weights are the remedy",
+      "sourceQuote": "This problem can be solved by using a Gaussian weighted",
+      "sourceLocator": "§3.3, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Colour guide keeps edges not distinguishable in gray",
+      "sourceQuote": "that are not distinguishable in gray-scale (see Fig. 8). This is",
+      "sourceLocator": "§3.5, p. 6",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c032",
+      "claim": "Structure of the guide appears in the output even where the input is smooth; mattes and haze maps",
+      "sourceQuote": "the output q, even if the filtering input p is smooth (see Fig. 9).",
+      "sourceLocator": "§3.6, p. 7",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c033",
+      "claim": "Joint upsampling: coefficients at the coarse scale, bilinear upsampling, fine guide",
+      "sourceQuote": "at the coarse scale, bilinearly upsample them to the fine",
+      "sourceLocator": "§5, p. 11",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c034",
+      "claim": "Comparison hosted by the bilateral page",
+      "sourceQuote": "filter can be used as an edge-preserving smoothing operator like the popular bilateral filter [1], but it has better",
+      "sourceLocator": "Abstract",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    },
+    {
+      "id": "c035",
+      "claim": "prerequisites: integral-image",
+      "sourceQuote": "time using the integral image technique",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c010",
+      "claim": "Weights can be negative: -0.25 in the one-dimensional example, r = 3, eps = 1e-3",
+      "sourceQuote": "opposite signs when the two pixels are on different sides. So",
+      "sourceLocator": "Eq. 11, pp. 4-5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Computed -0.2539 in 1-D; the same pair on a row of a 2-D guide gives -0.334, so 'one-dimensional' was added."
+    },
+    {
+      "id": "c016",
+      "claim": "Snippet: compiles; equals a direct evaluation",
+      "sourceQuote": "Equations (7), (8), and (10) are the definition of the",
+      "sourceLocator": "§3.1, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Extracted and compiled with overflow checks. Nine image sizes, empty ones included, five radii, separate guide and input: largest difference to a direct evaluation 9e-14. Constant input kept to 9e-15; eps = 0 panics."
+    },
+    {
+      "id": "c017",
+      "claim": "Border: division by the pixels inside the image keeps constants; the paper has no border rule; kernel not symmetric there",
+      "sourceQuote": "division (to normalize).",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Constant input under a random guide: unchanged. Whole paper searched for a border rule."
+    },
+    {
+      "id": "c018",
+      "claim": "64-bit sums and clamped variance; single precision, r = 8, eps = 1e-6: variance -0.002, output error 0.01",
+      "sourceQuote": "[57] or a simple moving sum method (see Algorithm 2).",
+      "sourceLocator": "§4, p. 8",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Own run on 0.5 + 0.4 sin(x/90) cos(y/70), 1000x1000: -0.00166 and 0.0100. The earlier figures -0.001 and 0.03 had no radius or image and were not reproduced: 0.0001 to 0.14 over twelve settings."
+    },
+    {
+      "id": "c020",
+      "claim": "eps in squared units of the guide",
+      "sourceQuote": "variance much larger than",
+      "sourceLocator": "Eqs. 6-7, p. 3",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Guide times 255 and eps times 255^2 give 255 times the output to 6e-14."
+    },
+    {
+      "id": "c024",
+      "claim": "The range [0, 1] is stated for Fig. 2 only",
+      "sourceQuote": "The input image is scaled in",
+      "sourceLocator": "Fig. 2, p. 5",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Whole paper searched."
+    },
+    {
+      "id": "c026",
+      "claim": "Self-guided: a near 1 in every window with a strong edge, so noise next to it is kept",
+      "sourceQuote": "in (10) to get the output, we have that if a pixel is in the",
+      "sourceLocator": "§3.2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "Run: noise 0.069 of 0.1 in the eight columns at a unit step, 0.021 away from it."
+    },
+    {
+      "id": "c030",
+      "claim": "No denoising error against ground truth",
+      "sourceQuote": "bilateral filter results are not considered as",
+      "sourceLocator": "footnote 2, p. 4",
+      "sourceId": "he2013-guided-filter",
+      "quoteVerified": true,
+      "note": "All experiments read; flash/no-flash denoising is visual only."
+    }
+  ],
+  "findings": [],
+  "omissions": []
+}

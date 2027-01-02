@@ -1,9 +1,9 @@
 {
   "slug": "canny-edge-detector",
   "kind": "algorithm",
-  "verifiedAt": "2026-12-22",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "d25f74bed13bf9e6a72e08865f2ba69f60a230391e9c295b8a69dc2e9b94c9e0",
+  "pageHash": "3edb6d4f3060d7392e20e31b5e79b00cc1768eb7f8aa6a99947e9dcf31ea3ba2",
   "sources": [
     {
       "id": "canny1986-edge",
@@ -18,7 +18,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 47,
+    "match": 48,
     "derived": 3,
     "mismatch": 0,
     "not-in-source": 1,
@@ -400,6 +400,14 @@
       "sourceLocator": "§IV, Eqs. 19-20, p.684",
       "sourceId": "canny1986-edge",
       "quoteVerified": true
+    },
+    {
+      "id": "c052",
+      "claim": "Remarks bullet: compared with Marr–Hildreth, link to \"When to choose Marr–Hildreth over Canny\" on the Marr–Hildreth page",
+      "sourceQuote": "suggested by Marr and Hildreth [18]. In fact, a one-di-",
+      "sourceLocator": "§V, p.689",
+      "sourceId": "canny1986-edge",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -452,5 +460,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "targeted re-check of open findings on 2026-12-22; other items carried over from 2026-12-12 (claude-opus-5-5)"
+  "runNote": "2027-01-02: one Remarks bullet added (link to the Marr-Hildreth comparison) and verified (c052). Other items carried over from 2026-12-22."
 }

@@ -52,6 +52,10 @@ relations:
     target: gc-net
     confidence: medium
     caution: "Eight residual blocks form most of the 2D feature tower; the cost volume and 3D network are GC-Net's own."
+  - type: feeds_into
+    target: dncnn
+    confidence: medium
+    caution: "DnCNN uses one residual connection over the whole network, not residual blocks."
 sources:
   primary: he2016-resnet
   references:

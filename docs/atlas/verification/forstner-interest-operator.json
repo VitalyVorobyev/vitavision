@@ -1,0 +1,458 @@
+{
+  "slug": "forstner-interest-operator",
+  "kind": "algorithm",
+  "verifiedAt": "2027-01-02",
+  "verifier": "claude-opus-5-6",
+  "pageHash": "9adea2e0ce39dae6c0915322cf2d525321458f5087b2e5cfb3c50cb3253ef87d",
+  "sources": [
+    {
+      "id": "forstner1987-fast-operator",
+      "cacheFile": "docs/papers/.cache/forstner1987-fast-operator.txt",
+      "cacheHash": "209d82e872464b5201d07b49ddccb4339844375b0414f94a603ae0c4f279d805"
+    },
+    {
+      "id": "forstner1987-fast-operator",
+      "cacheFile": "docs/papers/.cache/forstner1987-fast-operator.pdf",
+      "cacheHash": "94a22c3adc1957066b4bd226ccaefb41620f690de2a946f95fa3cf04e8c98bd2"
+    },
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.txt",
+      "cacheHash": "1940da37e8c90fae58bf891e24afc33852d1918429dbb446a86a1a08b2962546"
+    },
+    {
+      "id": "duda2018-accurate",
+      "cacheFile": "docs/papers/.cache/duda2018-accurate.pdf",
+      "cacheHash": "5fcb0624f67d4ed802433541c006180f81401524e2ee56861de3708ab2d407b7"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.txt",
+      "cacheHash": "f8fea160596dcabf8346265d26257be935c4934c7dd4d8711583e06ef4c101e2"
+    },
+    {
+      "id": "geiger2012-automatic",
+      "cacheFile": "docs/papers/.cache/geiger2012-automatic.pdf",
+      "cacheHash": "f7a360e85217c16a9cd2def85298ee61515f87768d47dda590180c7f6212ea0e"
+    }
+  ],
+  "status": "verified",
+  "counts": {
+    "match": 28,
+    "derived": 20,
+    "mismatch": 0,
+    "not-in-source": 0,
+    "unverifiable": 0
+  },
+  "matches": [
+    {
+      "id": "c001",
+      "claim": "Two steps: windows selected by predicted precision, then one location per window; corner or centre of a circular feature; output with a covariance",
+      "sourceQuote": "1. point detection by searching for optimal windows,",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c002",
+      "claim": "Selection without knowing which of the two kinds the window holds",
+      "sourceQuote": "needing to prespecify what type of feature is searched for.",
+      "sourceLocator": "§0, pp. 1-2",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c003",
+      "claim": "Not iterative",
+      "sourceQuote": "speed of the non-iterative operator results from parallelism on the",
+      "sourceLocator": "Summary, p. 1",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c004",
+      "claim": "r downwards, c to the right; unknown point (r0, c0); noise variance constant over the image",
+      "sourceQuote": "As the noise variance can be assumed to be constant within an image",
+      "sourceLocator": "§1.1.1, p. 3",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c005",
+      "claim": "Normal matrix N with window sums of gr^2, gr gc, gc^2, unit weights",
+      "sourceQuote": "The sums have to be taken over all pixels within the window.",
+      "sourceLocator": "§1.1.2, p. 5",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c008",
+      "claim": "q = 1 for a circular error ellipse, 0 on a straight edge",
+      "sourceQuote": "from the elements of N without solving for the eigenvalues or",
+      "sourceLocator": "p. 8",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c010",
+      "claim": "Interest value w* with both thresholds",
+      "sourceQuote": "Determination of the interest value, being a preliminary weight for",
+      "sourceLocator": "Eq. 19, p. 10",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c011",
+      "claim": "q_lim 0.5 to 0.75 worked well in the authors' experiments",
+      "sourceQuote": "thresholding step. Experiments suggest that values qlim between 0.5",
+      "sourceLocator": "§1.2, p. 10",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c013",
+      "claim": "w_lim = 5 w_med preferred; flat areas cover more than half of a normal image",
+      "sourceQuote": "a kind of critical value. Good experiences were made with c = 5.",
+      "sourceLocator": "§1.2, p. 10",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c014",
+      "claim": "w_lim = f w_mean, f 0.5 to 1.5, depends on image content and noise",
+      "sourceQuote": "with f in the range between 0.5 and 1.5. The",
+      "sourceLocator": "§1.2, p. 10",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c015",
+      "claim": "Edge element: line through the pixel normal to the gradient; weight |grad g|^2",
+      "sourceQuote": "Let the edge element (edgel) at each pixel be defined as a straight",
+      "sourceLocator": "§1.1.1b, pp. 3-4",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c017",
+      "claim": "N y = h_c with h_c written out",
+      "sourceQuote": "The sums have to be taken over all pixels within the window.",
+      "sourceLocator": "§1.1.2, p. 5",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c019",
+      "claim": "N_o and h_o written out",
+      "sourceQuote": "The sums have to be taken over all pixels within the window.",
+      "sourceLocator": "§1.1.2, p. 5",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c020",
+      "claim": "N_o has the eigenvalues of N; one selection serves both models",
+      "sourceQuote": "cal. Moreover, the eigenvalues of all four normal equation matrices",
+      "sourceLocator": "Discussion 1, p. 6",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c023",
+      "claim": "s^2 = Omega/(n-2); covariances s^2 N^-1 and s^2 N_o^-1",
+      "sourceQuote": "derived from the residuals e, where r = n - u is the redundancy of the",
+      "sourceLocator": "Eq. 4, p. 3",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c025",
+      "claim": "Semiaxes sigma_n/sqrt(mu1), sigma_n/sqrt(mu2)",
+      "sourceQuote": "the error ellipse are on/",
+      "sourceLocator": "§1.1.2 item 1, p. 7",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c026",
+      "claim": "Procedure, steps 1 to 5",
+      "sourceQuote": "tion. For feature based matching windows of 5 x 5 or 7 x 7 pixels",
+      "sourceLocator": "§1.2, p. 10",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c027",
+      "claim": "Suppression neighbourhood at least 3x3",
+      "sourceQuote": "size of 3 x 3 will yield selected windows whose centres are separa-",
+      "sourceLocator": "§1.2, p. 10",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c028",
+      "claim": "5x5 or 7x7 selection windows satisfactory in all cases for feature-based matching; no data set named",
+      "sourceQuote": "tion. For feature based matching windows of 5 x 5 or 7 x 7 pixels",
+      "sourceLocator": "§1.2, p. 10",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c029",
+      "claim": "Triangle or Gaussian filter for unique and stable maxima at step edges",
+      "sourceQuote": "vantage of giving a unique, at least stable maxima in step 4 (non-",
+      "sourceLocator": "§1.2 Remark, p. 10",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c030",
+      "claim": "Location windows between 5x5 and 16x16",
+      "sourceQuote": "xel (r,c) within a small window, say between 5 x 5 and 16 x 16 pixels,",
+      "sourceLocator": "§1.1.1, p. 3",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c031",
+      "claim": "Classification of the selected points is not addressed",
+      "sourceQuote": "lected features has not been adressed. This topic needs further in-",
+      "sourceLocator": "§3, p. 17",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c040",
+      "claim": "Recursive box filter: cost independent of the window size; selection linear in the number of pixels",
+      "sourceQuote": "the box filter is done recursively which means only two additions per",
+      "sourceLocator": "§2.1, p. 13; pp. 15-16; Figs. 8-9",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c041",
+      "claim": "No location error, ground truth or repeatability; qualitative test with 32 windows on one toy-block image, points closer to the corners than the window centres",
+      "sourceQuote": "Fig. 4 shows a blow up of all 32 selected windows with the located",
+      "sourceLocator": "p. 11; Figs. 3-5",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c042",
+      "claim": "Apparent junctions from occlusion are reported as corners",
+      "sourceQuote": "gures in Fig. 5 demonstrates, that the points lie much better at the",
+      "sourceLocator": "p. 11",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c043",
+      "claim": "Low weight for repetitive patterns is a requirement and is not treated",
+      "sourceQuote": "The operator described below fullfills all these criteria to a high",
+      "sourceLocator": "§1, p. 2",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    },
+    {
+      "id": "c045",
+      "claim": "The 'Förstner' baseline of the Radon page is OpenCV's iterative cornerSubPix",
+      "sourceQuote": "and also implemented (cornerSubPix) and used in OpenCV",
+      "sourceLocator": "§2, p. 2; §4",
+      "sourceId": "duda2018-accurate",
+      "quoteVerified": true
+    },
+    {
+      "id": "c048",
+      "claim": "Reference 1: title, authors, Interlaken 1987",
+      "sourceQuote": "ISPRS Intercommission Workshop, Interlaken, June 1987",
+      "sourceLocator": "p. 1",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true
+    }
+  ],
+  "derived": [
+    {
+      "id": "c006",
+      "claim": "w = 1/tr N^-1 = det N/tr N = mu1 mu2/(mu1+mu2)",
+      "sourceQuote": "w= i/tr N-1 = tr N / det N (12)",
+      "sourceLocator": "Eq. 12, p. 7",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "tr N^-1 = 1/mu1 + 1/mu2 = tr N/det N, so w = det N/tr N. Eq. 12 prints the last ratio inverted against its own first equality; the page has the consistent form."
+    },
+    {
+      "id": "c007",
+      "claim": "q = 1 - ((mu1-mu2)/(mu1+mu2))^2 = 4 det N/tr^2 N, in [0, 1]",
+      "sourceQuote": "The roundness measure q lies in the range between 0",
+      "sourceLocator": "Eq. 15, p. 8",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "(s^2 - diff^2)/s^2 = 4 mu1 mu2/(mu1+mu2)^2. Eq. 15 prints the middle form inverted against its first form and its range."
+    },
+    {
+      "id": "c009",
+      "claim": "w = q tr N/4; q = 1 - C with C the coherence of the structure-tensor page; trace and determinant are enough",
+      "sourceQuote": "from the elements of N without solving for the eigenvalues or",
+      "sourceLocator": "p. 8",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "q tr N/4 = det N/tr N. C = ((l1-l2)/(l1+l2))^2 on the linked page. Anchor #anisotropy-and-coherence exists."
+    },
+    {
+      "id": "c012",
+      "claim": "Semiaxis ratio sqrt(mu1/mu2): 2.41 at q = 0.5, 2 at 0.64, sqrt3 at 0.75",
+      "sourceQuote": "and 0.75 work quite well. These values correspond to ratios 2 and",
+      "sourceLocator": "§1.2, p. 10",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Computed 2.414, 2.000, 1.732 from (1+sqrt(1-q))/(1-sqrt(1-q)). The paper pairs 0.5 with ratio 2."
+    },
+    {
+      "id": "c016",
+      "claim": "Omega_c as a sum of squared grad g^T (p - y)",
+      "sourceQuote": "The weight of the edgel intuitively is proportional to the absolute",
+      "sourceLocator": "Eq. 7b, p. 4",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "(7a) times the root of the weight (7b): |g|(l - cos Phi r0 - sin Phi c0) = g^T(p - y)."
+    },
+    {
+      "id": "c018",
+      "claim": "Circle centre: line turned by 90 degrees, along the gradient; t = (-gc, gr); Omega_o",
+      "sourceQuote": "obtain the linear model for the centre (ro,co)",
+      "sourceLocator": "Eqs. 9a-9b, p. 5",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Eqs. 9a-9b with the weight taken into the square."
+    },
+    {
+      "id": "c021",
+      "claim": "A blurred 90-degree corner is displaced along the bisector into the interior, 0.14 px on average for blur 1 px, 11x11, no noise; not a result of the paper",
+      "sourceQuote": "unbiased, on the other hand it is much less noise sensitive.",
+      "sourceLocator": "p. 11",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Own implementation from the page equations, 20000 random positions and rotations: 0.136 px. Labelled as a calculation with its conditions."
+    },
+    {
+      "id": "c022",
+      "claim": "Displacement grows with the blur and for sharper corners, shrinks in a larger window, is not removed by solving again; X-junction free of it by symmetry",
+      "sourceQuote": "unbiased, on the other hand it is much less noise sensitive.",
+      "sourceLocator": "p. 11",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Own runs: 0.06, 0.08, 0.14, 0.28, 0.44 px for blur 0.5 to 2; 0.49, 0.32, 0.14, 0.07 px for 45, 60, 90, 120 degrees; 0.22, 0.14, 0.09, 0.06 px for m = 7, 11, 17, 25; third pass equal to the second; X-junction mean error 0.013 px."
+    },
+    {
+      "id": "c024",
+      "claim": "n is the number of gradient samples, a convention",
+      "sourceQuote": "derived from the residuals e, where r = n - u is the redundancy of the",
+      "sourceLocator": "Eq. 4, p. 3",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Labelled. r = n - u with u = 2 and one line observation per sample in (7a)."
+    },
+    {
+      "id": "c032",
+      "claim": "Each model gives a residual sum and the smaller one marks the better fit",
+      "sourceQuote": "equation system. E. g. for the weighted centre of gravity one obtains",
+      "sourceLocator": "Eqs. 10, 11, 8d, p. 7",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Same pixels and same weights in both sums. Own run without noise, blur 1 px, 7x7 and 11x11: always the right model for X-junctions, discs and a ring."
+    },
+    {
+      "id": "c033",
+      "claim": "Blurred corner: circle residual smaller for every 90-degree corner at 7x7 and for about 2 % at 11x11",
+      "sourceQuote": "lected features has not been adressed. This topic needs further in-",
+      "sourceLocator": "§3, p. 17",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Own run, 20000 windows each: 100 % and 2.1 %; 65 % at 9x9, none at 13x13. An earlier rule with ratio thresholds 2 and 1/2 left 123 of 200 corners undecided at 11x11 and called 167 of 200 a circle at 7x7; removed."
+    },
+    {
+      "id": "c034",
+      "claim": "The wrong model can miss the point by several pixels",
+      "sourceQuote": "that feature, e. g. the centre of a ring or of a disk. The slopel can",
+      "sourceLocator": "§1.1.1d, p. 5",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Own run: circle model on a 90-degree corner 5.0 px at 11x11."
+    },
+    {
+      "id": "c035",
+      "claim": "Snippet: both solutions and residuals, signs, sums and the identity Omega = l^T W l - y^T h",
+      "sourceQuote": "equation system. E. g. for the weighted centre of gravity one obtains",
+      "sourceLocator": "Eqs. 10, 11, 8d, p. 7",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Extracted and compiled without warnings. X-junction at (0.3, -0.4): (0.303, -0.402); disc: (0.2999, -0.3998); corner displaced to the interior; even m works; m = 1 and 2 give None; NaN input gives NaN."
+    },
+    {
+      "id": "c036",
+      "claim": "None for a flat window and for an edge along an axis or diagonal; other angles give q close to 0",
+      "sourceQuote": "from the elements of N without solving for the eigenvalues or",
+      "sourceLocator": "p. 8",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Run: None at 0, 45, 90, 135 degrees; largest q 0.0011 over 181 angles. The earlier bound 0.001 was not kept."
+    },
+    {
+      "id": "c037",
+      "claim": "Residual count (m-1)^2",
+      "sourceQuote": "the box filter is done recursively which means only two additions per",
+      "sourceLocator": "§2.1, p. 13; pp. 15-16; Figs. 8-9",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "One 2x2 cell per sample; 16 for m = 5 as in Fig. 8."
+    },
+    {
+      "id": "c038",
+      "claim": "Cell gradient at the cell centre; Roberts differences in the paper's selection: w doubles, q unchanged",
+      "sourceQuote": "G which gives the gradient images Gu and Gv. The results are unchanged",
+      "sourceLocator": "§2.1, p. 12; Fig. 8, p. 24",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Run: w ratio 2.000, q equal to 1e-15."
+    },
+    {
+      "id": "c039",
+      "claim": "Window-centred coordinates, rejection outside the window, constant window, floor for a zero median, re-centring, tie rule, merging, border: conventions",
+      "sourceQuote": "Fig. 4 shows a blow up of all 32 selected windows with the located",
+      "sourceLocator": "p. 11; Figs. 3-5",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Listed as not stated in the paper. Re-centring, offsets up to 3 px: 0.082 to 0.012 px for an X-junction, 0.22 to 0.18 px for a corner."
+    },
+    {
+      "id": "c044",
+      "claim": "The covariance is not a calibrated error bar: gradient noise enters the residual times the distance from the point, blurred edges add misfit",
+      "sourceQuote": "The weight of the edgel intuitively is proportional to the absolute",
+      "sourceLocator": "Eq. 7b, p. 4",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "Residual g^T(p - y): gradient noise of variance s^2 gives s^2 |p - y|^2, not s^2. Own run at 11x11, blur 1: with the true sigma_n 0.30 to 0.33 of the scatter for corners; with s^2 1.3 to 11.5 times the scatter, depending on the noise."
+    },
+    {
+      "id": "c046",
+      "claim": "The corner system equals Eq. 3 of the Geiger detector",
+      "sourceQuote": "straightforward to solve in closed form, yielding the solution:",
+      "sourceLocator": "Eq. 3, §III-B, p. 3",
+      "sourceId": "geiger2012-automatic",
+      "quoteVerified": true,
+      "note": "c = (sum g g^T)^-1 sum (g g^T) p is N^-1 h_c."
+    },
+    {
+      "id": "c047",
+      "claim": "Prerequisites structure-tensor, image-gradient, non-maximum-suppression; no typed relation",
+      "sourceQuote": "corner finder of Dreschler (1981) and Nagel/Enkelmann (1983). Maximi-",
+      "sourceLocator": "References, p. 17",
+      "sourceId": "forstner1987-fast-operator",
+      "quoteVerified": true,
+      "note": "The paper names no method that has an Atlas page; all three prerequisites are used in the procedure and exist."
+    }
+  ],
+  "findings": [],
+  "omissions": [],
+  "runNote": "First verification of the page. Equations read on the scanned pages; operator, snippet and synthetic figures run."
+}

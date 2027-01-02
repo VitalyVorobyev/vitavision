@@ -1,9 +1,9 @@
 {
   "slug": "resnet",
   "kind": "model",
-  "verifiedAt": "2027-01-01",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "298ec800356060cf397904fbb01139eb21555955b7d63309c93e5ebb1890e1e6",
+  "pageHash": "eaad84f80e8438853e7c36f6d9e54db06c0ae6d54eda59951dbbe3b6c6971340",
   "sources": [
     {
       "id": "he2016-resnet",
@@ -189,11 +189,21 @@
       "id": "kendall2017-gcnet",
       "cacheFile": "docs/papers/.cache/kendall2017-gcnet.pdf",
       "cacheHash": "bc8c0a3784ecffb6fb272ecff3c99aa90ee033e326251bad278ca1f171dc1978"
+    },
+    {
+      "id": "zhang2017-dncnn",
+      "cacheFile": "docs/papers/.cache/zhang2017-dncnn.txt",
+      "cacheHash": "2c6399234fd37c31556e11a6f539d63d08944b51a65fdab09ff1c94e83643a50"
+    },
+    {
+      "id": "zhang2017-dncnn",
+      "cacheFile": "docs/papers/.cache/zhang2017-dncnn.pdf",
+      "cacheHash": "b18e48b3d041730b993dcc692c9e3de9524ba131d798a70a1556319066f804bc"
     }
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 53,
+    "match": 54,
     "derived": 2,
     "mismatch": 1,
     "not-in-source": 0,
@@ -623,6 +633,14 @@
       "sourceLocator": "GC-Net §3.1",
       "sourceId": "kendall2017-gcnet",
       "quoteVerified": true
+    },
+    {
+      "id": "w13-1",
+      "claim": "relation feeds_into dncnn (confidence medium); caution: DnCNN uses one residual connection over the whole network, not residual blocks",
+      "sourceQuote": "employs a single residual unit to predict the residual image. We",
+      "sourceLocator": "§II-B.1",
+      "sourceId": "zhang2017-dncnn",
+      "quoteVerified": true
     }
   ],
   "derived": [
@@ -738,5 +756,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "frontmatter change only (edge to gc-net) on 2027-01-01: the new relation was checked; other items carried over from 2026-12-22 (claude-opus-5-6)"
+  "runNote": "frontmatter change only (edge to dncnn) on 2027-01-02: the new relation was checked; other items carried over from 2027-01-01 (claude-opus-5-6)"
 }

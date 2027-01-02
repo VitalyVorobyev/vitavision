@@ -1,9 +1,9 @@
 {
   "slug": "kaze",
   "kind": "algorithm",
-  "verifiedAt": "2027-01-01",
+  "verifiedAt": "2027-01-02",
   "verifier": "claude-opus-5-6",
-  "pageHash": "b5cd7fe7e8a92be15e32e4eb0e082e3e1567357e371653b21843eee9d88a89ff",
+  "pageHash": "a14daf8698d4fdf5e1adae632b7bf09a7a62a326c9870c9272de1080b21cb1e9",
   "sources": [
     {
       "id": "alcantarilla2012-kaze",
@@ -38,7 +38,7 @@
   ],
   "status": "verified-with-findings",
   "counts": {
-    "match": 37,
+    "match": 38,
     "derived": 11,
     "mismatch": 7,
     "not-in-source": 2,
@@ -338,6 +338,14 @@
       "claim": "Prerequisites local-feature-detection, scale-space, feature-descriptors",
       "sourceQuote": "We take a similar approach as done in SIFT, discretizing the scale space",
       "sourceLocator": "§4.1-4.3; non-maximum-suppression is a prerequisite of local-feature-detection and is therefore not repeated",
+      "sourceId": "alcantarilla2012-kaze",
+      "quoteVerified": true
+    },
+    {
+      "id": "c067",
+      "claim": "The first two conductances are those of Perona and Malik, evaluated on the smoothed gradient",
+      "sourceQuote": "Perona and Malik proposed to make the function c dependent on the gradient magnitude",
+      "sourceLocator": "§3.1, Eqs. 2-3",
       "sourceId": "alcantarilla2012-kaze",
       "quoteVerified": true
     }
@@ -770,5 +778,5 @@
     }
   ],
   "omissions": [],
-  "runNote": "Full verification against the PDF, with the figures measured on the embedded plots and the code read at 93f358f. Both snippets compiled and run with edge cases; the method implemented from the page text. Drafter rates on random images removed or replaced by ranges with their condition."
+  "runNote": "2027-01-02: one sentence added that credits the first two conductances to Perona and Malik, with a link; verified against KAZE Sec. 3.1. Full verification against the PDF, with the figures measured on the embedded plots and the code read at 93f358f. Both snippets compiled and run with edge cases; the method implemented from the page text. Drafter rates on random images removed or replaced by ranges with their condition."
 }
